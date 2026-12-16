@@ -1,0 +1,13 @@
+I could not produce a schedule I can verify against every rule, and I could not prove that none exists, so I am not outputting `INFEASIBLE` or a schedule.
+
+**What constrains the makespan**
+
+1. **R1 is the bottleneck.** It can only do Fixture tasks and has 46 time units of work. Its only task that can start at time 0 is T26 (3 units). Its first dependent task, T27, needs T24, which needs T16, which needs R3 to travel to Bench2 before starting. The earliest T24 can finish is about 12, so T27 starts no earlier than 12. After that R1 has 43 units of work left, which puts its finish at 55 at the earliest, with no idle time allowed.
+
+2. **The tail chain is tight.** T34 (5) → T35 (2) → T38 (5) → T40 (3) → T43 (2) → T45 (6) totals 23 units, so T34 must start by about 40 to meet 63. T34 also needs T32 and T20, and T32 needs T29, which needs T18.
+
+3. **R3 and R4 are heavily loaded.** Their mandatory work, including Bench1 tasks that only they can do, comes to roughly 95 units, plus travel. Their Bench2 visits are tightly ordered: T18 needs T10 finished and R3 present at Bench2, T12 needs T3 and T4, and T20 needs T12. Several of these must happen in windows that conflict with each other and with the Bench1 work.
+
+I tried several robot assignments for the Bench2 and Bench1 tasks. Each one either pushed T12/T18/T20 past the window needed by T34, or pushed T25 past the point where T36 can start. None produced a complete, conflict-free timeline within 63.
+
+**Conclusion:** The capacity totals do not rule out a schedule. The constraints are very tight, and I could not find a valid assignment or show that none exists. A solver run over the full constraint set would settle it. If you want a schedule, I can keep searching with the Bench2 assignments (T10, T4, T20, T22) as the main decision variables, or you can run the instance through a constraint solver.

@@ -1,0 +1,35 @@
+## Schedule (makespan 30)
+
+The deadline of 32 is achievable. The schedule below finishes at 30.
+
+**Key timeline**
+
+- **R2 (Bench):** T2 clips sensor 0–7, T4 clips bearing 7–10, T6 inspects bearing 10–12, T7 presses spring 14–20. It waits 12–14 because T7 needs T5 to finish first.
+- **R3 (Bench):** T1 seats bracket 0–5, T3 presses cable 5–10, T5 presses gasket 10–14 with the screwdriver. It then travels Bench→Fixture during 14–16.
+- **R1 (Fixture):** T8 places base housing 0–3, T9 clips gasket 12–15 (after T6 finishes at 12), T12 presses motor 22–24 with the screwdriver.
+- **R3 (Fixture):** T10 presses cover 16–22, then T11 seats cable 24–30. It waits 22–24 so that T11 does not overlap T12 in the cavity.
+
+**Rule checks**
+
+- **Precedence:** each task starts after its prerequisites finish. For example, T9 starts at 12 after T6 finishes at 12 and T8 finishes at 3, and T11 starts at 24 after T7 (20) and T10 (22).
+- **Robots:** no robot runs two tasks at once. R3's travel (14–16) is the only movement it makes, and it is the 2-unit travel the rules require between zones. R1 and R2 never travel.
+- **Tools:** the screwdriver is used by T5 (10–14) and T12 (22–24), which do not overlap. The press tool is not required by any task.
+- **Zone capacity:** Bench never has more than 2 tasks in progress (at most T5 and T6 at time 10). Fixture never has more than 1.
+- **Cavity1:** T9 [12,15), T10 [16,22), T12 [22,24), T11 [24,30) do not overlap.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R3", "start": 5},
+ {"task": "T4", "robot": "R2", "start": 7},
+ {"task": "T5", "robot": "R3", "start": 10},
+ {"task": "T6", "robot": "R2", "start": 10},
+ {"task": "T7", "robot": "R2", "start": 14},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 12},
+ {"task": "T10", "robot": "R3", "start": 16},
+ {"task": "T11", "robot": "R3", "start": 24},
+ {"task": "T12", "robot": "R1", "start": 22}]
+```
+
+**Makespan: 30**

@@ -1,0 +1,37 @@
+## Schedule
+
+The makespan is **30**. I did not prove 30 is optimal, but the reasoning below shows the critical chain alone forces at least 26, and the constraints on R3 push it to 30.
+
+**Key constraints**
+- **Critical chain:** T1 (R3, 3) → T3 (R2, 8) → T5 (R2, 4) → T7 (R3, 5) → travel (2) → T11 (R3, 4) gives 26.
+- **R3 is the bottleneck:** T12 can only be done by R3, and it must follow T9 and cannot overlap T11 in the cavity. After T11 ends at 26, T12 must still run 26–30.
+
+**Robot plan**
+- **R1:** T8 at Fixture [0,3), then T9 at Fixture [10,14) once T6 is done.
+- **R2:** T3 [3,11), T5 [11,15), T10 [15,19).
+- **R3:** T1 [0,3), T2 [3,5), T4 [5,9), T6 [9,10), idle until 15, T7 [15,20), travel 20–22, T11 [22,26), T12 [26,30).
+
+**Checks**
+- Press tool: T1 [0,3), T5 [11,15), T7 [15,20). No overlap.
+- Bench (max 2): at most T2+T3 or T4+T3 or T3+T6 at once, never more than 2.
+- Fixture (max 2): T8, T9, T10, T11, T12 never exceed 2 concurrent tasks.
+- Cavity1: T10 [15,19), T11 [22,26), T12 [26,30). No overlap.
+- R3 travel: only the Bench→Fixture move before T11 (2 units). All other R3 moves are within Bench.
+- All prerequisites are met (for example T9 starts at 10 after T6 finishes at 10, and T10 starts at 15 after T9 finishes at 14).
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+ {"task": "T2", "robot": "R3", "start": 3},
+ {"task": "T3", "robot": "R2", "start": 3},
+ {"task": "T4", "robot": "R3", "start": 5},
+ {"task": "T5", "robot": "R2", "start": 11},
+ {"task": "T6", "robot": "R3", "start": 9},
+ {"task": "T7", "robot": "R3", "start": 15},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 10},
+ {"task": "T10", "robot": "R2", "start": 15},
+ {"task": "T11", "robot": "R3", "start": 22},
+ {"task": "T12", "robot": "R3", "start": 26}]
+```
+
+Makespan: 30

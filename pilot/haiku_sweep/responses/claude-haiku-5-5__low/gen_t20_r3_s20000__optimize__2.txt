@@ -1,0 +1,37 @@
+## Schedule
+
+The makespan is **39**. I did not prove this optimal; it is the best I found while checking every rule.
+
+The binding constraint is the Press tool. T3, T5, T9, T15 and T4 all need it, and T15 can only finish around 21 because T9 must wait for T5 and the Press. That delays the Fixture chain T16 → T19 → T20. The Screwdriver is also tight: T2 has to fit into a gap between T7 and T13.
+
+Assignments by robot:
+- **R1 (Fixture):** T12, T13, T16, T19
+- **R2 (Bench, then Fixture):** T1, T7, T11, T9, T4, T8, T14, T18
+- **R3 (Bench, then Fixture):** T3, T5, T2, T6, T10, T15, T17, T20
+
+R3 travels from Bench to Fixture during [17, 19). Its other moves are between tasks in the same zone, so they need no travel.
+
+```json
+[{"task": "T1", "robot": "R2", "start": 0},
+ {"task": "T2", "robot": "R3", "start": 9},
+ {"task": "T3", "robot": "R3", "start": 0},
+ {"task": "T4", "robot": "R2", "start": 21},
+ {"task": "T5", "robot": "R3", "start": 4},
+ {"task": "T6", "robot": "R3", "start": 12},
+ {"task": "T7", "robot": "R2", "start": 4},
+ {"task": "T8", "robot": "R2", "start": 23},
+ {"task": "T9", "robot": "R2", "start": 13},
+ {"task": "T10", "robot": "R3", "start": 15},
+ {"task": "T11", "robot": "R2", "start": 8},
+ {"task": "T12", "robot": "R1", "start": 0},
+ {"task": "T13", "robot": "R1", "start": 13},
+ {"task": "T14", "robot": "R2", "start": 29},
+ {"task": "T15", "robot": "R3", "start": 19},
+ {"task": "T16", "robot": "R1", "start": 21},
+ {"task": "T17", "robot": "R3", "start": 27},
+ {"task": "T18", "robot": "R2", "start": 33},
+ {"task": "T19", "robot": "R1", "start": 28},
+ {"task": "T20", "robot": "R3", "start": 33}]
+```
+
+**Makespan: 39** (T20 finishes at 39; T18 finishes at 38.)

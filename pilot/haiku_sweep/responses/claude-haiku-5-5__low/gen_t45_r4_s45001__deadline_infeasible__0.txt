@@ -1,0 +1,26 @@
+**INFEASIBLE**
+
+I could not find a schedule with makespan ≤ 81. The bottleneck is Robot R3 together with the single Press tool. This is a hand analysis of the main constraints, not an exhaustive search, but the key bounds are below.
+
+**1. R3 has 65 units of R3-only work.** These tasks can only be done by R3:
+- Bench1 block: T1 (6), T3 (6), T7 (10), T9 (4), T11 (8), T17 (10) = 44
+- T14 at Bench2 (8)
+- T28 and T30 at the Fixture (9 + 4)
+
+R3 also needs 2 units of travel per zone change, starting from Bench1.
+
+**2. Press chain after T30 and T14.** Press tasks are T22, T29, T38, T40, T41, T43, and each takes the single Press tool.
+- T30 → T32 → T33 → T37 → T38 is a minimum chain of 1 + 4 + 6 = 11 units to reach T38.
+- T38, T41, T40, T43 must run serially on the Press, which takes 14 units from T38's start.
+- So makespan ≥ end(T30) + 25, which forces end(T30) ≤ 56.
+- T14 → T22 → T38 → … forces end(T14) ≤ 65.
+
+**3. T28 and T29.** T29 needs the Press and follows T28. T31 follows T29 and takes 4 units, so T28 must end by about 72.
+
+**4. Possible R3 routes.** With R3 starting at Bench1 and needing to visit Bench2 (T14) and the Fixture (T28, T30):
+- Any route with 6 units of travel that finishes on Bench1 leaves a tail of at least 11 units after its last task, which is too long.
+- The route Bench1 (all 44) → Fixture (T30 at 46–50) → Bench2 (T14 at 52–60) → Fixture (T28 at 62–71) satisfies items 2 and 3 but still fails. T22 starts at 60 and T38 cannot start before 62. Press time is then 21 units in total, and T29 can start no earlier than 71. The press work that must fit before 71 (T22, T38, T41, plus T40 or T43) needs 13 units but only 11 are free, so the Press idles for at least one unit. That pushes the makespan to 82.
+- Routes with 8 or more units of travel push T28 to end at 73 or later, which violates the bound in item 3.
+- Routes that visit Bench2 or the Fixture for the last time with T14 or T30 violate the bounds in item 2.
+
+Because R3's forced work, its travel, and the Press chain together push the last Press operation past 81, no schedule can meet the deadline.

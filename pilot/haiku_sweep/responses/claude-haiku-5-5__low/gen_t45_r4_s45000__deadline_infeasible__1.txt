@@ -1,0 +1,21 @@
+## INFEASIBLE
+
+No schedule can meet the deadline of 69. The bottleneck is R1, which is the only robot for the Fixture-zone tasks that bind the schedule.
+
+**1. R1's workload.** R1 is the only robot for T26, T27, T28, T29, T34, T36, T37, T38, T39, T40, T42, T43, T44 and T45 (T26 and T28 are Fixture tasks with R1 as an option). Its durations sum to 62 time units.
+
+**2. What R1 can do before time 24.** Only T26 (3 units, no prerequisites) and T28 (6 units, needs only T26) can start early. R1 can therefore do at most 9 units of work before time 24, if it does both.
+
+**3. Why nothing else is available before 24.** Every other R1 task depends on T21 or on a chain that passes through T21:
+- T27 needs T21 (Bench1, R4 only, 8 units).
+- T21 needs T4 and T13. T13 needs T4 and T5, and T5 needs R4 (6 units).
+- R4 must do both T4 and T5 (T4 only R4; T5 only R4). R4 starts at Bench2, and moving to Bench1 costs 2 units.
+  - Order T4 then T5: T4 finishes at 6, travel 6–8, T5 runs 8–14.
+  - Order T5 then T4: T5 runs 2–8, travel 8–10, T4 runs 10–16.
+  - The best case is T5 done at 14, so T13 (R3, 2 units, Bench1) finishes at 16 at the earliest.
+- T21 therefore runs no earlier than 16–24, so T21 finishes at 24 at the earliest, and T27 cannot start before 24.
+- Every other remaining R1 task (T29, T30 → T35 → T37, T32 → T34 → T36, T38, T39, T40, T41 → T43, T42, T44, T45) is downstream of T27 or T21, so none can start before 24 either.
+
+**4. Resulting bound.** R1 can complete at most 9 units before time 24. The remaining 62 − 9 = 53 units of R1 work must all run at or after time 24, so the makespan is at least 24 + 53 = **77**, which exceeds the required 69.
+
+Because the deadline cannot be met under any assignment that respects the rules, no schedule is output.

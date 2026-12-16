@@ -1,0 +1,36 @@
+The schedule below meets every rule and finishes at time 58, within the deadline of 59.
+
+**Key steps in the plan:**
+- R2 does T1, T3, T4 first, which unlocks T7 (needs T3) and T8 (needs T4).
+- R3 runs the Bench chain T2 → T5 → T6 → T7 → T9 → T11, then travels (30–32) to the Fixture.
+- R1 does T12, T15, T18, then T13 once T9 is done (T13 at 31), then T16.
+- The Screwdriver is used in sequence: T6 [12,18), T7 [18,20), T9 [20,24), T8 [24,32), T17 [42,50).
+- Cavity1 runs T18 [27,31), T13 [31,37), T19 [37,40), T20 [50,58); Cavity2 runs T15 [22,27), T13 [31,37), T20 [50,58). None overlap.
+- The critical tail is T13 → T14 → T16 → T17 → T20. R3 does T20 last, so it is not delayed by R2's slower 10-unit alternative.
+
+Checks: prerequisites, robot and tool exclusivity, zone capacities (max 2 per zone), cavity exclusivity, and R3's 2-unit travel before its first Fixture task all hold.
+
+```json
+[{"task": "T1", "robot": "R2", "start": 0},
+ {"task": "T2", "robot": "R3", "start": 0},
+ {"task": "T3", "robot": "R2", "start": 6},
+ {"task": "T4", "robot": "R2", "start": 15},
+ {"task": "T5", "robot": "R3", "start": 6},
+ {"task": "T6", "robot": "R3", "start": 12},
+ {"task": "T7", "robot": "R3", "start": 18},
+ {"task": "T8", "robot": "R2", "start": 24},
+ {"task": "T9", "robot": "R3", "start": 20},
+ {"task": "T10", "robot": "R2", "start": 19},
+ {"task": "T11", "robot": "R3", "start": 24},
+ {"task": "T12", "robot": "R1", "start": 0},
+ {"task": "T13", "robot": "R1", "start": 31},
+ {"task": "T14", "robot": "R3", "start": 37},
+ {"task": "T15", "robot": "R1", "start": 22},
+ {"task": "T16", "robot": "R1", "start": 40},
+ {"task": "T17", "robot": "R3", "start": 42},
+ {"task": "T18", "robot": "R1", "start": 27},
+ {"task": "T19", "robot": "R2", "start": 37},
+ {"task": "T20", "robot": "R3", "start": 50}]
+```
+
+**Makespan: 58**

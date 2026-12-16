@@ -1,0 +1,12 @@
+**INFEASIBLE**: no schedule meets the deadline of 37. The best possible makespan is 38.
+
+**Why**
+
+1. **T11 cannot start before 22, and starting at 22 is impossible.** T11 needs R3 (its only robot) and must follow T6. T6 needs T4, which needs T2 (Press, R2, 4 units), so T4 cannot start before 4. Then:
+   - If R3 does T6 (8 units) it ends at 21 at the earliest, and R3 needs 2 units of travel to reach the Fixture, so T11 starts at 23 or later.
+   - If R2 does T6 (9 units), T6 ends at 22 at the earliest, which requires T4 done by R3 in [4,13) and T6 by R2 in [13,22). T2 must then be in [0,4). R2 would then have only [4,13) free for T1 (2 units) and T3 (8 units), which total 10 units in a 9-unit window. T3 cannot go to R3 because R3 is busy with T4 in that window. Starting T11 at 22 therefore fails.
+   - Hence T11 starts at 23 or later.
+
+2. **The cavity forces makespan ≥ 38.** T9, T10, T11 and T12 share the cavity, so no two may overlap. T9 needs T7, which needs T5, T3 and T1 in sequence on the bench, so T9 cannot start before 24. T11 starts at 23 or later, and T12 must follow T11. The three tasks T9 (5), T11 (6) and T12 (4) all start at 23 or later and must run one after another in the cavity, so they occupy at least 15 units from time 23. That puts the last one finishing at 38 or later, which exceeds 37.
+
+Since no schedule can finish by 37, I do not output a schedule.

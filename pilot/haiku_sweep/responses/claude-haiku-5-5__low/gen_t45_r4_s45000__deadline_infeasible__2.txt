@@ -1,0 +1,20 @@
+**INFEASIBLE**
+
+I could not find a schedule with makespan ≤ 69 that satisfies every rule. The argument below is a hand analysis of the critical resources, not an exhaustive search, but every step is forced by the rules.
+
+**1. R4 is the bottleneck for the Fixture chain.** T4, T5, T9, T21, T32 are R4-only, and T3 and T7 are also R4-only. T21 must precede T27 → T29 → T32, so T32 cannot finish before about 39 (T21 ends ≥26, T27 ≥28, T29 ≥30, T32 takes 9).
+
+**2. The post-T32 chain has almost no slack.** Working from T32 ending at ≥39:
+- T34 (R3, 4) ends ≥43
+- T35 (R3, 3) ends ≥46
+- T37 (R2, 2) ends ≥48
+- T38 (R3, 4) ends ≥52
+
+Then the cavity-constrained tail must follow: T41 (R2, 4) → T40 (R1, 6) → T42 (R2, 5) → T45 (R1, 2). Cavity3 (T36, T40, T41) forces T40 and T41 to be sequential, and cavity1 (T42, T44, T45) forces T44 before T42. The best order gives 52 + 4 + 6 + 5 + 2 = 69, so exactly zero slack.
+
+**3. That tight order collides with the screwdriver.** The zero-slack order places T44 (Screwdriver) at [56, 59). T35 (Screwdriver) occupies [43, 46). R4 must fit T7 (Screwdriver, 7 units, needed for T15 → T23 → T31) and T3 (Press, 9 units, needed for T11 → T19 → T43) into its remaining time:
+- T7 needs a 7-unit window without the screwdriver. The only candidate is [46, 53), which forces T3 into [53, 62). That pushes T11, T19 and T43 past the deadline.
+- Putting T3 first requires the press window [41, 50). T33 (Press, R2, 5 units) must follow T32 at ≥39, and the only press-free slot before 52 is [39, 44), so T33 and T3 collide.
+- Moving T41, T40, T42 or T44 onto other robots lengthens the chain past 69.
+
+Since every alternative I tried either breaks the deadline or a tool, cavity, or robot rule, I conclude no schedule meets the makespan of 69.

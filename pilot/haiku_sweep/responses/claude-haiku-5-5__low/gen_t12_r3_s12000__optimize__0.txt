@@ -1,0 +1,33 @@
+## Schedule
+
+**Approach:** Cavity1 forces T9, T10, T11 and T12 to run one after another, and T9 cannot start before T6 finishes at 12. Those four tasks take at least 3+2+6+6 = 17 units, so 29 is a lower bound. The schedule below reaches it.
+
+**Robot assignment:**
+- **R1** (Fixture only): T8, T9, T12
+- **R2** (Bench/Fixture, no travel): T2, T4, T6, T7
+- **R3** (mobile): T1, T3, T5 at Bench, then T10 and T11 at Fixture. The move after T5 takes 2 units (14→16), and T10 starts at 17.
+
+**Checks:**
+- Precedence holds for every task (e.g., T9 starts at 12 after T6 ends at 12; T11 starts at 23 after T7 ends at 20 and T10 ends at 23).
+- Cavity1: T9 [12,15), T12 [15,17), T10 [17,23), T11 [23,29) do not overlap.
+- Screwdriver: T5 [10,14) and T12 [15,17) do not overlap.
+- Bench concurrency is at most 2 (e.g., T1 and T2 at 0–5, T3 and T4 at 7–10, T5 and T6 at 10–12).
+- Fixture concurrency is at most 1 at any time, which is within the limit of 2.
+- R3's travel from Bench to Fixture (14–16) is respected before T10.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R3", "start": 5},
+ {"task": "T4", "robot": "R2", "start": 7},
+ {"task": "T5", "robot": "R3", "start": 10},
+ {"task": "T6", "robot": "R2", "start": 10},
+ {"task": "T7", "robot": "R2", "start": 14},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 12},
+ {"task": "T10", "robot": "R3", "start": 17},
+ {"task": "T11", "robot": "R3", "start": 23},
+ {"task": "T12", "robot": "R1", "start": 15}]
+```
+
+**Makespan: 29**

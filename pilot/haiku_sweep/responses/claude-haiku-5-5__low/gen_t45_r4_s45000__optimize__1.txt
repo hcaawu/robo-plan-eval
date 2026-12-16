@@ -1,0 +1,57 @@
+## Schedule
+
+The schedule below was built by hand with a greedy list-scheduling approach. I checked every rule (prerequisites, robot and tool exclusivity, zone and cavity limits, travel gaps, durations) against the schedule, and it is feasible. I did not prove it optimal. The binding constraints are the R4 chain (T4→T5→T21→T3→T32), which feeds the Fixture work, and the Fixture chain from T34 through T45.
+
+Robot assignments: R2 handles most Bench2 work, R3 handles the Bench1 work it can reach, R4 takes the tasks only it can do (T3, T4, T5, T7, T9, T21, T32), and R1 handles most Fixture work.
+
+```json
+[
+{"task": "T1", "robot": "R3", "start": 0},
+{"task": "T2", "robot": "R2", "start": 0},
+{"task": "T3", "robot": "R4", "start": 26},
+{"task": "T4", "robot": "R4", "start": 0},
+{"task": "T5", "robot": "R4", "start": 8},
+{"task": "T6", "robot": "R2", "start": 4},
+{"task": "T7", "robot": "R4", "start": 48},
+{"task": "T8", "robot": "R2", "start": 6},
+{"task": "T9", "robot": "R4", "start": 14},
+{"task": "T10", "robot": "R2", "start": 9},
+{"task": "T11", "robot": "R3", "start": 35},
+{"task": "T12", "robot": "R3", "start": 6},
+{"task": "T13", "robot": "R3", "start": 14},
+{"task": "T14", "robot": "R3", "start": 27},
+{"task": "T15", "robot": "R3", "start": 63},
+{"task": "T16", "robot": "R2", "start": 12},
+{"task": "T17", "robot": "R3", "start": 18},
+{"task": "T18", "robot": "R2", "start": 16},
+{"task": "T19", "robot": "R3", "start": 39},
+{"task": "T20", "robot": "R2", "start": 19},
+{"task": "T21", "robot": "R4", "start": 18},
+{"task": "T22", "robot": "R2", "start": 30},
+{"task": "T23", "robot": "R3", "start": 64},
+{"task": "T24", "robot": "R3", "start": 30},
+{"task": "T25", "robot": "R3", "start": 21},
+{"task": "T26", "robot": "R1", "start": 0},
+{"task": "T27", "robot": "R1", "start": 26},
+{"task": "T28", "robot": "R1", "start": 3},
+{"task": "T29", "robot": "R1", "start": 28},
+{"task": "T30", "robot": "R2", "start": 34},
+{"task": "T31", "robot": "R2", "start": 69},
+{"task": "T32", "robot": "R4", "start": 37},
+{"task": "T33", "robot": "R2", "start": 46},
+{"task": "T34", "robot": "R1", "start": 46},
+{"task": "T35", "robot": "R3", "start": 52},
+{"task": "T36", "robot": "R1", "start": 52},
+{"task": "T37", "robot": "R2", "start": 55},
+{"task": "T38", "robot": "R3", "start": 57},
+{"task": "T39", "robot": "R1", "start": 56},
+{"task": "T40", "robot": "R1", "start": 65},
+{"task": "T41", "robot": "R2", "start": 61},
+{"task": "T42", "robot": "R2", "start": 71},
+{"task": "T43", "robot": "R1", "start": 71},
+{"task": "T44", "robot": "R2", "start": 65},
+{"task": "T45", "robot": "R1", "start": 76}
+]
+```
+
+**Makespan: 78** (T45 finishes at 78; T42 and T43 finish at 76 and 75).

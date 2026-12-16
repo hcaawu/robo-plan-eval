@@ -1,0 +1,34 @@
+## Schedule
+
+The makespan is **29**. I did not prove this optimal, but the critical path explains why it is hard to beat: T1 → T3 → T5 keeps R3 busy until 14 at Bench, and R3 then needs travel plus T10 and T11 (6 units each) at the Fixture.
+
+Key choices:
+- **R2** takes T2, T4, T6, and T7 at Bench, since it is faster on those tasks than R3. It also takes nothing at the Fixture.
+- **R1** takes T8, T9, and T12 at the Fixture. T12 is 2 units on R1, which is the fastest option.
+- **R3** does T1, T3, and T5 at Bench, then travels to the Fixture for T10 and T11. R3 is the only robot that can do T10 and T11.
+- T10 waits one unit (16 to 17) because the Cavity1 tasks T9 and T12 must finish first.
+
+Checks against the rules:
+- **Prerequisites:** T5 starts at 10, after T3 finishes at 10. T7 starts at 14, after T5 finishes. T9 starts at 12, after T6 (ends 12) and T8 (ends 3). T10 starts at 17, after T9 (ends 15). T11 starts at 23, after T7 (ends 20) and T10 (ends 23).
+- **Robots:** no robot runs two tasks at once.
+- **Tools:** the Screwdriver is used by T5 [10,14) and T12 [15,17), which do not overlap. The Press is not used by any listed task.
+- **Zone limits:** Bench never has more than 2 tasks active. Fixture never has more than 2.
+- **Cavity1:** T9 [12,15), T12 [15,17), T10 [17,23), T11 [23,29) do not overlap.
+- **R3 travel:** R3 finishes T5 at Bench at 14, travels 2 units, and reaches the Fixture at 16, before T10 starts at 17.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R3", "start": 5},
+ {"task": "T4", "robot": "R2", "start": 7},
+ {"task": "T5", "robot": "R3", "start": 10},
+ {"task": "T6", "robot": "R2", "start": 10},
+ {"task": "T7", "robot": "R2", "start": 14},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 12},
+ {"task": "T10", "robot": "R3", "start": 17},
+ {"task": "T11", "robot": "R3", "start": 23},
+ {"task": "T12", "robot": "R1", "start": 15}]
+```
+
+Makespan: 29

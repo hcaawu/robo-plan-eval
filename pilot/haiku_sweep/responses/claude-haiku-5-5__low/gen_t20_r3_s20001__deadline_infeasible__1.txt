@@ -1,0 +1,15 @@
+**INFEASIBLE**
+
+I could not construct a schedule with makespan ≤ 40, and the bottleneck arguments below indicate none exists. The argument is a hand analysis, not an exhaustive search, so treat it as strong evidence rather than a machine-checked proof.
+
+**1. R2 is nearly saturated.** Eight tasks can only be done by R2: T5 (6), T6 (5), T9 (5), T10 (4), T11 (2), T14 (7), T16 (4), T18 (4). That is 37 units. Doing T1, T2, T7, T13, or T19 on R2 adds load (T2 or T7 alone pushes R2 past 40), so R2 can absorb at most 3 units of idle time or small extra work (T1 or T13) in total.
+
+**2. R2 cannot start at time 0 with a required task.** Its candidates all have prerequisites. T5 needs T1, which takes at least 2 units. T14 needs T12 (R1, 3 units). So R2 either starts at 2 or 3, or spends 2 units on T1 itself. Either way its finish time is at least 39, leaving at most one spare unit.
+
+**3. T19 forces a late deadline on its prerequisites.** T19 can only be done by R3 (6 units) because R2 has no slack. To finish by 40 it must start by 34, so T9, T16 and T17 must all be complete by 34. T17 in turn needs T11 and T14 and the Press.
+
+**4. The R2 tail is nearly forced.** Only T6, T10 and T18 can run after about 34 without delaying T19. T10 must finish by 36 so that T15 (R1, 4 units) can end by 40. Fitting T6, T10 and T18 into the tail leaves almost no room for the earlier R2 tasks (T5, T9, T11, T14, T16).
+
+**5. R3 and the Press cannot both fit.** R3 has mandatory work T3 (8), T4 (2), T8 (4), T19 (6), plus T2 (8, Press) and T7 (5) unless R2 takes them, which it cannot. T11 needs T7, T17 needs T11 and must use the Press before T6 and T10 start, and T13 needs T8 before T16. Every ordering I tried for R3 and the Press pushed either T11, T16 or T17 past its deadline, or left T19 without a valid start.
+
+Because R2 has essentially zero slack and the R3, Press and tail constraints conflict in every ordering I examined, no schedule satisfies all rules and the deadline of 40.

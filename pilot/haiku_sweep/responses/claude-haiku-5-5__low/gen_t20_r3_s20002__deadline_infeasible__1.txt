@@ -1,0 +1,35 @@
+## Result: INFEASIBLE (no schedule meeting the 52 deadline found)
+
+I could not construct a schedule with makespan ≤ 52, and a bottleneck analysis suggests none exists. The argument below is a manual analysis, not an exhaustive search, so treat it as strong evidence rather than a complete proof.
+
+### Why the deadline looks unreachable
+
+**1. The final chain forces T17 to start by about 34–36.**
+T17 (R3 only, 8 units) must finish before T20 starts, and T20 lasts at least 8 units. If T20 runs on R3, T17 must start by 36. If T20 runs on R2 (10 units), T17 must start by 34.
+
+**2. T17 forces T16 and T8 to finish early.**
+T17 needs T16 (Align bracket) and T8 (Seat board) finished. T16 needs T14 (Seat shaft) and T15 finished. So T14 must finish by about 32–34, which means its prerequisite T13 must finish even earlier.
+
+**3. The early chain is T1 → T5 → T9 → T13 → T14.**
+- T1 can run only on R2 (6) or R3 (7). Moving it to R3 adds load R3 cannot absorb.
+- T5 is R3-only and needs T1.
+- T9 needs T5 and the Screwdriver.
+- T13 needs T9 and T12.
+- T14 needs T13.
+
+**4. R2 is overloaded before T14.**
+R2 must perform T3 (9 units, R2-only, and needed before T7) and T10 (3 units, R2-only, needed before T15). Together with T1 (6), T4 (4), and T8 (8, since R3 cannot absorb it), R2 needs 30 units before T14 can run. T14 must finish by about 32–34, so R2 would need T14 to start by roughly 26–28. Every ordering I tried fails in one of three ways:
+- T14 starts at about 28–31 and finishes too late for T16 and T17.
+- T8 and T10 collide with T14 on R2.
+- The Screwdriver conflicts between T6, T7, T9, and T8 push T8 or T10 past their windows.
+
+**5. Moving work to R3 does not help.**
+R3 is already committed to T2, T5, T6, T7, T11 (26 units, all R3-only), plus T17 (8) and at least 2 units of bench-to-fixture travel. Its bench work must finish by about 30, so it cannot take on T14, T9, or T8 without pushing T17 and T20 past 52.
+
+### Conclusion
+
+The R2 bottleneck before T14, combined with R3's fixed bench load and the T17→T20 tail, makes a makespan of 52 or less unreachable under the stated rules.
+
+```
+INFEASIBLE
+```

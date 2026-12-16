@@ -1,0 +1,37 @@
+## Schedule
+
+**Key constraints driving the plan:**
+- The Press is needed by T1, T5 and T7, which run back to back in a chain: T1 → T3 → T5 → T7 (T3 is 8 long on R2). That puts T7 no earlier than time 15, ending at 20.
+- Only R3 can do T7, T11 and T12. T11 and T12 must follow T7 and T9 respectively, and R3 needs 2 units of travel from Bench to Fixture before T11. This gives R3 a lower bound of 20 + 2 + 4 + 4 = 30.
+- R1 does T8 and T9 early, so R2 is free to take T10 once its Bench work ends at 15.
+
+**Checks performed:**
+- **Prerequisites:** T3 starts after T1; T4 after T2; T6 after T4 (ends 9, so T6 runs 9–10); T9 after T6 (ends 10, so T9 runs 10–14); T11 after T7 (ends 20) and T8; T12 after T9; T10 after T8 and T9.
+- **Press:** T1 [0,3), T5 [11,15), T7 [15,20). No overlap.
+- **Bench (max 2):** at most two overlapping tasks at any moment (T2 with T3 during [3,5), T3 with T4 or T6 during [5,10)).
+- **Fixture (max 2):** T8 [0,3), T9 [10,14), T10 [15,19), T11 [22,26), T12 [26,30). Never more than one at a time.
+- **Cavity1 (T10, T11, T12):** [15,19), [22,26), [26,30). No overlaps.
+- **R3 travel:** Bench-to-Bench moves need no travel. The Bench-to-Fixture move occurs over [20,22) before T11.
+- **R2:** T3 [3,11), T5 [11,15), T10 [15,19). No overlaps.
+- **R1:** T8 [0,3), T9 [10,14). No overlaps.
+
+Makespan: **30**. Since T7 cannot start before 15 and R3 must then perform T7, travel, T11 and T12 in sequence, 30 is the lower bound for this assignment.
+
+```json
+[
+{"task": "T1", "robot": "R3", "start": 0},
+{"task": "T2", "robot": "R3", "start": 3},
+{"task": "T3", "robot": "R2", "start": 3},
+{"task": "T4", "robot": "R3", "start": 5},
+{"task": "T5", "robot": "R2", "start": 11},
+{"task": "T6", "robot": "R3", "start": 9},
+{"task": "T7", "robot": "R3", "start": 15},
+{"task": "T8", "robot": "R1", "start": 0},
+{"task": "T9", "robot": "R1", "start": 10},
+{"task": "T10", "robot": "R2", "start": 15},
+{"task": "T11", "robot": "R3", "start": 22},
+{"task": "T12", "robot": "R3", "start": 26}
+]
+```
+
+**Makespan: 30**

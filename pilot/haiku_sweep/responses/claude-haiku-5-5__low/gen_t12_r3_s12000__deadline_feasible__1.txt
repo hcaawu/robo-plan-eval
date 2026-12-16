@@ -1,0 +1,32 @@
+## Schedule (makespan 29)
+
+**Assignments and timing:**
+- **R2** does T2 [0,7), T4 [7,10), T6 [10,12), then T7 [14,20). It idles 12–14 while T5 finishes.
+- **R3** does T1 [0,5), T3 [5,10), T5 [10,14), then travels Bench→Fixture during [14,16). It starts T10 at 17 and T11 at 23.
+- **R1** does T8 [0,3), T9 [12,15), T12 [15,17). T9 waits for T6 (done at 12).
+
+**Checks:**
+- **Prerequisites:** T4 starts at 7 after T1 (5) and T2 (7). T6 starts at 10 after T4. T9 starts at 12 after T6 and T8. T5 starts at 10 after T3. T7 starts at 14 after T5. T10 starts at 17 after T9. T11 starts at 23 after T7 (20) and T10 (23).
+- **Robots:** No robot has overlapping tasks. R3's travel from Bench to Fixture (14–16) is respected before T10.
+- **Tools:** Screwdriver is used by T5 [10,14) and T12 [15,17), which do not overlap. The Press tool is not required by any task.
+- **Bench occupancy:** At most 2 tasks at any time (e.g., T2 and T3 during [5,7); T5 and T6 during [10,12)).
+- **Fixture occupancy:** At most 2 tasks at any time, since T8 is alone before 12 and the cavity tasks run one at a time.
+- **Cavity1 (T9, T10, T11, T12):** Intervals [12,15), [15,17), [17,23), [23,29) do not overlap.
+- **Deadline:** The last task, T11, ends at 29, which is within 32.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R3", "start": 5},
+ {"task": "T4", "robot": "R2", "start": 7},
+ {"task": "T5", "robot": "R3", "start": 10},
+ {"task": "T6", "robot": "R2", "start": 10},
+ {"task": "T7", "robot": "R2", "start": 14},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 12},
+ {"task": "T10", "robot": "R3", "start": 17},
+ {"task": "T11", "robot": "R3", "start": 23},
+ {"task": "T12", "robot": "R1", "start": 15}]
+```
+
+**Makespan: 29**

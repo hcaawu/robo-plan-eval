@@ -1,0 +1,21 @@
+**INFEASIBLE**
+
+No schedule can meet the 93 deadline. The argument is a critical-path bound: a chain of dependent tasks, with the mandatory robot travel and durations, forces the makespan well past 93.
+
+**Lower bound on when T44 can finish.** T44 (Clip cable) needs T29 and T42.
+
+- **T42 (Lubricate washer)** needs T25 and T39.
+  - T5 (R3, 0–6) → T16 (R4, travel 0–2, then 2–5 is not possible since T16 is at Bench1: R4 starts at Bench2, so earliest start 8, end 11) → T27 (R3, 11–15) → T37 (R3, 15–18) → T38 (R2, 18–20) → T39 (R4, travel to Fixture, 22–27 at earliest).
+  - T25 (Clip coupler) needs T14, which needs T3 (R5, 0–9) and then T14 (R5, 9–17). T25 (R3, 18–27) then gives the earliest T42 start of 27.
+  - So T42 ends at about 31 at the earliest (R2, 4 units).
+- **T29 (Mount cable)** needs T18, which needs T7 (R5, 17–23), then T18 (R4, 27–33), then T29 (R4, 33–40). So T29 ends at about 40 at the earliest.
+
+Therefore T44 cannot start before 40 and finishes no earlier than about 44.
+
+**Tail chain after T44.** The following tasks form a chain in which each step must wait for the previous one:
+
+T44 (4) → T45 (R5, 8, plus travel to Fixture) → T47 (R1, 6) → T48 (R1, 4) → T49 (R2, 4) → T51 (R1, 2) → T52 (R1, 8) → T55 (R2, 6) → T54 (3, must follow T55 because of Cavity1) → T57 (R2, 2) → T58 (R1, 7).
+
+The durations alone sum to 4 + 8 + 6 + 4 + 4 + 2 + 8 + 6 + 3 + 2 + 7 = 54. Adding the earliest T44 finish of about 44 gives a makespan of at least 98, and the required travel gaps only add to that. This exceeds 93.
+
+Because even this single chain cannot finish by 93 regardless of how the other tasks are arranged, no valid schedule meets the deadline. No schedule is output.

@@ -1,0 +1,15 @@
+```
+INFEASIBLE
+```
+
+**Why no schedule reaches makespan 28:**
+
+1. **R3 has almost no slack.** R3 is the only robot that can do T1, T3, T5, T10 and T11, which total 5 + 5 + 4 + 6 + 6 = 26 time units. R3 starts at Bench and must visit the Fixture at least once, which costs at least one 2-unit trip. So R3 is busy for at least 28 units, and a makespan of 28 leaves it zero idle time.
+
+2. **R3's timeline is forced.** With zero idle time, R3 must do T1, T3, T5 (in precedence order) during [0,14) at Bench, travel during [14,16), then do T10 and T11 at the Fixture during [16,28) as T10 [16,22) then T11 [22,28). Any other pattern adds another 2-unit trip and exceeds 28. R3 cannot take T9, T12 or any other task.
+
+3. **T10 needs T9 done by 16.** T9 can only be done by R1 (3 units), since R3 is busy. Its prerequisite T6 needs T4 finished, and T4 needs T2 finished. T2 can only be done by R2 (7 units, since R3 is busy), so T2 ends at 7 at the earliest. T4 (R2, 3 units) then ends at 10, and T6 (R2, 2 units) ends at 12 at the earliest. So T9 starts at 12 or later and ends at 15 or later.
+
+4. **Cavity1 blocks T12.** T9, T10, T11 and T12 cannot overlap. T10 and T11 occupy [16,28) with no gap, so T12 must finish by 16 and start after T9 ends. T9 ends at 15 at the earliest, and T12 needs at least 2 units (R1), so T12 would end at 17 at the earliest. That overlaps T10 at 16, and T12 cannot go after T11 because that would end past 28.
+
+Steps 3 and 4 contradict each other, and step 2 is forced, so no schedule satisfies every rule and the deadline of 28.

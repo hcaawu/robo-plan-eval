@@ -1,0 +1,22 @@
+## INFEASIBLE
+
+No schedule can meet the deadline of 29. The best possible makespan is 30.
+
+**Why:**
+
+1. **T1 must finish first on the chain.** T1 is R3-only (3 units) and T3 must follow it. T3 is R2-only (8 units), so T3 ends no earlier than 3 + 8 = 11.
+
+2. **T5 follows T3.** T5 is R2-only (4 units, Press), so it ends no earlier than 11 + 4 = 15.
+
+3. **T7 follows T5.** T7 is R3-only (5 units, Press), so it starts no earlier than 15 and ends no earlier than 20.
+
+4. **R3 must finish T7, T11 and T12 after time 15.** T11 and T12 are both R3-only, each 4 units, both in the Fixture zone, and both must come after work that R3 can only do after T7 or T9:
+   - T11 must start after T7 finishes (≥ 20).
+   - R3 must travel from Bench to Fixture (2 units), since T7 is at Bench.
+   - R3 then performs T11 and T12 back-to-back in the Fixture, since both are R3-only and cannot overlap on one robot.
+
+   The earliest R3 finish is therefore 15 (T7 start) + 5 (T7) + 2 (travel) + 4 (T11) + 4 (T12) = **30**.
+
+   Reordering does not help. Whether T12 or T11 comes first, R3 must still do 5 + 2 + 4 + 4 units of work from time 15.
+
+Since the lower bound is 30 and the deadline is 29, no valid schedule exists.

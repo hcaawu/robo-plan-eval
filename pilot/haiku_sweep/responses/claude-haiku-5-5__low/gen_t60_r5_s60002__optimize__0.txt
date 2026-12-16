@@ -1,0 +1,75 @@
+## Schedule
+
+The schedule below is feasible under all 15 rules, and I checked each one against the placements. Makespan is **111**. I built it with a greedy, dependency-driven construction and did not prove optimality, so a shorter schedule may exist.
+
+Key checks:
+- **Precedence:** every task starts after all its prerequisites finish.
+- **Robots:** no overlaps, and each mobile-robot move has a 2-unit gap (R4 and R5 both travel between benches and the fixture).
+- **Tools:** Press, Screwdriver and Torque wrench never overlap.
+- **Zone capacity:** Bench1, Bench2 and Fixture never exceed 2 concurrent tasks.
+- **Cavities:** Cavity1 (T35, T55, T54), Cavity2 (T37, T45, T58), Cavity3 (T46, T47, T58) and Cavity4 (T36, T56, T55) never overlap.
+
+```json
+[{"task": "T1", "robot": "R5", "start": 0},
+{"task": "T2", "robot": "R4", "start": 0},
+{"task": "T3", "robot": "R3", "start": 12},
+{"task": "T4", "robot": "R4", "start": 4},
+{"task": "T5", "robot": "R3", "start": 0},
+{"task": "T6", "robot": "R4", "start": 11},
+{"task": "T7", "robot": "R5", "start": 6},
+{"task": "T8", "robot": "R2", "start": 0},
+{"task": "T9", "robot": "R4", "start": 19},
+{"task": "T10", "robot": "R2", "start": 1},
+{"task": "T11", "robot": "R4", "start": 16},
+{"task": "T12", "robot": "R3", "start": 6},
+{"task": "T13", "robot": "R4", "start": 7},
+{"task": "T14", "robot": "R5", "start": 24},
+{"task": "T15", "robot": "R5", "start": 14},
+{"task": "T16", "robot": "R4", "start": 27},
+{"task": "T17", "robot": "R2", "start": 34},
+{"task": "T18", "robot": "R4", "start": 30},
+{"task": "T19", "robot": "R2", "start": 3},
+{"task": "T20", "robot": "R4", "start": 24},
+{"task": "T21", "robot": "R2", "start": 9},
+{"task": "T22", "robot": "R3", "start": 20},
+{"task": "T23", "robot": "R4", "start": 36},
+{"task": "T24", "robot": "R2", "start": 12},
+{"task": "T25", "robot": "R5", "start": 46},
+{"task": "T26", "robot": "R2", "start": 32},
+{"task": "T27", "robot": "R3", "start": 34},
+{"task": "T28", "robot": "R2", "start": 38},
+{"task": "T29", "robot": "R4", "start": 39},
+{"task": "T30", "robot": "R2", "start": 6},
+{"task": "T31", "robot": "R3", "start": 38},
+{"task": "T32", "robot": "R5", "start": 34},
+{"task": "T33", "robot": "R3", "start": 32},
+{"task": "T34", "robot": "R1", "start": 0},
+{"task": "T35", "robot": "R2", "start": 39},
+{"task": "T36", "robot": "R3", "start": 26},
+{"task": "T37", "robot": "R3", "start": 44},
+{"task": "T38", "robot": "R2", "start": 47},
+{"task": "T39", "robot": "R4", "start": 49},
+{"task": "T40", "robot": "R1", "start": 56},
+{"task": "T41", "robot": "R1", "start": 49},
+{"task": "T42", "robot": "R2", "start": 55},
+{"task": "T43", "robot": "R1", "start": 61},
+{"task": "T44", "robot": "R2", "start": 59},
+{"task": "T45", "robot": "R3", "start": 60},
+{"task": "T46", "robot": "R2", "start": 69},
+{"task": "T47", "robot": "R1", "start": 71},
+{"task": "T48", "robot": "R1", "start": 77},
+{"task": "T49", "robot": "R2", "start": 81},
+{"task": "T50", "robot": "R1", "start": 81},
+{"task": "T51", "robot": "R2", "start": 85},
+{"task": "T52", "robot": "R1", "start": 86},
+{"task": "T53", "robot": "R3", "start": 94},
+{"task": "T54", "robot": "R1", "start": 100},
+{"task": "T55", "robot": "R2", "start": 94},
+{"task": "T56", "robot": "R4", "start": 100},
+{"task": "T57", "robot": "R2", "start": 103},
+{"task": "T58", "robot": "R2", "start": 105},
+{"task": "T59", "robot": "R4", "start": 105},
+{"task": "T60", "robot": "R1", "start": 109}]
+```
+
+**Makespan: 111** (the last task, T60, finishes at 111).

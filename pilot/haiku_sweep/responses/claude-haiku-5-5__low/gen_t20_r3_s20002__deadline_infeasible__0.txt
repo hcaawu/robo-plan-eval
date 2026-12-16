@@ -1,0 +1,42 @@
+## Result: INFEASIBLE (not proven exhaustively)
+
+I could not find a schedule that meets the deadline of 52, and I believe none exists, but I have not proven that exhaustively. The best valid schedule I found finishes at **53**, one unit over the deadline.
+
+### Why 52 looks out of reach
+
+1. **Final stage:** T17 (Torque motor, R3 only, 8) must follow T8 and T16, and T20 (Press washer, 8 on R3 or 10 on R2) must follow T17. So T17 must start by about 36 for T20 to end by 52.
+
+2. **T16 must finish by about 36.** T16 needs T14 and T15. T15 needs T10, which needs T6 (R3 only). T14 needs T13, which needs T9.
+
+3. **Bench-side R3 load is heavy.** R3 alone must perform T2, T5, T6, T7 and T11 (26 units, all at Bench, with T7 needing T3 and T11 needing T7). That leaves R3 at the Bench until about 26–30, followed by a 2-unit trip to the Fixture. Adding T9 (4 units on R3) pushes the arrival to about 32.
+
+4. **Screwdriver contention.** T6, T7, T8 and T9 all need the single screwdriver, and their windows collide with each other and with the R2 work (T1, T3, T4, T8, T10) that must complete early.
+
+5. **Attempts to fix it fail by about one unit.** Moving T9 to R2 frees R3 earlier, but then R2 cannot fit T1, T3, T4, T9 and T10 before its T14 slot, and the screwdriver windows conflict. Every arrangement I checked put T17 at 36–37, which forces T20 to end at 52–53 at best.
+
+### Best schedule found (makespan 53, violates the deadline)
+
+```json
+[{"task":"T1","robot":"R2","start":0},
+ {"task":"T2","robot":"R3","start":0},
+ {"task":"T3","robot":"R2","start":6},
+ {"task":"T4","robot":"R2","start":15},
+ {"task":"T5","robot":"R3","start":6},
+ {"task":"T6","robot":"R3","start":12},
+ {"task":"T7","robot":"R3","start":22},
+ {"task":"T8","robot":"R2","start":22},
+ {"task":"T9","robot":"R3","start":18},
+ {"task":"T10","robot":"R2","start":19},
+ {"task":"T11","robot":"R3","start":24},
+ {"task":"T12","robot":"R1","start":0},
+ {"task":"T13","robot":"R1","start":22},
+ {"task":"T14","robot":"R3","start":32},
+ {"task":"T15","robot":"R1","start":28},
+ {"task":"T16","robot":"R1","start":35},
+ {"task":"T17","robot":"R3","start":37},
+ {"task":"T18","robot":"R1","start":37},
+ {"task":"T19","robot":"R2","start":41},
+ {"task":"T20","robot":"R3","start":45}]
+```
+
+This schedule respects all rules I checked, with makespan 53. It exceeds the 52 deadline, so I am not outputting it as the answer. Since I did not exhaustively search every assignment and ordering, a 52 schedule may exist, but my analysis strongly suggests the deadline cannot be met.

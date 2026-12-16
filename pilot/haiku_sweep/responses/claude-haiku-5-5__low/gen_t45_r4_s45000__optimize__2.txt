@@ -1,0 +1,59 @@
+## Schedule
+
+The makespan is **74**. I built the schedule by hand and checked each rule, including tool, zone, cavity, travel and robot-overlap constraints. I did not prove optimality.
+
+Key sequencing decisions:
+- **R4** starts with T4 (its Bench2 task) and then covers the Bench1 chain T5 → T9 → T21, which feeds the fixture critical path (T21 → T27 → T29 → T32).
+- **Press** is used by T33 before T3 (T33 ends at 45, T3 starts at 45), so the two never overlap.
+- **Screwdriver** is held by T44 at [61, 64), so T7 finishes at 61 and does not overlap it. T42 is pushed to 64 to keep cavity1 free for T44.
+- **Fixture** zone never has more than 2 tasks in progress, and the three cavities are sequential.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+{"task": "T2", "robot": "R2", "start": 3},
+{"task": "T3", "robot": "R4", "start": 45},
+{"task": "T4", "robot": "R4", "start": 0},
+{"task": "T5", "robot": "R4", "start": 8},
+{"task": "T6", "robot": "R3", "start": 6},
+{"task": "T7", "robot": "R4", "start": 54},
+{"task": "T8", "robot": "R2", "start": 0},
+{"task": "T9", "robot": "R4", "start": 14},
+{"task": "T10", "robot": "R2", "start": 7},
+{"task": "T11", "robot": "R3", "start": 55},
+{"task": "T12", "robot": "R3", "start": 8},
+{"task": "T13", "robot": "R3", "start": 14},
+{"task": "T14", "robot": "R3", "start": 27},
+{"task": "T15", "robot": "R3", "start": 62},
+{"task": "T16", "robot": "R2", "start": 10},
+{"task": "T17", "robot": "R3", "start": 18},
+{"task": "T18", "robot": "R2", "start": 14},
+{"task": "T19", "robot": "R3", "start": 59},
+{"task": "T20", "robot": "R3", "start": 9},
+{"task": "T21", "robot": "R4", "start": 18},
+{"task": "T22", "robot": "R2", "start": 30},
+{"task": "T23", "robot": "R3", "start": 63},
+{"task": "T24", "robot": "R3", "start": 30},
+{"task": "T25", "robot": "R3", "start": 21},
+{"task": "T26", "robot": "R1", "start": 0},
+{"task": "T27", "robot": "R1", "start": 26},
+{"task": "T28", "robot": "R1", "start": 3},
+{"task": "T29", "robot": "R1", "start": 28},
+{"task": "T30", "robot": "R2", "start": 34},
+{"task": "T31", "robot": "R2", "start": 68},
+{"task": "T32", "robot": "R4", "start": 31},
+{"task": "T33", "robot": "R2", "start": 40},
+{"task": "T34", "robot": "R3", "start": 40},
+{"task": "T35", "robot": "R3", "start": 44},
+{"task": "T36", "robot": "R1", "start": 45},
+{"task": "T37", "robot": "R2", "start": 47},
+{"task": "T38", "robot": "R3", "start": 49},
+{"task": "T39", "robot": "R1", "start": 49},
+{"task": "T40", "robot": "R1", "start": 57},
+{"task": "T41", "robot": "R2", "start": 53},
+{"task": "T42", "robot": "R1", "start": 64},
+{"task": "T43", "robot": "R4", "start": 63},
+{"task": "T44", "robot": "R2", "start": 61},
+{"task": "T45", "robot": "R1", "start": 72}]
+```
+
+**Makespan: 74**

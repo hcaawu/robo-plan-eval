@@ -1,0 +1,46 @@
+## Schedule
+
+The schedule is feasible with makespan **53**, within the deadline of 58. I checked every precedence, robot, tool, zone-capacity, cavity, and travel rule against it.
+
+Key points:
+- **Critical chain:** T1 → T6 → T11 → T16 → T18 → T19 → T21 → T24 → T25 → T26 → T28 → T29 keeps the Fixture work on track with no idle gaps.
+- **R4 travel:** starts at Bench2 (T2 0–3), travels 3–5 to Bench1 for T6 at 6, and travels 18–20 from Bench1 to the Fixture for T21 at 20.
+- **Zone and tool limits:** at most 2 tasks per zone at any time, and no overlapping use of the Press, Screwdriver, or Torque wrench.
+- **Cavities:** T18, T19, T20 and T19, T21, T27 do not overlap.
+
+```json
+[
+{"task": "T1", "robot": "R3", "start": 0},
+{"task": "T2", "robot": "R4", "start": 0},
+{"task": "T3", "robot": "R3", "start": 6},
+{"task": "T4", "robot": "R2", "start": 0},
+{"task": "T5", "robot": "R4", "start": 15},
+{"task": "T6", "robot": "R4", "start": 6},
+{"task": "T7", "robot": "R2", "start": 8},
+{"task": "T8", "robot": "R4", "start": 10},
+{"task": "T9", "robot": "R2", "start": 16},
+{"task": "T10", "robot": "R3", "start": 28},
+{"task": "T11", "robot": "R3", "start": 10},
+{"task": "T12", "robot": "R2", "start": 28},
+{"task": "T13", "robot": "R3", "start": 20},
+{"task": "T14", "robot": "R2", "start": 22},
+{"task": "T15", "robot": "R3", "start": 31},
+{"task": "T16", "robot": "R3", "start": 12},
+{"task": "T17", "robot": "R1", "start": 0},
+{"task": "T18", "robot": "R3", "start": 15},
+{"task": "T19", "robot": "R3", "start": 19},
+{"task": "T20", "robot": "R3", "start": 22},
+{"task": "T21", "robot": "R4", "start": 20},
+{"task": "T22", "robot": "R3", "start": 34},
+{"task": "T23", "robot": "R1", "start": 36},
+{"task": "T24", "robot": "R4", "start": 26},
+{"task": "T25", "robot": "R1", "start": 31},
+{"task": "T26", "robot": "R4", "start": 36},
+{"task": "T27", "robot": "R3", "start": 44},
+{"task": "T28", "robot": "R4", "start": 42},
+{"task": "T29", "robot": "R4", "start": 48},
+{"task": "T30", "robot": "R3", "start": 49}
+]
+```
+
+**Makespan: 53**

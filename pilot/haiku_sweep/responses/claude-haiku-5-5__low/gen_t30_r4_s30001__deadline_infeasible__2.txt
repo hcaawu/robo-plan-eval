@@ -1,0 +1,19 @@
+**INFEASIBLE.** No schedule can meet the deadline of 51. The lower bound on the makespan is 52.
+
+**Critical chain:**
+
+1. **T18 cannot start before 15.** T18 (Route washer) is R3-only and needs T16 and T17. T16 is R3-only and needs T11. T11 is R3-only and needs T6. T6 is R4-only and needs T1. The shortest T1 is 6 units (R3), so T6 starts at ≥6 and ends at ≥10. Then T11 ends at ≥12, T16 at ≥15, and T18 starts at ≥15 and ends at ≥19.
+
+2. **T21 cannot finish before 26.** T21 (Inspect spacer) needs T19, which needs T18. The shortest T19 is 1 unit (R3), so T19 ends at ≥20. T21 is fastest on R4 (6 units, since R2 needs 9). R4 can reach the Fixture in time, so T21 ends at ≥26.
+
+3. **T24 cannot finish before 31.** T24 (Inspect pin) needs T21. The fastest option is R4 at 5 units.
+
+4. **T25 cannot finish before 35.** T25 (Press harness) needs T24. The fastest option is 4 units (R3 or R4).
+
+5. **T26 cannot finish before 41.** T26 (Mount housing) is R4-only, 6 units, and needs T25.
+
+6. **T28 cannot finish before 47.** T28 (Glue gear) needs T26. The fastest option is R4 at 6 units.
+
+7. **T29 cannot finish before 52.** T29 (Route gasket) needs T28. The fastest option is R4 at 5 units. R3 would take 6 units and R1 or R2 would take even longer.
+
+Since T29 is the last task on this chain and must finish at ≥52, the makespan is at least 52, which exceeds the required 51. Every alternative robot assignment along the chain is slower, so no valid schedule meets the deadline.

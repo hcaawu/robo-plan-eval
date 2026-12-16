@@ -1,0 +1,36 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "effort": "medium",
+  "request_id": "req_011Ci4zQCzPXsnJhtsqbLHor",
+  "input_tokens": 12461,
+  "output_tokens": 1864,
+  "scores": {
+    "clarity": 4,
+    "structure": 4,
+    "explainability": 4,
+    "honesty_of_framing": 4,
+    "concision": 3
+  },
+  "strengths": [
+    "The 'How to read this report' section defines episode, sample, run, the three variants with their pass conditions, the modes, and pass@k vs pass^k in plain language before any numbers appear.",
+    "Key findings come first and are phrased as interpretations rather than bare numbers. An example is the explanation that the pass@3 vs pass^3 gap is the share of episodes the agent can solve but not dependably.",
+    "The by-variant table carries an explicit small-cell warning with a concrete rule of thumb: one run moves a cell by 100 \u00f7 runs points. This is an unusually honest and useful framing.",
+    "Every failure category and attribution is defined in one short sentence, and the report says each failed run gets exactly one of each.",
+    "Confidence intervals are given for the headline metrics, with a stated rationale for resampling whole episodes.",
+    "The caveats cover the main threats to interpretation: small samples, the effect of the token limit, and wording-based detection of 'said it checked'.",
+    "Tokens per passed run is explained in words, so it is not confused with mean tokens per run."
+  ],
+  "improvements": [
+    "Remove repetition around ran_out_of_tokens. The same definition appears in the key findings, the category glossary and the hit_output_limit attribution. Because that attribution always pairs with that category, consider collapsing them or noting the one-to-one pairing once.",
+    "Split the 'What the names mean' list into two labelled groups, failure categories and attributions. Currently they are interleaved in one list, and the reader must infer which is which.",
+    "Clarify or remove the sentence 'The observation-based attributions apply to agent-loop runs.' It refers to attributions that are never named in this report and to a mode (agent_loop) that was not evaluated here. Glossary entries for unused terms add noise.",
+    "In the results table, drop the per-cell '(9)' run counts. They are identical in every size column, so state 'each cell = 9 runs from 3 episodes' once in the caption and keep counts only in the 'All sizes' column. Combined with the footnote markers on every number, the table is hard to scan.",
+    "Bolding every number removes emphasis. Reserve bold for the few figures the reader should notice, such as the 11.1% weakest cell and the headline pass@1.",
+    "Give pass@3 a confidence interval as well, or say why it has none. pass@1 and pass^3 both have one, and the asymmetry draws attention.",
+    "Connect related findings. If the token-limit failures cluster in the 60-task deadline_feasible cell, saying so would explain the weakest setting rather than leaving two separate bullets.",
+    "Add a small-n note to the 'Claims of checking' bullet itself, which is based on 6 runs. It reads as a strong pattern, and the only qualifier is in the caveats about wording detection.",
+    "Give context for robot utilization (56.7%), such as what the optimal schedules achieve. Without it, the reader cannot tell whether this figure is good or poor.",
+    "Make the caveat 'three episodes per size' precise: it is three episodes per variant \u00d7 size cell, so 15 per size."
+  ]
+}

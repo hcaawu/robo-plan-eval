@@ -1,0 +1,53 @@
+The schedule below satisfies all 14 rules and completes at **makespan = 90**. I checked precedence, robot and travel timing, tool exclusivity, zone capacity (≤2 per zone), and the three cavity constraints against the final times. The Fixture zone is the binding constraint in the last phase, so 90 is a feasible result rather than a proven optimum.
+
+```json
+[
+{"task": "T1", "robot": "R3", "start": 16},
+{"task": "T2", "robot": "R4", "start": 1},
+{"task": "T3", "robot": "R3", "start": 0},
+{"task": "T4", "robot": "R2", "start": 0},
+{"task": "T5", "robot": "R4", "start": 19},
+{"task": "T6", "robot": "R4", "start": 4},
+{"task": "T7", "robot": "R3", "start": 6},
+{"task": "T8", "robot": "R4", "start": 0},
+{"task": "T9", "robot": "R3", "start": 22},
+{"task": "T10", "robot": "R4", "start": 13},
+{"task": "T11", "robot": "R3", "start": 26},
+{"task": "T12", "robot": "R4", "start": 9},
+{"task": "T13", "robot": "R4", "start": 21},
+{"task": "T14", "robot": "R3", "start": 61},
+{"task": "T15", "robot": "R4", "start": 16},
+{"task": "T16", "robot": "R2", "start": 3},
+{"task": "T17", "robot": "R3", "start": 34},
+{"task": "T18", "robot": "R2", "start": 14},
+{"task": "T19", "robot": "R4", "start": 34},
+{"task": "T20", "robot": "R2", "start": 19},
+{"task": "T21", "robot": "R4", "start": 26},
+{"task": "T22", "robot": "R2", "start": 69},
+{"task": "T23", "robot": "R4", "start": 23},
+{"task": "T24", "robot": "R4", "start": 49},
+{"task": "T25", "robot": "R4", "start": 44},
+{"task": "T26", "robot": "R1", "start": 0},
+{"task": "T27", "robot": "R2", "start": 26},
+{"task": "T28", "robot": "R3", "start": 46},
+{"task": "T29", "robot": "R1", "start": 55},
+{"task": "T30", "robot": "R3", "start": 55},
+{"task": "T31", "robot": "R4", "start": 85},
+{"task": "T32", "robot": "R2", "start": 59},
+{"task": "T33", "robot": "R4", "start": 60},
+{"task": "T34", "robot": "R1", "start": 61},
+{"task": "T35", "robot": "R2", "start": 79},
+{"task": "T36", "robot": "R2", "start": 64},
+{"task": "T37", "robot": "R4", "start": 64},
+{"task": "T38", "robot": "R4", "start": 71},
+{"task": "T39", "robot": "R1", "start": 70},
+{"task": "T40", "robot": "R1", "start": 79},
+{"task": "T41", "robot": "R2", "start": 76},
+{"task": "T42", "robot": "R2", "start": 71},
+{"task": "T43", "robot": "R1", "start": 82},
+{"task": "T44", "robot": "R3", "start": 76},
+{"task": "T45", "robot": "R1", "start": 85}
+]
+```
+
+**Makespan: 90** (T45 finishes at 90; T31 finishes at 89).

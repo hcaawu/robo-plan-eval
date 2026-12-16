@@ -1,0 +1,47 @@
+## Schedule
+
+The makespan is **58**, which meets the deadline of 59.
+
+**Approach:** I first computed a lower bound from the critical chain T1 → T6 → T11 → T16 → T18 → T19 → T20 → T23 → T26 → T27 → T28 → T30. The bound is about 50 time units, including R4's initial 2-unit travel, so 59 is not ruled out. I then built a schedule by hand and checked every rule against it.
+
+**Key points of the plan:**
+- R4 starts with a 2-unit travel to Bench1 before T1, and makes one more Bench1-to-Fixture trip (27 to 29) before its Fixture tasks.
+- The Fixture holds at most 2 tasks at once. T21 (R3, 8 units) is placed last, at 50–58, because earlier placements would push the Fixture above two concurrent tasks.
+- Cavity1 (T23, T24, T29, T25) runs at 37–39, 40–41, 43–47, 47–51 with no overlaps. Cavity2 (T18, T23, T24) also has no overlaps.
+
+**Verification:** I checked precedence, robot single-occupancy, durations, tool exclusivity (Screwdriver, Torque wrench, Press), zone capacity (Bench1, Bench2, Fixture), both cavity constraints, and R4's travel rule. All hold.
+
+```json
+[{"task": "T1", "robot": "R4", "start": 2},
+{"task": "T2", "robot": "R2", "start": 0},
+{"task": "T3", "robot": "R3", "start": 0},
+{"task": "T4", "robot": "R2", "start": 8},
+{"task": "T5", "robot": "R4", "start": 7},
+{"task": "T6", "robot": "R3", "start": 7},
+{"task": "T7", "robot": "R2", "start": 4},
+{"task": "T8", "robot": "R3", "start": 2},
+{"task": "T9", "robot": "R2", "start": 13},
+{"task": "T10", "robot": "R3", "start": 17},
+{"task": "T11", "robot": "R3", "start": 13},
+{"task": "T12", "robot": "R2", "start": 16},
+{"task": "T13", "robot": "R3", "start": 19},
+{"task": "T14", "robot": "R2", "start": 17},
+{"task": "T15", "robot": "R4", "start": 22},
+{"task": "T16", "robot": "R4", "start": 17},
+{"task": "T17", "robot": "R1", "start": 0},
+{"task": "T18", "robot": "R2", "start": 22},
+{"task": "T19", "robot": "R1", "start": 24},
+{"task": "T20", "robot": "R3", "start": 31},
+{"task": "T21", "robot": "R3", "start": 50},
+{"task": "T22", "robot": "R4", "start": 37},
+{"task": "T23", "robot": "R2", "start": 37},
+{"task": "T24", "robot": "R4", "start": 40},
+{"task": "T25", "robot": "R1", "start": 47},
+{"task": "T26", "robot": "R1", "start": 39},
+{"task": "T27", "robot": "R2", "start": 43},
+{"task": "T28", "robot": "R2", "start": 47},
+{"task": "T29", "robot": "R4", "start": 43},
+{"task": "T30", "robot": "R2", "start": 49}]
+```
+
+**Makespan: 58** (last finisher T21, which runs 50–58).

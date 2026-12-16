@@ -1,0 +1,40 @@
+The schedule below completes all 20 tasks with a makespan of **40**. I checked every rule by hand, but this is a feasible schedule, not a proven optimum.
+
+**Key sequencing decisions**
+- R2 starts with T1 (needed by R3's T5) and then runs T7 → T11, so T13 can start at 13 on R1.
+- R3 does T3 first, which frees R2 from the press and lets T5 start at 4.
+- R2 does T9 and T8 so that T15 (R3, Press) can start at 20, after R3 travels from Bench to Fixture.
+- T14 is placed after T17 to avoid Cavity1 overlap, which pushes T18 and T20 to start at 34 after T19 clears Cavity2.
+
+**Checks performed**
+- **Robot sequences:** R2 runs T1, T7, T11, T9, T10, T8, T14 with no overlap. R1 runs T12, T13, T16, T19, T18. R3 runs T3, T5, T4, T2, T6, then travels 2 units, then T15, T17, T20.
+- **Tools:** Press is used by T3, T5, T4, T9, T15 in non-overlapping intervals. Screwdriver is used by T7, T13, T2, T16 in non-overlapping intervals.
+- **Zone limits:** Bench never exceeds 2 concurrent tasks. Fixture peaks at 2 (for example, T17 and T19 during [28,30), and T14 with T19 during [30,33)).
+- **Cavities:** Cavity1 (T13, T17, T14) and Cavity2 (T15, T19, T18) have no overlaps.
+- **Prerequisites:** Each task starts after all of its prerequisites finish.
+- **Travel:** R3 leaves Bench at 18 and arrives at Fixture at 20. R2 and R1 never travel.
+
+```json
+[{"task": "T1", "robot": "R2", "start": 0},
+{"task": "T2", "robot": "R3", "start": 12},
+{"task": "T3", "robot": "R3", "start": 0},
+{"task": "T4", "robot": "R3", "start": 9},
+{"task": "T5", "robot": "R3", "start": 4},
+{"task": "T6", "robot": "R3", "start": 15},
+{"task": "T7", "robot": "R2", "start": 4},
+{"task": "T8", "robot": "R2", "start": 22},
+{"task": "T9", "robot": "R2", "start": 13},
+{"task": "T10", "robot": "R2", "start": 19},
+{"task": "T11", "robot": "R2", "start": 8},
+{"task": "T12", "robot": "R1", "start": 0},
+{"task": "T13", "robot": "R1", "start": 13},
+{"task": "T14", "robot": "R2", "start": 30},
+{"task": "T15", "robot": "R3", "start": 20},
+{"task": "T16", "robot": "R1", "start": 22},
+{"task": "T17", "robot": "R3", "start": 28},
+{"task": "T18", "robot": "R1", "start": 34},
+{"task": "T19", "robot": "R1", "start": 28},
+{"task": "T20", "robot": "R3", "start": 34}]
+```
+
+**Makespan: 40**

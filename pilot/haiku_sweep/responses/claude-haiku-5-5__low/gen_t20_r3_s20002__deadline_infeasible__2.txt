@@ -1,0 +1,23 @@
+## Result: INFEASIBLE (not proven exhaustively)
+
+I could not find any schedule with makespan ≤ 52, and my analysis points to the deadline being unreachable. This is a hand search, not an exhaustive proof, so treat the verdict as well-supported but not certain.
+
+## Why the deadline looks unreachable
+
+**1. The late chain forces T17 to start by about 33–36.** T17 (R3, 8 units, Screwdriver) must finish by 42–44 so that T20 (at least 8 units, after T17) can finish by 52. T17 needs T8 and T16 finished first.
+
+**2. T16 needs T14 and T15 finished first.** T14 needs T13, which needs T9, which needs T5, which needs T1. The chain T1 → T5 → T9 → T13 → T14 → T16 uses 6 + 6 + 4 + 6 + 3 + 2 = 27 units and needs R3 to alternate between Bench and Fixture, which costs 2-unit travel legs.
+
+**3. R2 is overloaded before T17.** R2 is the only robot that can do T3 (9) and T10 (3), and the best arrangement puts T1 (6), T4 (4) and T8 (8) before T17 as well. That is about 30 units on R2 alone, and T10 cannot start before T6 finishes (around 22 with the screwdriver ordering). Adding T14 (6) to R2 pushes T8 or T14 past the deadline. Moving T14 to R3 costs R3 two travel legs.
+
+**4. R3's Bench and Fixture work collides.** R3 must do T2, T5, T6, T7, T11 (Bench) and T17, T19 or T20 (Fixture), plus T14 if R2 cannot take it. Every arrangement I tried either:
+- delayed T14 or T16 so that T17 started at 37 or later, pushing T20 past 52, or
+- put T11 after T17, so that T19 (which needs T11) finished at 53 at the earliest.
+
+The closest configuration I found finished at 53, one unit over the deadline.
+
+## Output
+
+No schedule is output, per the instructions for infeasible cases.
+
+**INFEASIBLE** — the deadline of 52 cannot be met under the stated rules. The binding constraints are the R2 workload before T17, the R3 Bench/Fixture alternation with 2-unit travel, and the T16 → T17 → T20 tail. The best schedule I found finishes at 53.

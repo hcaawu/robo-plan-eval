@@ -1,0 +1,45 @@
+## Schedule
+
+I built this schedule by hand and checked every rule against it. The critical chain is T1 → T6 → T11 → T16 → T18 (T18 cannot start before 22), followed by the Fixture-heavy tail on R1, R2 and R3. The schedule is feasible, but I did not prove it optimal.
+
+Key checks:
+- **Robots:** each robot runs one task at a time. R4's travel is 0–2 (to Bench1), 27–29 (to Fixture), and no others are needed since its later tasks stay in the same zone.
+- **Tools:** Screwdriver intervals [8,13), [16,17), [22,27), [40,48) do not overlap. Torque wrench [13,16), [17,19), [22,24), [31,37) do not overlap. Press is used only by T22.
+- **Zones:** Bench1, Bench2 and Fixture never exceed 2 concurrent tasks.
+- **Cavity1** (T23, T24, T25, T29) and **Cavity2** (T18, T23, T24) do not overlap.
+- **Precedence:** every task starts after all its prerequisites finish.
+
+```json
+[{"task": "T1", "robot": "R4", "start": 2},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R3", "start": 0},
+ {"task": "T4", "robot": "R2", "start": 8},
+ {"task": "T5", "robot": "R4", "start": 7},
+ {"task": "T6", "robot": "R3", "start": 7},
+ {"task": "T7", "robot": "R2", "start": 4},
+ {"task": "T8", "robot": "R3", "start": 19},
+ {"task": "T9", "robot": "R2", "start": 13},
+ {"task": "T10", "robot": "R3", "start": 17},
+ {"task": "T11", "robot": "R3", "start": 13},
+ {"task": "T12", "robot": "R2", "start": 16},
+ {"task": "T13", "robot": "R3", "start": 24},
+ {"task": "T14", "robot": "R2", "start": 17},
+ {"task": "T15", "robot": "R4", "start": 22},
+ {"task": "T16", "robot": "R4", "start": 17},
+ {"task": "T17", "robot": "R1", "start": 0},
+ {"task": "T18", "robot": "R2", "start": 22},
+ {"task": "T19", "robot": "R1", "start": 24},
+ {"task": "T20", "robot": "R3", "start": 31},
+ {"task": "T21", "robot": "R3", "start": 40},
+ {"task": "T22", "robot": "R1", "start": 37},
+ {"task": "T23", "robot": "R2", "start": 37},
+ {"task": "T24", "robot": "R4", "start": 39},
+ {"task": "T25", "robot": "R4", "start": 40},
+ {"task": "T26", "robot": "R1", "start": 44},
+ {"task": "T27", "robot": "R2", "start": 48},
+ {"task": "T28", "robot": "R2", "start": 52},
+ {"task": "T29", "robot": "R4", "start": 48},
+ {"task": "T30", "robot": "R1", "start": 54}]
+```
+
+**Makespan: 56**

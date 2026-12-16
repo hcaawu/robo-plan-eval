@@ -1,0 +1,55 @@
+## Feasible schedule (makespan 89)
+
+I built this by hand, so I checked it against the rules rather than with a solver. Every task is assigned to one listed robot with its listed duration. All prerequisites finish before their dependents start. Tools (Press, Screwdriver, Torque wrench), zone capacities (2 per zone), the three cavities, and the R3/R4 travel gaps were checked against the intervals.
+
+**Makespan: 89** (last tasks T31 and T45 finish at 89 and 86 respectively).
+
+```json
+[{"task": "T1", "robot": "R3", "start": 24},
+{"task": "T2", "robot": "R2", "start": 0},
+{"task": "T3", "robot": "R3", "start": 10},
+{"task": "T4", "robot": "R2", "start": 5},
+{"task": "T5", "robot": "R4", "start": 8},
+{"task": "T6", "robot": "R4", "start": 1},
+{"task": "T7", "robot": "R3", "start": 0},
+{"task": "T8", "robot": "R4", "start": 0},
+{"task": "T9", "robot": "R3", "start": 30},
+{"task": "T10", "robot": "R4", "start": 23},
+{"task": "T11", "robot": "R3", "start": 16},
+{"task": "T12", "robot": "R4", "start": 24},
+{"task": "T13", "robot": "R4", "start": 16},
+{"task": "T14", "robot": "R3", "start": 61},
+{"task": "T15", "robot": "R4", "start": 10},
+{"task": "T16", "robot": "R2", "start": 8},
+{"task": "T17", "robot": "R3", "start": 34},
+{"task": "T18", "robot": "R2", "start": 24},
+{"task": "T19", "robot": "R4", "start": 36},
+{"task": "T20", "robot": "R2", "start": 29},
+{"task": "T21", "robot": "R4", "start": 18},
+{"task": "T22", "robot": "R2", "start": 69},
+{"task": "T23", "robot": "R4", "start": 13},
+{"task": "T24", "robot": "R4", "start": 30},
+{"task": "T25", "robot": "R4", "start": 44},
+{"task": "T26", "robot": "R1", "start": 0},
+{"task": "T27", "robot": "R2", "start": 16},
+{"task": "T28", "robot": "R3", "start": 50},
+{"task": "T29", "robot": "R1", "start": 59},
+{"task": "T30", "robot": "R3", "start": 46},
+{"task": "T31", "robot": "R4", "start": 85},
+{"task": "T32", "robot": "R2", "start": 50},
+{"task": "T33", "robot": "R1", "start": 54},
+{"task": "T34", "robot": "R1", "start": 51},
+{"task": "T35", "robot": "R1", "start": 65},
+{"task": "T36", "robot": "R2", "start": 59},
+{"task": "T37", "robot": "R4", "start": 64},
+{"task": "T38", "robot": "R4", "start": 71},
+{"task": "T39", "robot": "R1", "start": 70},
+{"task": "T40", "robot": "R1", "start": 78},
+{"task": "T41", "robot": "R4", "start": 76},
+{"task": "T42", "robot": "R2", "start": 71},
+{"task": "T43", "robot": "R3", "start": 81},
+{"task": "T44", "robot": "R3", "start": 76},
+{"task": "T45", "robot": "R1", "start": 81}]
+```
+
+Because the schedule is hand-built and the search was not exhaustive, 89 is a feasible makespan, not a proven optimum. It does meet the deadline of 91.

@@ -1,0 +1,29 @@
+## Schedule (makespan = 30)
+
+**Key reasoning:** R3 must perform T1, T3, T5, T10 and T11 (26 time units, since only R3 can do them), and it must travel once from Bench to Fixture (2 units). That gives a lower bound of 28 for R3, so the deadline of 32 is achievable if R3 never idles. The schedule below achieves 30.
+
+**Checks against the rules:**
+- **Precedence:** T3 starts at 5 after T1; T4 at 7 after T1 and T2; T5 at 10 after T3; T6 at 10 after T4; T7 at 14 after T5; T9 at 12 after T6 and T8; T10 at 16 after T9; T11 at 22 after T7 and T10; T12 at 28 after T9.
+- **Robot capability and no overlap:** R3 runs T1, T3, T5 at Bench, travels 14→16, then runs T10, T11 at Fixture with no idle time. R2 runs T2, T4, T6, T7 without overlap. R1 runs T8, T9, T12 without overlap.
+- **Travel:** R3's only zone change is Bench→Fixture, which includes the required 2-unit travel (14→16).
+- **Tools:** Screwdriver is used by T5 [10,14) and T12 [28,30), which do not overlap. The Press tool is not required by any task listed for it.
+- **Bench zone (≤2):** Peak concurrency is 2 (T1 with T2, T3 with T2, T3 with T4, T5 with T6).
+- **Fixture zone (≤2):** Tasks run one at a time.
+- **Cavity1 (T9–T12):** Intervals are [12,15), [16,22), [22,28), [28,30). None overlap.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R3", "start": 5},
+ {"task": "T4", "robot": "R2", "start": 7},
+ {"task": "T5", "robot": "R3", "start": 10},
+ {"task": "T6", "robot": "R2", "start": 10},
+ {"task": "T7", "robot": "R2", "start": 14},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 12},
+ {"task": "T10", "robot": "R3", "start": 16},
+ {"task": "T11", "robot": "R3", "start": 22},
+ {"task": "T12", "robot": "R1", "start": 28}]
+```
+
+**Makespan: 30** (the last task, T12, finishes at 30, within the deadline of 32).

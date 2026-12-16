@@ -1,0 +1,72 @@
+## Schedule
+
+The makespan is **93**. Every rule was checked against the schedule: precedences, robot and task eligibility, robot non-overlap, the travel gaps for the mobile robots (R4 and R5), zone capacities (2 per zone), the three tools, and the four cavities.
+
+```json
+[
+{"task": "T1", "robot": "R5", "start": 0},
+{"task": "T2", "robot": "R4", "start": 0},
+{"task": "T3", "robot": "R4", "start": 12},
+{"task": "T4", "robot": "R2", "start": 4},
+{"task": "T5", "robot": "R3", "start": 8},
+{"task": "T6", "robot": "R5", "start": 34},
+{"task": "T7", "robot": "R5", "start": 50},
+{"task": "T8", "robot": "R2", "start": 0},
+{"task": "T9", "robot": "R5", "start": 26},
+{"task": "T10", "robot": "R5", "start": 39},
+{"task": "T11", "robot": "R3", "start": 0},
+{"task": "T12", "robot": "R3", "start": 24},
+{"task": "T13", "robot": "R2", "start": 9},
+{"task": "T14", "robot": "R5", "start": 20},
+{"task": "T15", "robot": "R4", "start": 20},
+{"task": "T16", "robot": "R5", "start": 15},
+{"task": "T17", "robot": "R2", "start": 39},
+{"task": "T18", "robot": "R3", "start": 56},
+{"task": "T19", "robot": "R4", "start": 17},
+{"task": "T20", "robot": "R3", "start": 37},
+{"task": "T21", "robot": "R2", "start": 44},
+{"task": "T22", "robot": "R4", "start": 6},
+{"task": "T23", "robot": "R3", "start": 34},
+{"task": "T24", "robot": "R5", "start": 42},
+{"task": "T25", "robot": "R3", "start": 29},
+{"task": "T26", "robot": "R2", "start": 49},
+{"task": "T27", "robot": "R3", "start": 21},
+{"task": "T28", "robot": "R2", "start": 41},
+{"task": "T29", "robot": "R3", "start": 61},
+{"task": "T30", "robot": "R4", "start": 19},
+{"task": "T31", "robot": "R4", "start": 52},
+{"task": "T32", "robot": "R4", "start": 58},
+{"task": "T33", "robot": "R5", "start": 12},
+{"task": "T34", "robot": "R1", "start": 0},
+{"task": "T35", "robot": "R3", "start": 15},
+{"task": "T36", "robot": "R2", "start": 21},
+{"task": "T37", "robot": "R1", "start": 20},
+{"task": "T38", "robot": "R1", "start": 28},
+{"task": "T39", "robot": "R4", "start": 28},
+{"task": "T40", "robot": "R2", "start": 35},
+{"task": "T41", "robot": "R2", "start": 33},
+{"task": "T42", "robot": "R1", "start": 90},
+{"task": "T43", "robot": "R1", "start": 35},
+{"task": "T44", "robot": "R4", "start": 44},
+{"task": "T45", "robot": "R3", "start": 50},
+{"task": "T46", "robot": "R1", "start": 46},
+{"task": "T47", "robot": "R1", "start": 53},
+{"task": "T48", "robot": "R1", "start": 56},
+{"task": "T49", "robot": "R2", "start": 63},
+{"task": "T50", "robot": "R1", "start": 62},
+{"task": "T51", "robot": "R2", "start": 62},
+{"task": "T52", "robot": "R3", "start": 70},
+{"task": "T53", "robot": "R4", "start": 64},
+{"task": "T54", "robot": "R2", "start": 74},
+{"task": "T55", "robot": "R4", "start": 66},
+{"task": "T56", "robot": "R3", "start": 78},
+{"task": "T57", "robot": "R4", "start": 82},
+{"task": "T58", "robot": "R4", "start": 70},
+{"task": "T59", "robot": "R1", "start": 82},
+{"task": "T60", "robot": "R4", "start": 90}
+]
+```
+
+**Makespan: 93**
+
+This is a feasible schedule, not a proven optimum. The fixture chain (T35 → T36 → T38/T39 → T41 → T43 → T44 → T45 → T47 → T48 → T51 → … → T57 → T60) is the main constraint, and I did not search for tighter packings.

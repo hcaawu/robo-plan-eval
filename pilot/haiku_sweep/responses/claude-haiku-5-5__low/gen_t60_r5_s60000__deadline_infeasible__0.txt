@@ -1,0 +1,14 @@
+I can't produce a schedule I'm confident satisfies every rule with makespan ≤ 69, and I haven't found a proof that none exists, so I'm not answering `INFEASIBLE` either.
+
+**What I checked**
+
+- **Critical chain:** T6 (R4, 6) → T17 (R4, 6) → T28 (R5, 2) → T37 (R3/R4, 3–4) → T40 (4–5) → T42 (3) → T45 (R2, 9) → T47 (R5, 3) → T49 (R4, 4) → T51 (6) → T53 (4–5) → T54 (R2, 3) → T56 (R5, 2) → T58 (R4, 4) → T60 (R5, 5). With best-case durations and no conflicts this is about 65 time units. Each handoff between zones for a mobile robot adds 2 more.
+- **Resource conflicts on the chain:** R3 is needed for T23 (8 units, must finish before T42) and T37 (on the chain). R4 is needed for T33 (which gates the T35→T36→T38 branch), T37 or T42, and several later fixture tasks. Resolving these conflicts pushes the chain to roughly 67–70. That range sits right at the deadline.
+- **Fixture load:** The 27 fixture tasks total about 100 units of minimum work across 2 slots, so the zone capacity alone allows about 50 time units. This is not the binding constraint.
+- **Cavities and tools:** Cavity1 (T40, T48, T53), Cavity2 (T45, T52, T58), Cavity3 (T51, T54, T59), and Cavity4 (T38, T47, T48, T52) all fit within the chain timing, but T48 has to be squeezed between T40 and T52.
+
+**Where this leaves things**
+
+A makespan of about 67 looks achievable on paper, so I don't think `INFEASIBLE` is justified. However, placing all 60 tasks with the travel delays, tool locks, cavity locks, and 2-per-zone limits, and then verifying each rule, is more work than I could complete reliably here. Any schedule I wrote down without that check could silently break a rule.
+
+If you want, I can continue by fixing the chain assignments above (T37 on R4 or R3, T42 on R4, T40 on R5) and then filling in the Bench1 and Bench2 tasks, checking each constraint as I go.

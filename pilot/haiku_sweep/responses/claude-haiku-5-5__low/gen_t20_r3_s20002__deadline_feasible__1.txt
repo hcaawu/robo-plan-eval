@@ -1,0 +1,35 @@
+## Schedule (makespan 57)
+
+The plan keeps R3 on its bench-only work first, then moves it to the Fixture for T14 and T17, and runs T20 on R2 last. I checked every rule against the timeline:
+
+- **Precedence:** every task starts after its prerequisites finish (e.g., T9 at 18 after T5 ends at 18; T20 at 47 after T17 ends at 47).
+- **Robots:** no overlaps. R3 travels 32–34 between T11 (Bench) and T14 (Fixture), and T17 needs no travel because it follows T14 in the same zone.
+- **Tools:** Screwdriver is used by T6 [6,12), T9 [18,22), T7 [24,26), T8 [26,34), T17 [39,47), with no overlap. Press is used only by T14 [34,37).
+- **Bench (≤2):** maximum concurrency is 2 (e.g., T1/T2 at 0–6, T5/T10 at 12–15, T8/T11 at 26–32).
+- **Fixture (≤2):** maximum concurrency is 2 (e.g., T14/T19 at 34–37).
+- **Cavity1** (T13 [24,30), T18 [20,24), T19 [34,37), T20 [47,57)) and **Cavity2** (T15 [15,20), T13, T20) have no overlaps.
+
+```json
+[{"task": "T1", "robot": "R2", "start": 0},
+ {"task": "T2", "robot": "R3", "start": 0},
+ {"task": "T3", "robot": "R2", "start": 15},
+ {"task": "T4", "robot": "R2", "start": 6},
+ {"task": "T5", "robot": "R3", "start": 12},
+ {"task": "T6", "robot": "R3", "start": 6},
+ {"task": "T7", "robot": "R3", "start": 24},
+ {"task": "T8", "robot": "R2", "start": 26},
+ {"task": "T9", "robot": "R3", "start": 18},
+ {"task": "T10", "robot": "R2", "start": 12},
+ {"task": "T11", "robot": "R3", "start": 26},
+ {"task": "T12", "robot": "R1", "start": 0},
+ {"task": "T13", "robot": "R1", "start": 24},
+ {"task": "T14", "robot": "R3", "start": 34},
+ {"task": "T15", "robot": "R1", "start": 15},
+ {"task": "T16", "robot": "R1", "start": 37},
+ {"task": "T17", "robot": "R3", "start": 39},
+ {"task": "T18", "robot": "R1", "start": 20},
+ {"task": "T19", "robot": "R2", "start": 34},
+ {"task": "T20", "robot": "R2", "start": 47}]
+```
+
+**Makespan: 57** (T20 finishes at 57, within the deadline of 59).

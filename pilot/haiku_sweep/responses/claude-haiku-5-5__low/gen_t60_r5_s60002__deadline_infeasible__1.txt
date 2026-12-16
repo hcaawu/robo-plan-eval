@@ -1,0 +1,19 @@
+## INFEASIBLE
+
+No schedule can meet the deadline of 83, because Robot R1 is overloaded and cannot start its real work early enough.
+
+**R1 workload.** R1 is the only robot for 16 fixture tasks. Its only task with no fixture prerequisite is T34 (duration 3). The other 15 tasks total 72 time units (T40 5, T41 7, T43 8, T44 4, T46 4, T47 6, T48 4, T50 4, T51 2, T52 8, T53 5, T54 3, T56 3, T58 7, T60 2).
+
+**Earliest start for R1's other tasks.** Every R1 task other than T34 depends, directly or indirectly, on T38. The earliest T38 can finish is 16, by this chain:
+- T11 (R4, 3) finishes at ≥3, so T22 (R3, 4) finishes at ≥7.
+- T33 (R3, 2, needs T22) finishes at ≥9.
+- T35 (R2, 1, needs T33 and T34) finishes at ≥10.
+- T5 (R3, 6) finishes at ≥6, so T16 (R4, 3) finishes at ≥9, so T27 (R5, 2, the fastest option) finishes at ≥11.
+- T37 (R3, 3, needs T27 and T35) finishes at ≥14.
+- T38 (R2, 2, needs T37) finishes at ≥16.
+
+Every R1 task except T34 is reachable only through T38, so none can start before 16. This holds even before considering resource conflicts.
+
+**Makespan bound.** After T34 (done at 3), R1 has nothing to do until time 16 and then must run 72 units of work without interruption. That gives a makespan of at least 16 + 72 = 88, which exceeds 83.
+
+Since no schedule can meet the deadline, I am not outputting a schedule.

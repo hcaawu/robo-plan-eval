@@ -1,0 +1,52 @@
+## Feasibility
+
+A feasible schedule exists. The critical chain is T1 → T6 → T11 → T16 → T18 → T19 → T20 → T23 → T26 → T27 → T28 → T30. R4 must travel from Bench2 to Bench1 before T1, which pushes T1 to start at 2. That chain alone gives a lower bound of 2 + 5 + 6 + 4 + 5 + 2 + 3 + 7 + 6 + 2 + 2 + 4 + 6 + 2 + 2 + 1 = 57 time units, since it cannot be shortened below these durations. The schedule below meets that bound, and the deadline of 59 has 2 units of slack.
+
+## Schedule
+
+Robot assignments by zone:
+- **Bench2 (R2 only):** T4, T2, T9, T14, T7, T12 run back to back from time 0 to 20.
+- **Bench1 (R3 and R4):** R4 does T1, T5, T16, T15; R3 does T3, T6, T11, T10, T8, T13.
+- **Fixture:** R1 does T17, T19, T26, T27; R2 does T18, T23, T22, T24, T28, T30; R3 does T20, T21; R4 does T25, T29.
+
+Checks I performed:
+- **Precedence:** every start time is at or after the finish of all its prerequisites.
+- **Robots:** no robot has overlapping tasks. R4's travel is 0–2 (Bench2→Bench1) and 27–29 (Bench1→Fixture).
+- **Tools:** Screwdriver (T4, T12, T15, T21), Torque wrench (T9, T10, T18, T20) and Press (T22) never overlap.
+- **Zone capacity:** Bench1 and Fixture never exceed 2 concurrent tasks; Bench2 never exceeds 1.
+- **Cavity1** (T23 37–39, T24 41–44, T25 45–49, T29 49–53) and **Cavity2** (T18 22–24, T23 37–39, T24 41–44) have no overlaps.
+
+```json
+[{"task": "T1", "robot": "R4", "start": 2},
+ {"task": "T2", "robot": "R2", "start": 5},
+ {"task": "T3", "robot": "R3", "start": 0},
+ {"task": "T4", "robot": "R2", "start": 0},
+ {"task": "T5", "robot": "R4", "start": 7},
+ {"task": "T6", "robot": "R3", "start": 7},
+ {"task": "T7", "robot": "R2", "start": 15},
+ {"task": "T8", "robot": "R3", "start": 19},
+ {"task": "T9", "robot": "R2", "start": 9},
+ {"task": "T10", "robot": "R3", "start": 17},
+ {"task": "T11", "robot": "R3", "start": 13},
+ {"task": "T12", "robot": "R2", "start": 19},
+ {"task": "T13", "robot": "R3", "start": 24},
+ {"task": "T14", "robot": "R2", "start": 12},
+ {"task": "T15", "robot": "R4", "start": 22},
+ {"task": "T16", "robot": "R4", "start": 17},
+ {"task": "T17", "robot": "R1", "start": 0},
+ {"task": "T18", "robot": "R2", "start": 22},
+ {"task": "T19", "robot": "R1", "start": 24},
+ {"task": "T20", "robot": "R3", "start": 31},
+ {"task": "T21", "robot": "R3", "start": 37},
+ {"task": "T22", "robot": "R2", "start": 39},
+ {"task": "T23", "robot": "R2", "start": 37},
+ {"task": "T24", "robot": "R2", "start": 41},
+ {"task": "T25", "robot": "R4", "start": 45},
+ {"task": "T26", "robot": "R1", "start": 44},
+ {"task": "T27", "robot": "R1", "start": 48},
+ {"task": "T28", "robot": "R2", "start": 54},
+ {"task": "T29", "robot": "R4", "start": 49},
+ {"task": "T30", "robot": "R2", "start": 56}]
+```
+
+**Makespan: 57** (≤ 59, deadline met). The last task, T30, finishes at time 57.

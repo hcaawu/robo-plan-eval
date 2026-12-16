@@ -1,0 +1,32 @@
+## Schedule
+
+The critical chain is T2 → T4 → T6 → T11 → T12. R3 does T4, T6, and T11, and R2 does the rest of the bench work and T12. T9 is placed last because it needs T7 (which finishes at 28) and cannot overlap T11 and T12 in the cavity.
+
+**Checks:**
+- **Prerequisites:** T3 starts at 6 after T1 ends at 6. T4 starts at 4 after T2 ends at 4. T5 starts at 14 after T3 ends at 14. T6 starts at 13 after T4 ends at 13. T7 starts at 22 after T5 ends at 22. T10 starts at 4 after T8 ends at 3. T11 starts at 23 after T6 ends at 21 and T8 ends at 3. T12 starts at 29 after T11 ends at 29. T9 starts at 33 after T7 ends at 28.
+- **Press:** T2 [0,4), T10 [4,7), T7 [22,28) do not overlap.
+- **Screwdriver:** only T9 uses it.
+- **Cavity1 (T9–T12):** T10 is outside the cavity group's window, and T11 [23,29), T12 [29,33), T9 [33,38) do not overlap.
+- **Bench concurrency:** at most 2 tasks at any time (e.g., T1 with T4 during [4,6), T5 with T6 during [14,21)).
+- **Fixture concurrency:** at most 2 tasks at any time (T10 and T8 never overlap, and T11 and T12 never overlap T9).
+- **R3 travel:** R3 is at Bench from 0 to 21 (T4, T6), then travels 2 units to the Fixture, arriving at 23 for T11.
+- **R1, R2:** R1 stays at the Fixture for T8, T10, T9. R2 needs no travel.
+
+```json
+[{"task": "T1", "robot": "R2", "start": 4},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R2", "start": 6},
+ {"task": "T4", "robot": "R3", "start": 4},
+ {"task": "T5", "robot": "R2", "start": 14},
+ {"task": "T6", "robot": "R3", "start": 13},
+ {"task": "T7", "robot": "R2", "start": 22},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 33},
+ {"task": "T10", "robot": "R1", "start": 4},
+ {"task": "T11", "robot": "R3", "start": 23},
+ {"task": "T12", "robot": "R2", "start": 29}]
+```
+
+**Makespan: 38**
+
+I did not prove this is optimal. A lower bound from the chain alone is about 33, but the cavity constraint and the T7 → T9 dependency push T9 to the end in this schedule.

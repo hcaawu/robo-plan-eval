@@ -1,0 +1,33 @@
+## Schedule
+
+I built a feasible schedule with makespan 38, which meets the deadline of 42.
+
+**Approach:** R3 handles the Bench chain T4 → T6 back-to-back, then travels to the Fixture for T11. R2 runs the Press-dependent and T1/T3/T5 work at the Bench, then T12 at the Fixture. R1 handles T8, T10, and T9.
+
+**Checks against the rules:**
+- **Precedences:** T1 ends at 6 before T3 starts at 6; T3→T5→T7 are chained on R2; T2 ends at 4 before T4 starts at 4; T4 ends at 13 before T6 starts at 13; T6 ends at 21 before T11 (starts 23, after travel); T8 ends at 3 before T10 (starts 4), T11 and T9; T7 ends at 28 before T9 starts at 33; T11 ends at 29 before T12 starts at 29.
+- **Robot overlap:** No robot has two tasks at once. R3 is idle during its 2-unit trip from Bench to Fixture (21→23).
+- **Tools:** Press is used by T2 [0,4), T10 [4,7), T7 [22,28), with no overlaps (half-open boundaries touch at 4). Screwdriver is used only by T9.
+- **Bench zone (max 2):** At most two Bench tasks run at any moment (e.g., T1 and T4 during [4,6); T5 and T6 during [14,21)).
+- **Fixture zone (max 2):** Fixture tasks never overlap (T8, T10, T11, T12, T9 are sequential).
+- **Cavity1 (T9–T12):** Intervals are T10 [4,7), T11 [23,29), T12 [29,33), T9 [33,38). None overlap.
+- **Travel:** R3 starts at Bench, does T4 and T6 at Bench with no travel, then travels 2 units before T11 at the Fixture.
+
+```json
+[
+{"task": "T1", "robot": "R2", "start": 4},
+{"task": "T2", "robot": "R2", "start": 0},
+{"task": "T3", "robot": "R2", "start": 6},
+{"task": "T4", "robot": "R3", "start": 4},
+{"task": "T5", "robot": "R2", "start": 14},
+{"task": "T6", "robot": "R3", "start": 13},
+{"task": "T7", "robot": "R2", "start": 22},
+{"task": "T8", "robot": "R1", "start": 0},
+{"task": "T9", "robot": "R1", "start": 33},
+{"task": "T10", "robot": "R1", "start": 4},
+{"task": "T11", "robot": "R3", "start": 23},
+{"task": "T12", "robot": "R2", "start": 29}
+]
+```
+
+**Makespan: 38**

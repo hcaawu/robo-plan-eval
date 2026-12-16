@@ -1,0 +1,55 @@
+## Schedule
+
+I found a feasible schedule with makespan 86, within the deadline of 91, so this is not an INFEASIBLE case. I checked every rule by hand against the timeline: robot and tool overlaps, the 2-task limit per zone, the three cavity constraints, travel gaps for R3 and R4, and all prerequisites.
+
+Makespan: **86**
+
+```json
+[
+{"task": "T1", "robot": "R3", "start": 10},
+{"task": "T2", "robot": "R2", "start": 0},
+{"task": "T3", "robot": "R3", "start": 30},
+{"task": "T4", "robot": "R2", "start": 5},
+{"task": "T5", "robot": "R4", "start": 9},
+{"task": "T6", "robot": "R4", "start": 0},
+{"task": "T7", "robot": "R3", "start": 0},
+{"task": "T8", "robot": "R4", "start": 5},
+{"task": "T9", "robot": "R3", "start": 16},
+{"task": "T10", "robot": "R4", "start": 6},
+{"task": "T11", "robot": "R3", "start": 36},
+{"task": "T12", "robot": "R4", "start": 24},
+{"task": "T13", "robot": "R4", "start": 14},
+{"task": "T14", "robot": "R3", "start": 61},
+{"task": "T15", "robot": "R4", "start": 11},
+{"task": "T16", "robot": "R2", "start": 8},
+{"task": "T17", "robot": "R3", "start": 20},
+{"task": "T18", "robot": "R2", "start": 14},
+{"task": "T19", "robot": "R4", "start": 44},
+{"task": "T20", "robot": "R2", "start": 28},
+{"task": "T21", "robot": "R4", "start": 19},
+{"task": "T22", "robot": "R2", "start": 70},
+{"task": "T23", "robot": "R4", "start": 16},
+{"task": "T24", "robot": "R4", "start": 30},
+{"task": "T25", "robot": "R4", "start": 36},
+{"task": "T26", "robot": "R1", "start": 0},
+{"task": "T27", "robot": "R2", "start": 19},
+{"task": "T28", "robot": "R3", "start": 50},
+{"task": "T29", "robot": "R1", "start": 64},
+{"task": "T30", "robot": "R3", "start": 46},
+{"task": "T31", "robot": "R4", "start": 70},
+{"task": "T32", "robot": "R1", "start": 50},
+{"task": "T33", "robot": "R4", "start": 55},
+{"task": "T34", "robot": "R1", "start": 52},
+{"task": "T35", "robot": "R1", "start": 70},
+{"task": "T36", "robot": "R2", "start": 59},
+{"task": "T37", "robot": "R4", "start": 59},
+{"task": "T38", "robot": "R4", "start": 74},
+{"task": "T39", "robot": "R4", "start": 65},
+{"task": "T40", "robot": "R4", "start": 83},
+{"task": "T41", "robot": "R4", "start": 79},
+{"task": "T42", "robot": "R2", "start": 75},
+{"task": "T43", "robot": "R4", "start": 81},
+{"task": "T44", "robot": "R1", "start": 80},
+{"task": "T45", "robot": "R1", "start": 81}
+]
+```

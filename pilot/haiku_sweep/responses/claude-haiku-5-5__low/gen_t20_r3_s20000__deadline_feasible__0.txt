@@ -1,0 +1,64 @@
+The schedule below meets every rule and finishes at **makespan 41**, within the deadline of 42.
+
+**Key constraints:**
+- The chain T1 → T5 → T9 → T15 and the Press tool are the tightest, because T9 is done by R3 at Bench and T15 is at the Fixture, so R3 must spend 2 units travelling between them.
+- T11 → T13 (Cavity1) and T16 → T19 → T20 form the critical path. T20 is done by R3 to shorten the R1 chain.
+- R3 starts at Bench, so T2, T6, T10 and T5 and T9 are done there before its single trip to the Fixture for T15.
+
+**Schedule:**
+
+| Robot | Task | Zone | Start | End |
+|---|---|---|---|---|
+| R1 | T12 | Fixture | 0 | 3 |
+| R2 | T1 | Bench | 0 | 4 |
+| R3 | T2 | Bench | 0 | 3 |
+| R2 | T3 | Bench | 4 | 8 |
+| R3 | T6 | Bench | 3 | 6 |
+| R3 | T10 | Bench | 6 | 8 |
+| R2 | T7 | Bench | 8 | 12 |
+| R3 | T5 | Bench | 8 | 13 |
+| R2 | T11 | Bench | 12 | 17 |
+| R3 | T9 | Bench | 13 | 20 |
+| R1 | T13 | Fixture | 17 | 22 |
+| R2 | T4 | Bench | 20 | 22 |
+| R2 | T8 | Bench | 22 | 27 |
+| R3 | T15 | Fixture | 22 | 24 (travel 20–22) |
+| R1 | T16 | Fixture | 24 | 30 |
+| R2 | T14 | Fixture | 27 | 31 |
+| R1 | T19 | Fixture | 30 | 35 |
+| R3 | T17 | Fixture | 33 | 35 |
+| R2 | T18 | Fixture | 35 | 40 |
+| R3 | T20 | Fixture | 35 | 41 |
+
+**Checks:**
+- **Tools:** Press is used by T3 [4,8), T5 [8,13), T9 [13,20), T4 [20,22), T15 [22,24) with no overlap. Screwdriver is used by T2 [0,3), T7 [8,12), T13 [17,22), T16 [24,30) with no overlap.
+- **Cavity1** (T13, T14, T17): [17,22), [27,31), [33,35) do not overlap.
+- **Cavity2** (T15, T18, T19): [22,24), [30,35), [35,40) do not overlap.
+- **Zone limits:** Bench never has more than 2 tasks at once. Fixture never has more than 2 (at most T16 and T14, or T19 and T17, or T18 and T20 together).
+- **R3 travel:** the only Bench-to-Fixture move is after T9, with the 2-unit trip at [20,22). R3 starts at Bench, and T17 and T20 follow T15 at the Fixture without moving zones.
+- **Dependencies:** each task starts only after all its prerequisites finish, and no robot runs two tasks at once.
+
+```json
+[{"task": "T1", "robot": "R2", "start": 0},
+{"task": "T2", "robot": "R3", "start": 0},
+{"task": "T3", "robot": "R2", "start": 4},
+{"task": "T4", "robot": "R2", "start": 20},
+{"task": "T5", "robot": "R3", "start": 8},
+{"task": "T6", "robot": "R3", "start": 3},
+{"task": "T7", "robot": "R2", "start": 8},
+{"task": "T8", "robot": "R2", "start": 22},
+{"task": "T9", "robot": "R3", "start": 13},
+{"task": "T10", "robot": "R3", "start": 6},
+{"task": "T11", "robot": "R2", "start": 12},
+{"task": "T12", "robot": "R1", "start": 0},
+{"task": "T13", "robot": "R1", "start": 17},
+{"task": "T14", "robot": "R2", "start": 27},
+{"task": "T15", "robot": "R3", "start": 22},
+{"task": "T16", "robot": "R1", "start": 24},
+{"task": "T17", "robot": "R3", "start": 33},
+{"task": "T18", "robot": "R2", "start": 35},
+{"task": "T19", "robot": "R1", "start": 30},
+{"task": "T20", "robot": "R3", "start": 35}]
+```
+
+Makespan: **41**

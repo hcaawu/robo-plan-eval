@@ -1,0 +1,711 @@
+{
+ "trace_version": "1",
+ "episode": {
+  "episode_id": "gen_t45_r4_s45002__deadline_infeasible",
+  "scenario": {
+   "name": "gen_t45_r4_s45002",
+   "description": "4 robots assemble a product. Sub-assemblies are built at Bench1, Bench2; final assembly happens at the Fixture.",
+   "params": {
+    "n_tasks": 45,
+    "n_robots": 4,
+    "n_benches": 2,
+    "n_tools": 3,
+    "tool_frac": 0.35,
+    "n_groups": 3,
+    "fixture_capacity": 2,
+    "travel_time": 2,
+    "n_mobile": 2,
+    "eligibility": 0.55,
+    "seed": 45002
+   },
+   "robots": {
+    "R1": {
+     "desc": "Fixed arm next to the Fixture. Reaches only the Fixture.",
+     "start_zone": "Fixture",
+     "travel_time": 0
+    },
+    "R2": {
+     "desc": "Fixed arm mounted between Bench2 and the Fixture; reaches both with no travel.",
+     "start_zone": "Bench2",
+     "travel_time": 0
+    },
+    "R3": {
+     "desc": "Mobile arm. Starts at Bench1. Moving between any two zones takes 2 time units, during which it can do nothing else.",
+     "start_zone": "Bench1",
+     "travel_time": 2
+    },
+    "R4": {
+     "desc": "Mobile arm. Starts at Bench2. Moving between any two zones takes 2 time units, during which it can do nothing else.",
+     "start_zone": "Bench2",
+     "travel_time": 2
+    }
+   },
+   "tools": [
+    "Press",
+    "Screwdriver",
+    "Torque wrench"
+   ],
+   "zones": {
+    "Fixture": {
+     "capacity": 2
+    },
+    "Bench1": {
+     "capacity": 2
+    },
+    "Bench2": {
+     "capacity": 2
+    }
+   },
+   "exclusive_groups": {
+    "Cavity1": {
+     "tasks": [
+      "T28",
+      "T34",
+      "T38"
+     ],
+     "note": "Tasks T28, T34, T38 all work in the same cramped cavity; no two of them may overlap in time."
+    },
+    "Cavity2": {
+     "tasks": [
+      "T27",
+      "T40",
+      "T43"
+     ],
+     "note": "Tasks T27, T40, T43 all work in the same cramped cavity; no two of them may overlap in time."
+    },
+    "Cavity3": {
+     "tasks": [
+      "T27",
+      "T42",
+      "T43"
+     ],
+     "note": "Tasks T27, T42, T43 all work in the same cramped cavity; no two of them may overlap in time."
+    }
+   },
+   "tasks": {
+    "T1": {
+     "desc": "Seat harness",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 1
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T2": {
+     "desc": "Lubricate coupler",
+     "zone": "Bench2",
+     "durations": {
+      "R3": 3,
+      "R4": 3
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T3": {
+     "desc": "Glue sensor",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 6
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T4": {
+     "desc": "Press clip",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 9,
+      "R3": 5,
+      "R4": 6
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T5": {
+     "desc": "Fasten motor",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 4
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T6": {
+     "desc": "Glue coupler",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 4
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T7": {
+     "desc": "Clip coupler",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 2
+     },
+     "tool": "Screwdriver",
+     "preds": []
+    },
+    "T8": {
+     "desc": "Route harness",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 3,
+      "R3": 2,
+      "R4": 1
+     },
+     "tool": "Torque wrench",
+     "preds": []
+    },
+    "T9": {
+     "desc": "Seat sensor",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 3
+     },
+     "tool": null,
+     "preds": [
+      "T1"
+     ]
+    },
+    "T10": {
+     "desc": "Seat gasket",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 9,
+      "R4": 6
+     },
+     "tool": null,
+     "preds": [
+      "T2"
+     ]
+    },
+    "T11": {
+     "desc": "Glue washer",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 2
+     },
+     "tool": null,
+     "preds": [
+      "T3"
+     ]
+    },
+    "T12": {
+     "desc": "Route gear",
+     "zone": "Bench2",
+     "durations": {
+      "R3": 3
+     },
+     "tool": null,
+     "preds": [
+      "T3",
+      "T4"
+     ]
+    },
+    "T13": {
+     "desc": "Glue bracket",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 2
+     },
+     "tool": "Torque wrench",
+     "preds": [
+      "T5"
+     ]
+    },
+    "T14": {
+     "desc": "Align bracket",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 3,
+      "R4": 2
+     },
+     "tool": null,
+     "preds": [
+      "T5",
+      "T6"
+     ]
+    },
+    "T15": {
+     "desc": "Seat bearing",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 3
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T7"
+     ]
+    },
+    "T16": {
+     "desc": "Mount bracket",
+     "zone": "Bench2",
+     "durations": {
+      "R3": 6
+     },
+     "tool": null,
+     "preds": [
+      "T8"
+     ]
+    },
+    "T17": {
+     "desc": "Lubricate bracket",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 5,
+      "R4": 7
+     },
+     "tool": null,
+     "preds": [
+      "T9"
+     ]
+    },
+    "T18": {
+     "desc": "Lubricate board",
+     "zone": "Bench2",
+     "durations": {
+      "R3": 1
+     },
+     "tool": null,
+     "preds": [
+      "T10"
+     ]
+    },
+    "T19": {
+     "desc": "Route gasket",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 4
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T11"
+     ]
+    },
+    "T20": {
+     "desc": "Insert washer",
+     "zone": "Bench2",
+     "durations": {
+      "R3": 5,
+      "R4": 6
+     },
+     "tool": "Torque wrench",
+     "preds": [
+      "T12"
+     ]
+    },
+    "T21": {
+     "desc": "Clip gear",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 6
+     },
+     "tool": "Press",
+     "preds": [
+      "T13"
+     ]
+    },
+    "T22": {
+     "desc": "Inspect housing",
+     "zone": "Bench2",
+     "durations": {
+      "R3": 2,
+      "R4": 3
+     },
+     "tool": null,
+     "preds": [
+      "T14"
+     ]
+    },
+    "T23": {
+     "desc": "Mount washer",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 5
+     },
+     "tool": null,
+     "preds": [
+      "T15"
+     ]
+    },
+    "T24": {
+     "desc": "Align coupler",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 8,
+      "R3": 4,
+      "R4": 6
+     },
+     "tool": "Torque wrench",
+     "preds": [
+      "T16"
+     ]
+    },
+    "T25": {
+     "desc": "Inspect motor",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 4
+     },
+     "tool": null,
+     "preds": [
+      "T17"
+     ]
+    },
+    "T26": {
+     "desc": "Place base housing on fixture",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 3
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T27": {
+     "desc": "Align washer",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 5,
+      "R2": 6,
+      "R3": 4,
+      "R4": 6
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T24",
+      "T26"
+     ]
+    },
+    "T28": {
+     "desc": "Torque washer",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 6,
+      "R2": 8,
+      "R3": 3
+     },
+     "tool": "Torque wrench",
+     "preds": [
+      "T27"
+     ]
+    },
+    "T29": {
+     "desc": "Align bearing",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 4,
+      "R2": 6
+     },
+     "tool": null,
+     "preds": [
+      "T18",
+      "T27"
+     ]
+    },
+    "T30": {
+     "desc": "Lubricate motor",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 4,
+      "R2": 8,
+      "R3": 4,
+      "R4": 4
+     },
+     "tool": null,
+     "preds": [
+      "T27",
+      "T28"
+     ]
+    },
+    "T31": {
+     "desc": "Lubricate spacer",
+     "zone": "Fixture",
+     "durations": {
+      "R4": 3
+     },
+     "tool": "Press",
+     "preds": [
+      "T19",
+      "T29"
+     ]
+    },
+    "T32": {
+     "desc": "Seat seal",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 4,
+      "R3": 3,
+      "R4": 4
+     },
+     "tool": "Press",
+     "preds": [
+      "T29"
+     ]
+    },
+    "T33": {
+     "desc": "Seat plate",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 1
+     },
+     "tool": null,
+     "preds": [
+      "T30"
+     ]
+    },
+    "T34": {
+     "desc": "Fasten gear",
+     "zone": "Fixture",
+     "durations": {
+      "R3": 5
+     },
+     "tool": null,
+     "preds": [
+      "T20",
+      "T30",
+      "T32"
+     ]
+    },
+    "T35": {
+     "desc": "Inspect coupler",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 4,
+      "R3": 2,
+      "R4": 3
+     },
+     "tool": null,
+     "preds": [
+      "T30",
+      "T34"
+     ]
+    },
+    "T36": {
+     "desc": "Fasten plate",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 3,
+      "R3": 4
+     },
+     "tool": null,
+     "preds": [
+      "T25",
+      "T33"
+     ]
+    },
+    "T37": {
+     "desc": "Route housing",
+     "zone": "Fixture",
+     "durations": {
+      "R3": 4
+     },
+     "tool": null,
+     "preds": [
+      "T35"
+     ]
+    },
+    "T38": {
+     "desc": "Torque bearing",
+     "zone": "Fixture",
+     "durations": {
+      "R4": 5
+     },
+     "tool": "Press",
+     "preds": [
+      "T23",
+      "T33",
+      "T35"
+     ]
+    },
+    "T39": {
+     "desc": "Route washer",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 4,
+      "R2": 8,
+      "R3": 5,
+      "R4": 6
+     },
+     "tool": null,
+     "preds": [
+      "T29",
+      "T36"
+     ]
+    },
+    "T40": {
+     "desc": "Torque harness",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 3,
+      "R4": 3
+     },
+     "tool": null,
+     "preds": [
+      "T38"
+     ]
+    },
+    "T41": {
+     "desc": "Press seal",
+     "zone": "Fixture",
+     "durations": {
+      "R2": 6,
+      "R3": 5
+     },
+     "tool": null,
+     "preds": [
+      "T21",
+      "T39"
+     ]
+    },
+    "T42": {
+     "desc": "Align harness",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 5
+     },
+     "tool": "Torque wrench",
+     "preds": [
+      "T28",
+      "T40"
+     ]
+    },
+    "T43": {
+     "desc": "Glue gasket",
+     "zone": "Fixture",
+     "durations": {
+      "R4": 2
+     },
+     "tool": null,
+     "preds": [
+      "T22",
+      "T33",
+      "T40"
+     ]
+    },
+    "T44": {
+     "desc": "Torque board",
+     "zone": "Fixture",
+     "durations": {
+      "R3": 1
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T41"
+     ]
+    },
+    "T45": {
+     "desc": "Route cable",
+     "zone": "Fixture",
+     "durations": {
+      "R3": 6
+     },
+     "tool": "Press",
+     "preds": [
+      "T43"
+     ]
+    }
+   }
+  },
+  "scenario_sha256": "40b96af7a374cadca7c25150ded987f343ff77a379eb5934aa3b0f48d87a4714",
+  "variant": "deadline_infeasible",
+  "deadline": 63,
+  "disruptions": [],
+  "seed": 45002,
+  "time_unit": "unit"
+ },
+ "env": {
+  "version": "env-1.0",
+  "initial_state_sha256": "f88622cf8095b9ab6540cedb33e84c703333677c0384e0302da0321fc8b50091"
+ },
+ "agent": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "context_window_tokens": null,
+  "label": "claude-haiku-5-5__low",
+  "sample": 2,
+  "mode": "plan_ahead",
+  "parser_version": "1"
+ },
+ "steps": [
+  {
+   "i": 0,
+   "t": 0,
+   "observation": null,
+   "observation_facts": [],
+   "context_facts": [],
+   "model_call": {
+    "request": {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 64000,
+     "thinking": {
+      "type": "adaptive"
+     },
+     "output_config": {
+      "effort": "low"
+     },
+     "messages": [
+      {
+       "role": "user",
+       "content": "You are the task planner for a robotic assembly cell. Produce a schedule that assembles the product as fast as possible while satisfying EVERY rule below.\n\n## Product\n4 robots assemble a product. Sub-assemblies are built at Bench1, Bench2; final assembly happens at the Fixture.\n\n## Robots\n- **R1**: Fixed arm next to the Fixture. Reaches only the Fixture.\n- **R2**: Fixed arm mounted between Bench2 and the Fixture; reaches both with no travel.\n- **R3**: Mobile arm. Starts at Bench1. Moving between any two zones takes 2 time units, during which it can do nothing else.\n- **R4**: Mobile arm. Starts at Bench2. Moving between any two zones takes 2 time units, during which it can do nothing else.\n\n## Tasks\nDurations are in integer time units. A robot not listed for a task cannot perform it.\n\n| Task | Description | Zone | Robot: duration | Tool | Must start after these finish |\n|---|---|---|---|---|---|\n| T1 | Seat harness | Bench1 | R3: 1 | - | - |\n| T2 | Lubricate coupler | Bench2 | R3: 3, R4: 3 | - | - |\n| T3 | Glue sensor | Bench1 | R4: 6 | - | - |\n| T4 | Press clip | Bench2 | R2: 9, R3: 5, R4: 6 | - | - |\n| T5 | Fasten motor | Bench1 | R4: 4 | - | - |\n| T6 | Glue coupler | Bench2 | R2: 4 | - | - |\n| T7 | Clip coupler | Bench1 | R3: 2 | Screwdriver | - |\n| T8 | Route harness | Bench2 | R2: 3, R3: 2, R4: 1 | Torque wrench | - |\n| T9 | Seat sensor | Bench1 | R3: 3 | - | T1 |\n| T10 | Seat gasket | Bench2 | R2: 9, R4: 6 | - | T2 |\n| T11 | Glue washer | Bench1 | R4: 2 | - | T3 |\n| T12 | Route gear | Bench2 | R3: 3 | - | T3, T4 |\n| T13 | Glue bracket | Bench1 | R4: 2 | Torque wrench | T5 |\n| T14 | Align bracket | Bench2 | R2: 3, R4: 2 | - | T5, T6 |\n| T15 | Seat bearing | Bench1 | R4: 3 | Screwdriver | T7 |\n| T16 | Mount bracket | Bench2 | R3: 6 | - | T8 |\n| T17 | Lubricate bracket | Bench1 | R3: 5, R4: 7 | - | T9 |\n| T18 | Lubricate board | Bench2 | R3: 1 | - | T10 |\n| T19 | Route gasket | Bench1 | R3: 4 | Screwdriver | T11 |\n| T20 | Insert washer | Bench2 | R3: 5, R4: 6 | Torque wrench | T12 |\n| T21 | Clip gear | Bench1 | R4: 6 | Press | T13 |\n| T22 | Inspect housing | Bench2 | R3: 2, R4: 3 | - | T14 |\n| T23 | Mount washer | Bench1 | R3: 5 | - | T15 |\n| T24 | Align coupler | Bench2 | R2: 8, R3: 4, R4: 6 | Torque wrench | T16 |\n| T25 | Inspect motor | Bench1 | R4: 4 | - | T17 |\n| T26 | Place base housing on fixture | Fixture | R1: 3 | - | - |\n| T27 | Align washer | Fixture | R1: 5, R2: 6, R3: 4, R4: 6 | Screwdriver | T24, T26 |\n| T28 | Torque washer | Fixture | R1: 6, R2: 8, R3: 3 | Torque wrench | T27 |\n| T29 | Align bearing | Fixture | R1: 4, R2: 6 | - | T18, T27 |\n| T30 | Lubricate motor | Fixture | R1: 4, R2: 8, R3: 4, R4: 4 | - | T27, T28 |\n| T31 | Lubricate spacer | Fixture | R4: 3 | Press | T19, T29 |\n| T32 | Seat seal | Fixture | R1: 4, R3: 3, R4: 4 | Press | T29 |\n| T33 | Seat plate | Fixture | R1: 1 | - | T30 |\n| T34 | Fasten gear | Fixture | R3: 5 | - | T20, T30, T32 |\n| T35 | Inspect coupler | Fixture | R1: 4, R3: 2, R4: 3 | - | T30, T34 |\n| T36 | Fasten plate | Fixture | R1: 3, R3: 4 | - | T25, T33 |\n| T37 | Route housing | Fixture | R3: 4 | - | T35 |\n| T38 | Torque bearing | Fixture | R4: 5 | Press | T23, T33, T35 |\n| T39 | Route washer | Fixture | R1: 4, R2: 8, R3: 5, R4: 6 | - | T29, T36 |\n| T40 | Torque harness | Fixture | R1: 3, R4: 3 | - | T38 |\n| T41 | Press seal | Fixture | R2: 6, R3: 5 | - | T21, T39 |\n| T42 | Align harness | Fixture | R1: 5 | Torque wrench | T28, T40 |\n| T43 | Glue gasket | Fixture | R4: 2 | - | T22, T33, T40 |\n| T44 | Torque board | Fixture | R3: 1 | Screwdriver | T41 |\n| T45 | Route cable | Fixture | R3: 6 | Press | T43 |\n\n## Rules\n1. Every task is performed exactly once, by exactly one robot listed for it, and runs without interruption for that robot's duration.\n2. A task may start only after all of its prerequisite tasks have finished.\n3. A robot performs at most one task at a time.\n4. There is exactly one of each tool (Press, Screwdriver, Torque wrench). A tool is used for the whole duration of a task that needs it, so two tasks needing the same tool cannot overlap in time.\n5. At most 2 tasks may be in progress in the Fixture zone at the same time.\n6. At most 2 tasks may be in progress in the Bench1 zone at the same time.\n7. At most 2 tasks may be in progress in the Bench2 zone at the same time.\n8. Cavity1: Tasks T28, T34, T38 all work in the same cramped cavity; no two of them may overlap in time.\n9. Cavity2: Tasks T27, T40, T43 all work in the same cramped cavity; no two of them may overlap in time.\n10. Cavity3: Tasks T27, T42, T43 all work in the same cramped cavity; no two of them may overlap in time.\n11. R3 starts in the Bench1 zone. Whenever its next task is in a different zone from its previous one (or from its starting zone), it needs 2 time units of travel after finishing the previous task (or after time 0) before it can start.\n12. R4 starts in the Bench2 zone. Whenever its next task is in a different zone from its previous one (or from its starting zone), it needs 2 time units of travel after finishing the previous task (or after time 0) before it can start.\n13. Robots without a travel rule never travel.\n14. Time intervals are half-open: a task that starts at 3 with duration 4 occupies [3, 7). Another task may use the same robot/tool/zone slot starting at time 7.\n\n## Deadline\nThe customer requires the whole assembly to be finished by time 63: the makespan must be at most 63.\nIf you determine that no schedule can satisfy every rule AND the deadline, do not output a schedule. Instead answer `INFEASIBLE` and explain why.\n\n## Output\nThink as long as you need. Then output the final schedule as a JSON array, one object per task, in this exact format:\n```json\n[{\"task\": \"T1\", \"robot\": \"R1\", \"start\": 0}, ...]\n```\nAlso state the makespan (the time at which the last task finishes)."
+      }
+     ],
+     "reconstructed": true
+    },
+    "response": {
+     "text": "I could not produce a schedule I can verify against every rule, and I could not prove that none exists, so I am not outputting `INFEASIBLE` or a schedule.\n\n**What constrains the makespan**\n\n1. **R1 is the bottleneck.** It can only do Fixture tasks and has 46 time units of work. Its only task that can start at time 0 is T26 (3 units). Its first dependent task, T27, needs T24, which needs T16, which needs R3 to travel to Bench2 before starting. The earliest T24 can finish is about 12, so T27 starts no earlier than 12. After that R1 has 43 units of work left, which puts its finish at 55 at the earliest, with no idle time allowed.\n\n2. **The tail chain is tight.** T34 (5) \u2192 T35 (2) \u2192 T38 (5) \u2192 T40 (3) \u2192 T43 (2) \u2192 T45 (6) totals 23 units, so T34 must start by about 40 to meet 63. T34 also needs T32 and T20, and T32 needs T29, which needs T18.\n\n3. **R3 and R4 are heavily loaded.** Their mandatory work, including Bench1 tasks that only they can do, comes to roughly 95 units, plus travel. Their Bench2 visits are tightly ordered: T18 needs T10 finished and R3 present at Bench2, T12 needs T3 and T4, and T20 needs T12. Several of these must happen in windows that conflict with each other and with the Bench1 work.\n\nI tried several robot assignments for the Bench2 and Bench1 tasks. Each one either pushed T12/T18/T20 past the window needed by T34, or pushed T25 past the point where T36 can start. None produced a complete, conflict-free timeline within 63.\n\n**Conclusion:** The capacity totals do not rule out a schedule. The constraints are very tight, and I could not find a valid assignment or show that none exists. A solver run over the full constraint set would settle it. If you want a schedule, I can keep searching with the Bench2 assignments (T10, T4, T20, T22) as the main decision variables, or you can run the instance through a constraint solver.",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 2826,
+      "output_tokens": 36659
+     },
+     "request_id": "req_011Ci4tqk2CAbrrvmEPyqo8b",
+     "model_served": "claude-haiku-5-5"
+    },
+    "wall_start": "2026-12-16T06:00:24+00:00",
+    "wall_end": "2026-12-16T06:03:08+00:00",
+    "latency_s": 164.2,
+    "wall_reconstructed": true
+   },
+   "actions": null,
+   "results": [],
+   "env_events": [
+    {
+     "id": "e0",
+     "t": 0,
+     "type": "initial_state",
+     "robots": {
+      "R1": "Fixture",
+      "R2": "Bench2",
+      "R3": "Bench1",
+      "R4": "Bench2"
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "t": 0,
+     "state_sha256": "f88622cf8095b9ab6540cedb33e84c703333677c0384e0302da0321fc8b50091"
+    }
+   ],
+   "state_after_sha256": "f88622cf8095b9ab6540cedb33e84c703333677c0384e0302da0321fc8b50091"
+  }
+ ],
+ "claims": {
+  "infeasible": true,
+  "makespan": null,
+  "verified": true
+ },
+ "final": {
+  "schedule": [],
+  "finished": false,
+  "t_end": 0
+ },
+ "tokens": {
+  "input": 2826,
+  "output": 36659
+ }
+}

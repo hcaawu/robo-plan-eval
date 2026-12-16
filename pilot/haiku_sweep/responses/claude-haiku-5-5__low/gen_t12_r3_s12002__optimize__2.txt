@@ -1,0 +1,29 @@
+## Schedule
+
+The makespan is **38**. I believe this is optimal under the chain structure, though I did not run an exhaustive search.
+
+**Key constraints:**
+- **Cavity bound:** T9, T10, T11, and T12 share one cavity and total 18 time units. T11 cannot start before T6 finishes, and T6 cannot finish before 21 (T2 → T4 → T6 chain). That puts T11 at 23 at the earliest, including R3's 2-unit travel. T9 needs T7, which finishes at 28, so the cavity work after 23 (T11, T9, T12 = 15 units) ends at 38 at the earliest. T10 fits earlier, at [4,7).
+- **Press tool:** T2 [0,4), T10 [4,7), and T7 [22,28) do not overlap.
+- **Bench limit:** at most 2 tasks run at once; the overlapping R2/R3 intervals stay within this.
+- **Fixture limit:** only one Fixture task runs at a time after T8, so the limit of 2 is never reached.
+- **R3 travel:** R3 starts at Bench, moves to the Fixture for T11 (travel [21,23)), and does no other travel.
+
+```json
+[
+{"task": "T1", "robot": "R2", "start": 4},
+{"task": "T2", "robot": "R2", "start": 0},
+{"task": "T3", "robot": "R2", "start": 6},
+{"task": "T4", "robot": "R3", "start": 4},
+{"task": "T5", "robot": "R2", "start": 14},
+{"task": "T6", "robot": "R3", "start": 13},
+{"task": "T7", "robot": "R2", "start": 22},
+{"task": "T8", "robot": "R1", "start": 0},
+{"task": "T9", "robot": "R1", "start": 29},
+{"task": "T10", "robot": "R1", "start": 4},
+{"task": "T11", "robot": "R3", "start": 23},
+{"task": "T12", "robot": "R2", "start": 34}
+]
+```
+
+Makespan: **38** (T12 finishes at 34 + 4).

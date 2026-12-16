@@ -1,0 +1,57 @@
+The schedule below satisfies all 14 rules I checked by hand, with a makespan of **88**. I did not prove it optimal. The heavy Fixture chain (T28 → T29 → T38 → T41 → T43, plus the T36 tail) and R3's workload drive the length.
+
+Key choices:
+- **R3** does all its Bench1 work first (T7, T1, T9, T3, T11, T17), then T30/T28 at the Fixture, then T14 at Bench2.
+- **R4** does the early Bench2 work (T6, T8, T12, T10), then the Bench1 block (T15, T23, T5, T13, T21, T19, T25), then T24, then Fixture work.
+- **R2** does T4, T2, T16, T18, T27, T20 early, then T29, T22, T42, T41, T36.
+- **R1** does the Fixture-only work plus T34 and T45 as the screwdriver/tail tasks.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 10},
+{"task": "T2", "robot": "R2", "start": 3},
+{"task": "T3", "robot": "R3", "start": 20},
+{"task": "T4", "robot": "R2", "start": 0},
+{"task": "T5", "robot": "R4", "start": 19},
+{"task": "T6", "robot": "R4", "start": 0},
+{"task": "T7", "robot": "R3", "start": 0},
+{"task": "T8", "robot": "R4", "start": 5},
+{"task": "T9", "robot": "R3", "start": 16},
+{"task": "T10", "robot": "R4", "start": 10},
+{"task": "T11", "robot": "R3", "start": 26},
+{"task": "T12", "robot": "R4", "start": 6},
+{"task": "T13", "robot": "R4", "start": 21},
+{"task": "T14", "robot": "R3", "start": 61},
+{"task": "T15", "robot": "R4", "start": 13},
+{"task": "T16", "robot": "R2", "start": 8},
+{"task": "T17", "robot": "R3", "start": 34},
+{"task": "T18", "robot": "R2", "start": 14},
+{"task": "T19", "robot": "R4", "start": 34},
+{"task": "T20", "robot": "R2", "start": 22},
+{"task": "T21", "robot": "R4", "start": 23},
+{"task": "T22", "robot": "R2", "start": 69},
+{"task": "T23", "robot": "R4", "start": 16},
+{"task": "T24", "robot": "R4", "start": 49},
+{"task": "T25", "robot": "R4", "start": 44},
+{"task": "T26", "robot": "R1", "start": 0},
+{"task": "T27", "robot": "R2", "start": 19},
+{"task": "T28", "robot": "R3", "start": 50},
+{"task": "T29", "robot": "R2", "start": 59},
+{"task": "T30", "robot": "R3", "start": 46},
+{"task": "T31", "robot": "R4", "start": 66},
+{"task": "T32", "robot": "R1", "start": 50},
+{"task": "T33", "robot": "R1", "start": 55},
+{"task": "T34", "robot": "R1", "start": 52},
+{"task": "T35", "robot": "R1", "start": 64},
+{"task": "T36", "robot": "R2", "start": 83},
+{"task": "T37", "robot": "R4", "start": 60},
+{"task": "T38", "robot": "R4", "start": 71},
+{"task": "T39", "robot": "R1", "start": 70},
+{"task": "T40", "robot": "R4", "start": 76},
+{"task": "T41", "robot": "R2", "start": 78},
+{"task": "T42", "robot": "R2", "start": 71},
+{"task": "T43", "robot": "R4", "start": 81},
+{"task": "T44", "robot": "R1", "start": 81},
+{"task": "T45", "robot": "R1", "start": 76}]
+```
+
+**Makespan: 88** (set by T36, which runs [83, 88) on R2).

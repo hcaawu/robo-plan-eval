@@ -1,0 +1,16 @@
+**INFEASIBLE**
+
+No schedule can meet the deadline of 51. The best possible makespan is 52.
+
+**Critical chain 1 (to the start of T18):**
+- T1 (Fasten housing, min 6) → T6 (Press plate, R4 only, 4) → T11 (Glue housing, R3 only, 2) → T16 (Torque bracket, R3 only, 3).
+- T16 cannot finish before 6+4+2+3 = 15.
+- T18 also needs T17 (done by 3), so T18 cannot start before 15.
+
+**Critical chain 2 (from T18 to the end):**
+- T18 must precede T19, T19 must precede T21, and so on. The forced chain is T18 → T19 → T21 → T24 → T25 → T26 → T28 → T29.
+- Using the fastest robot for each task (T18: R3, 4; T19: R3, 1; T21: R4, 6; T24: R4, 5; T25: R3, 4; T26: R4, 6; T28: R4, 6; T29: R4, 5), the chain takes 4+1+6+5+4+6+6+5 = 37 time units.
+- Each dependency in this chain is a direct prerequisite (T19 needs T18, T21 needs T19, T24 needs T21, T25 needs T24, T26 needs T25, T28 needs T26, T29 needs T28), so no step can overlap with the next.
+- Any other robot choice is slower: T21 by R2 takes 9, T24 by R1 or R2 takes 8, T25 by R1 takes 5, T28 by R3 takes 7, T29 by R3 takes 6.
+
+**Bound:** the makespan is at least 15 + 37 = 52, which exceeds 51. Travel time for R4 and tool or cavity conflicts can only lengthen the schedule further. Therefore no valid schedule meets the deadline, and no schedule is output.

@@ -1,0 +1,41 @@
+## INFEASIBLE
+
+No schedule can meet the deadline of 81. The best possible makespan is **82**.
+
+### Critical chain
+
+Every task on this chain has only one or more zero-wait options, and I used the shortest listed duration for each:
+
+| Step | Task | Only robot(s) / min duration | Earliest finish |
+|---|---|---|---|
+| 1 | T11 Align board | R3 (5) | 5 |
+| 2 | T22 Seat board (needs T11) | R4 only (6) | 11 |
+| 3 | T33 Fasten bearing (needs T22) | R5 only (3) | 14 |
+| 4 | T35 Mount shaft (needs T33, T34) | R3 (6) | 20 |
+| 5 | T36 Lubricate plate (needs T35) | R4 (6) | 26 |
+| 6 | T39 Press board (needs T36, T37, T27) | R4 (5) | 31 |
+| 7 | T41 Clip harness (needs T39) | R2 (2) | 33 |
+| 8 | T43 Torque bracket (needs T41) | R1 only (9) | 42 |
+| 9 | T44 Glue board (needs T43) | R4/R5 (6) | 48 |
+| 10 | T45 Align bracket (needs T44) | R2/R3/R4 (3) | 51 |
+| 11 | T47 Lubricate shaft (needs T45) | R4 (1) | 52 |
+| 12 | T48 Route cable (needs T47) | R1/R5 (6) | 58 |
+| 13 | T51 Clip spring (needs T48) | R2 (1) | 59 |
+| 14 | T52 Lubricate cover (needs T51) | R2/R3 (4) | 63 |
+| 15 | T54 Fasten sensor (needs T52) | R2/R3 (4) | 67 |
+| 16 | T56 Fasten clip (needs T54) | R2/R3 (4) | 71 |
+
+So T56 cannot finish before time 71. Each step's predecessor is a strict prerequisite, and the durations above are the minimum possible for every step, so this bound holds for any choice of robots.
+
+### Tail after T56
+
+- T59 (Route pin, R1 only, 8) needs T56 and is in Cavity4.
+- T60 (Seat cable, min 3 with R4) needs T57 and T46, and is also in Cavity4.
+- T57 (Route shaft, min 2) needs T56.
+- Cavity4 (T46, T48, T59, T60) forbids T59 and T60 from overlapping.
+
+Both T59 and T60 must start at or after 71, and they cannot overlap:
+- If T59 goes first: T59 runs [71, 79), then T60 runs [79, 82).
+- If T60 goes first: T57 runs [71, 73), T60 runs [73, 76), then T59 runs [76, 84).
+
+The best case is a makespan of **82**, which exceeds the required 81. No valid schedule exists, so no schedule is output.

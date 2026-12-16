@@ -1,0 +1,308 @@
+{
+  "optimal_makespan": 84,
+  "critical_path_lb": 68,
+  "plan": [
+    {
+      "task": "T5",
+      "robot": "R3",
+      "start": 0
+    },
+    {
+      "task": "T7",
+      "robot": "R5",
+      "start": 0
+    },
+    {
+      "task": "T8",
+      "robot": "R4",
+      "start": 0
+    },
+    {
+      "task": "T10",
+      "robot": "R2",
+      "start": 0
+    },
+    {
+      "task": "T34",
+      "robot": "R1",
+      "start": 0
+    },
+    {
+      "task": "T21",
+      "robot": "R2",
+      "start": 2
+    },
+    {
+      "task": "T19",
+      "robot": "R2",
+      "start": 5
+    },
+    {
+      "task": "T3",
+      "robot": "R3",
+      "start": 6
+    },
+    {
+      "task": "T16",
+      "robot": "R4",
+      "start": 6
+    },
+    {
+      "task": "T30",
+      "robot": "R2",
+      "start": 8
+    },
+    {
+      "task": "T27",
+      "robot": "R5",
+      "start": 9
+    },
+    {
+      "task": "T11",
+      "robot": "R4",
+      "start": 11
+    },
+    {
+      "task": "T32",
+      "robot": "R5",
+      "start": 13
+    },
+    {
+      "task": "T14",
+      "robot": "R4",
+      "start": 14
+    },
+    {
+      "task": "T22",
+      "robot": "R3",
+      "start": 14
+    },
+    {
+      "task": "T18",
+      "robot": "R4",
+      "start": 18
+    },
+    {
+      "task": "T33",
+      "robot": "R3",
+      "start": 18
+    },
+    {
+      "task": "T35",
+      "robot": "R2",
+      "start": 20
+    },
+    {
+      "task": "T25",
+      "robot": "R5",
+      "start": 21
+    },
+    {
+      "task": "T37",
+      "robot": "R3",
+      "start": 21
+    },
+    {
+      "task": "T29",
+      "robot": "R3",
+      "start": 24
+    },
+    {
+      "task": "T38",
+      "robot": "R2",
+      "start": 24
+    },
+    {
+      "task": "T39",
+      "robot": "R4",
+      "start": 26
+    },
+    {
+      "task": "T40",
+      "robot": "R1",
+      "start": 31
+    },
+    {
+      "task": "T42",
+      "robot": "R4",
+      "start": 31
+    },
+    {
+      "task": "T44",
+      "robot": "R2",
+      "start": 34
+    },
+    {
+      "task": "T45",
+      "robot": "R5",
+      "start": 35
+    },
+    {
+      "task": "T9",
+      "robot": "R4",
+      "start": 36
+    },
+    {
+      "task": "T36",
+      "robot": "R3",
+      "start": 36
+    },
+    {
+      "task": "T1",
+      "robot": "R3",
+      "start": 41
+    },
+    {
+      "task": "T20",
+      "robot": "R4",
+      "start": 41
+    },
+    {
+      "task": "T41",
+      "robot": "R1",
+      "start": 41
+    },
+    {
+      "task": "T47",
+      "robot": "R2",
+      "start": 43
+    },
+    {
+      "task": "T4",
+      "robot": "R5",
+      "start": 45
+    },
+    {
+      "task": "T2",
+      "robot": "R4",
+      "start": 46
+    },
+    {
+      "task": "T31",
+      "robot": "R3",
+      "start": 48
+    },
+    {
+      "task": "T48",
+      "robot": "R1",
+      "start": 48
+    },
+    {
+      "task": "T13",
+      "robot": "R4",
+      "start": 50
+    },
+    {
+      "task": "T15",
+      "robot": "R5",
+      "start": 50
+    },
+    {
+      "task": "T50",
+      "robot": "R1",
+      "start": 52
+    },
+    {
+      "task": "T12",
+      "robot": "R3",
+      "start": 54
+    },
+    {
+      "task": "T49",
+      "robot": "R2",
+      "start": 54
+    },
+    {
+      "task": "T43",
+      "robot": "R4",
+      "start": 56
+    },
+    {
+      "task": "T6",
+      "robot": "R5",
+      "start": 58
+    },
+    {
+      "task": "T51",
+      "robot": "R2",
+      "start": 58
+    },
+    {
+      "task": "T24",
+      "robot": "R2",
+      "start": 59
+    },
+    {
+      "task": "T52",
+      "robot": "R1",
+      "start": 59
+    },
+    {
+      "task": "T17",
+      "robot": "R5",
+      "start": 61
+    },
+    {
+      "task": "T26",
+      "robot": "R2",
+      "start": 62
+    },
+    {
+      "task": "T46",
+      "robot": "R3",
+      "start": 62
+    },
+    {
+      "task": "T23",
+      "robot": "R4",
+      "start": 64
+    },
+    {
+      "task": "T55",
+      "robot": "R2",
+      "start": 67
+    },
+    {
+      "task": "T53",
+      "robot": "R3",
+      "start": 68
+    },
+    {
+      "task": "T28",
+      "robot": "R2",
+      "start": 73
+    },
+    {
+      "task": "T54",
+      "robot": "R1",
+      "start": 73
+    },
+    {
+      "task": "T56",
+      "robot": "R1",
+      "start": 76
+    },
+    {
+      "task": "T57",
+      "robot": "R2",
+      "start": 76
+    },
+    {
+      "task": "T58",
+      "robot": "R2",
+      "start": 78
+    },
+    {
+      "task": "T59",
+      "robot": "R4",
+      "start": 79
+    },
+    {
+      "task": "T60",
+      "robot": "R1",
+      "start": 82
+    }
+  ],
+  "infeasible_deadline": 83,
+  "feasible_deadline": 93
+}

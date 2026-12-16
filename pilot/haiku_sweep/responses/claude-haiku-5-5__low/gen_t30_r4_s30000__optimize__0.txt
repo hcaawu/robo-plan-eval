@@ -1,0 +1,42 @@
+## Schedule
+
+Makespan: **52**
+
+Key choices: R2 handles the Bench2 chain and early fixture work, R4 handles the early Bench1 tasks and the fixture tail, and R3 carries the long Bench1 chain before the fixture. T21 is placed in R3's idle window (25–33) so it does not block T20. The screwdriver is then released at 25 for T21, and T20 uses R3 from 33.
+
+I checked every rule against this schedule: precedence, one task per robot at a time, tool exclusivity (Screwdriver, Torque wrench, Press), zone capacity (at most 2 per zone at any time, including Fixture from 22 to 52), both cavity constraints, and R4's 2-unit travel only between Bench1 and Fixture (25→27 is covered by the idle gap before T22 at 39). Robots R1 and R3 never travel. Two tasks are left as zero-slack (T29 and T30 end at 52), so no further compression is available without moving other tasks.
+
+```json
+[
+{"task": "T1", "robot": "R4", "start": 0},
+{"task": "T2", "robot": "R2", "start": 11},
+{"task": "T3", "robot": "R3", "start": 0},
+{"task": "T4", "robot": "R2", "start": 0},
+{"task": "T5", "robot": "R4", "start": 5},
+{"task": "T6", "robot": "R3", "start": 5},
+{"task": "T7", "robot": "R2", "start": 15},
+{"task": "T8", "robot": "R3", "start": 17},
+{"task": "T9", "robot": "R2", "start": 5},
+{"task": "T10", "robot": "R3", "start": 15},
+{"task": "T11", "robot": "R3", "start": 11},
+{"task": "T12", "robot": "R2", "start": 19},
+{"task": "T13", "robot": "R3", "start": 39},
+{"task": "T14", "robot": "R2", "start": 8},
+{"task": "T15", "robot": "R4", "start": 20},
+{"task": "T16", "robot": "R4", "start": 15},
+{"task": "T17", "robot": "R1", "start": 0},
+{"task": "T18", "robot": "R2", "start": 20},
+{"task": "T19", "robot": "R1", "start": 22},
+{"task": "T20", "robot": "R3", "start": 33},
+{"task": "T21", "robot": "R3", "start": 25},
+{"task": "T22", "robot": "R4", "start": 39},
+{"task": "T23", "robot": "R2", "start": 39},
+{"task": "T24", "robot": "R4", "start": 42},
+{"task": "T25", "robot": "R4", "start": 44},
+{"task": "T26", "robot": "R1", "start": 41},
+{"task": "T27", "robot": "R2", "start": 45},
+{"task": "T28", "robot": "R2", "start": 49},
+{"task": "T29", "robot": "R4", "start": 48},
+{"task": "T30", "robot": "R2", "start": 51}
+]
+```

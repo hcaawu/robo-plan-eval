@@ -1,0 +1,47 @@
+## Schedule (makespan = 76)
+
+I built this schedule by hand, working from the longest dependency chain (T1 → T7 → T12 → T18 → T19 → T20 → T22 → T24 → T26 → T27 → T28 → T29 → T30) and fitting the remaining tasks around it. I checked every rule against the schedule, including precedence, robot and zone travel, tool exclusivity, zone capacity (≤2), and both cavity constraints. The deadline of 84 is met with 8 units of slack, so the answer is a schedule rather than INFEASIBLE.
+
+```json
+[
+{"task": "T1", "robot": "R4", "start": 0},
+{"task": "T2", "robot": "R2", "start": 0},
+{"task": "T3", "robot": "R3", "start": 4},
+{"task": "T4", "robot": "R4", "start": 32},
+{"task": "T5", "robot": "R3", "start": 0},
+{"task": "T6", "robot": "R3", "start": 20},
+{"task": "T7", "robot": "R2", "start": 8},
+{"task": "T8", "robot": "R3", "start": 12},
+{"task": "T9", "robot": "R4", "start": 40},
+{"task": "T10", "robot": "R4", "start": 8},
+{"task": "T11", "robot": "R4", "start": 48},
+{"task": "T12", "robot": "R4", "start": 24},
+{"task": "T13", "robot": "R4", "start": 20},
+{"task": "T14", "robot": "R4", "start": 43},
+{"task": "T15", "robot": "R3", "start": 45},
+{"task": "T16", "robot": "R3", "start": 57},
+{"task": "T17", "robot": "R1", "start": 0},
+{"task": "T18", "robot": "R3", "start": 32},
+{"task": "T19", "robot": "R3", "start": 40},
+{"task": "T20", "robot": "R1", "start": 42},
+{"task": "T21", "robot": "R3", "start": 42},
+{"task": "T22", "robot": "R1", "start": 46},
+{"task": "T23", "robot": "R2", "start": 65},
+{"task": "T24", "robot": "R2", "start": 49},
+{"task": "T25", "robot": "R2", "start": 72},
+{"task": "T26", "robot": "R1", "start": 52},
+{"task": "T27", "robot": "R1", "start": 54},
+{"task": "T28", "robot": "R4", "start": 59},
+{"task": "T29", "robot": "R4", "start": 67},
+{"task": "T30", "robot": "R1", "start": 72}
+]
+```
+
+**Makespan: 76** (last tasks T25 and T30 both finish at 76).
+
+Key checks:
+- **R4 travel:** T13 (Bench1) → T12 (Bench2) has the required 2-unit gap (22–24). T14 (Bench2) → T11 (Bench1) has a gap at 46–48. T11 (Bench1) → T28 (Fixture) has a gap at 57–59.
+- **Tools:** The torque wrench is used by T7 [8,17), T4 [32,40), T19 [40,42), T21 [42,45). The press by T12 [24,32), T22 [46,49). The screwdriver by T8 [12,20), T9 [40,43), T14 [43,46), T11 [48,57), T29 [67,72), T30 [72,76). None overlap.
+- **Cavity1** (T25, T26, T28, T29): [52,54), [59,67), [67,72), [72,76) are disjoint.
+- **Cavity2** (T20, T26, T28): [42,46), [52,54), [59,67) are disjoint.
+- **Fixture occupancy** peaks at 2 (e.g., T20 and T21 during 42–45; T28 and T23 during 65–67; T25 and T30 during 72–76).

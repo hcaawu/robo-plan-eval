@@ -1,0 +1,67 @@
+You are the task planner for a robotic assembly cell. Produce a schedule that assembles the product as fast as possible while satisfying EVERY rule below.
+
+## Product
+4 robots assemble a product. Sub-assemblies are built at Bench1, Bench2; final assembly happens at the Fixture.
+
+## Robots
+- **R1**: Fixed arm next to the Fixture. Reaches only the Fixture.
+- **R2**: Fixed arm mounted between Bench2 and the Fixture; reaches both with no travel.
+- **R3**: Fixed arm mounted between Bench1 and the Fixture; reaches both with no travel.
+- **R4**: Mobile arm. Starts at Bench2. Moving between any two zones takes 2 time units, during which it can do nothing else.
+
+## Tasks
+Durations are in integer time units. A robot not listed for a task cannot perform it.
+
+| Task | Description | Zone | Robot: duration | Tool | Must start after these finish |
+|---|---|---|---|---|---|
+| T1 | Press spacer | Bench1 | R4: 8 | - | - |
+| T2 | Insert pin | Bench2 | R2: 4 | - | - |
+| T3 | Seat sensor | Bench1 | R3: 8, R4: 8 | - | - |
+| T4 | Press spring | Bench2 | R4: 8 | Torque wrench | - |
+| T5 | Glue cable | Bench1 | R3: 4 | - | - |
+| T6 | Clip sensor | Bench1 | R3: 5 | - | T1 |
+| T7 | Route shaft | Bench2 | R2: 9 | Torque wrench | T1, T2 |
+| T8 | Route gasket | Bench1 | R3: 8, R4: 8 | Screwdriver | T3 |
+| T9 | Clip board | Bench2 | R4: 3 | Screwdriver | T4 |
+| T10 | Torque cable | Bench1 | R4: 8 | - | T5 |
+| T11 | Mount spring | Bench1 | R4: 9 | Screwdriver | T6 |
+| T12 | Press shaft | Bench2 | R4: 8 | Press | T7 |
+| T13 | Align motor | Bench1 | R4: 2 | - | T8 |
+| T14 | Fasten motor | Bench2 | R4: 3 | Screwdriver | T9 |
+| T15 | Fasten spring | Bench1 | R3: 8 | - | T10 |
+| T16 | Seat gasket | Bench1 | R3: 8 | - | T11 |
+| T17 | Place base housing on fixture | Fixture | R1: 3 | - | - |
+| T18 | Press pin | Fixture | R3: 7 | - | T12, T17 |
+| T19 | Press motor | Fixture | R3: 2, R4: 3 | Torque wrench | T18 |
+| T20 | Press washer | Fixture | R1: 4, R3: 5, R4: 6 | - | T13, T19 |
+| T21 | Clip coupler | Fixture | R3: 3, R4: 4 | Torque wrench | T18 |
+| T22 | Mount gear | Fixture | R1: 3, R3: 4, R4: 4 | Press | T20 |
+| T23 | Glue seal | Fixture | R2: 2, R4: 4 | - | T16, T22 |
+| T24 | Insert cover | Fixture | R2: 3, R3: 3 | - | T22 |
+| T25 | Align washer | Fixture | R1: 3, R2: 4, R4: 4 | - | T14, T23 |
+| T26 | Inspect clip | Fixture | R1: 2, R2: 4, R3: 3 | - | T24 |
+| T27 | Clip motor | Fixture | R1: 4, R2: 9, R3: 10, R4: 8 | - | T26 |
+| T28 | Torque seal | Fixture | R4: 8 | - | T15, T27 |
+| T29 | Inspect bearing | Fixture | R3: 7, R4: 5 | Screwdriver | T27, T28 |
+| T30 | Route bracket | Fixture | R1: 4, R3: 10 | Screwdriver | T29 |
+
+## Rules
+1. Every task is performed exactly once, by exactly one robot listed for it, and runs without interruption for that robot's duration.
+2. A task may start only after all of its prerequisite tasks have finished.
+3. A robot performs at most one task at a time.
+4. There is exactly one of each tool (Press, Screwdriver, Torque wrench). A tool is used for the whole duration of a task that needs it, so two tasks needing the same tool cannot overlap in time.
+5. At most 2 tasks may be in progress in the Fixture zone at the same time.
+6. At most 2 tasks may be in progress in the Bench1 zone at the same time.
+7. At most 2 tasks may be in progress in the Bench2 zone at the same time.
+8. Cavity1: Tasks T25, T26, T28, T29 all work in the same cramped cavity; no two of them may overlap in time.
+9. Cavity2: Tasks T20, T26, T28 all work in the same cramped cavity; no two of them may overlap in time.
+10. R4 starts in the Bench2 zone. Whenever its next task is in a different zone from its previous one (or from its starting zone), it needs 2 time units of travel after finishing the previous task (or after time 0) before it can start.
+11. Robots without a travel rule never travel.
+12. Time intervals are half-open: a task that starts at 3 with duration 4 occupies [3, 7). Another task may use the same robot/tool/zone slot starting at time 7.
+
+## Output
+Think as long as you need. Then output the final schedule as a JSON array, one object per task, in this exact format:
+```json
+[{"task": "T1", "robot": "R1", "start": 0}, ...]
+```
+Also state the makespan (the time at which the last task finishes).

@@ -1,0 +1,22 @@
+**INFEASIBLE**
+
+No schedule can meet the makespan ≤ 75 deadline. The argument below is a lower-bound analysis, not an exhaustive search, so treat it as a strong argument rather than a machine-checked proof.
+
+**1. R4 is the bottleneck.** Nine tasks can only be done by R4: T1, T4, T9, T10, T11, T12, T13, T14, T28. Their durations sum to 8+8+3+8+9+8+2+3+8 = 57. R4 also has to move between Bench1, Bench2 and the Fixture, costing 2 units per move, and it starts at Bench2.
+
+**2. Start of the critical chain.** T1 is R4-only at Bench1, so R4 must first travel (0→2), then T1 runs 2–10. T7 (R2, torque wrench) needs T1 and T2, so T7 runs 10–19 at the earliest. T12 (R4, Bench2) needs T7, so it starts at 19 or later.
+
+**3. Torque-wrench conflict.** T4 (R4) needs the torque wrench. T7 holds it until 19, and T19 (R3) needs it right after T18 (7 units) follows T12. That puts T19 at about 34–36 at the earliest, so T4 cannot start before about 36.
+
+**4. Tail of the chain.** After T12 the forced chain is T18 → T19 → T20 → T22 → T24 → T26 → T27 → T28 → T29 → T30. Even with the fastest robots, T27 finishes no earlier than about 52, and T28 (R4-only) must come after it.
+
+**5. Forced R4 order.** T13 must finish before T20 starts (about 36). T10 must finish before T15 (R3, 8 units), which must finish before T28. T11 feeds T16 → T23 → T25, and T25 cannot overlap T28/T29 in Cavity1, so the R4 tasks T11, T4, T9 and T14 cannot be deferred past the Fixture work. Fitting T1, T10, T12, T13 and T11 (Bench1 and Bench2) and T4, T9, T14 (Bench2, not before about 36) into R4's timeline forces at least one extra round trip between Bench1 and Bench2. The best sequence I found:
+- T1 at 2–10 (Bench1), T10 at 10–18 (Bench1), travel 18–20
+- T12 at 20–28 (Bench2), travel 28–30
+- T13 at 30–32 and T11 at 32–41 (Bench1), travel 41–43
+- T4 at 43–51, T9 at 51–54, T14 at 54–57 (Bench2), travel 57–59
+- T28 at 59–67 (Fixture), T29 at 67–72 (R4), then T30 on R1 at 72–76
+
+Alternative orderings (doing the Bench2 block first, or idling to clear the torque conflict) push T28 later, not earlier.
+
+**6. Final bound.** T28 ends at 67 in the best case. T29 needs at least 5 more units (R4 is the fastest option), and T30 (R1, 4 units) follows it. That gives a makespan of at least 76, which exceeds the 75 deadline.

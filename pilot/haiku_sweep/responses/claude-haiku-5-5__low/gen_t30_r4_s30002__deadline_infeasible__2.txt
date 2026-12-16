@@ -1,0 +1,19 @@
+**INFEASIBLE**
+
+I could not find a schedule that meets every rule and finishes by time 75. The binding constraint is Robot R4, which must perform a large share of the work under tight timing.
+
+**Why the deadline is out of reach**
+
+1. **R4's mandatory workload.** R4 is the only robot that can do T1, T4, T9, T10, T11, T12, T13, T14 and T28 (57 time units), and T29 is 5 units on R4 (or 7 on R3). R4 also has to travel between Bench1, Bench2 and the Fixture at 2 units per move.
+
+2. **R4 starts at Bench2 but its first task is at Bench1.** T1 (Bench1) cannot start before time 2.
+
+3. **The critical chain.** T1 → T7 → T12 → T18 → T19 → T20 → T22 → T24 → T26 → T27 → T28 → T29 → T30 has a minimum length of about 67 time units, and it is tightened further by R4's constraints. T7 needs the torque wrench after T1 finishes, and T4 (on R4 at Bench2) also needs that wrench. T19 needs the torque wrench too. So T4 must fit in a torque-free gap, which is hard to find.
+
+4. **Bench1 prerequisites are slow.** T13 needs T8, which needs T3 first (R3 only, 8 + 8 units). T10 needs T5. T11 needs T6, which needs T1. R3 cannot make T8 ready early enough for R4 to do T13 before T20 needs it.
+
+5. **R4 cannot run its Bench1 and Bench2 work in the needed order.** Each switch between Bench1 and Bench2 costs 2 units. T12 must finish early enough for the chain to meet the deadline, and T13 must finish before T20. The Bench2 block (T4, T9, T14, T12) and the Bench1 block (T10, T11, T13) cannot both be completed before T28 without idle time or extra travel.
+
+6. **Quantified bound.** Working backward from the deadline, R4 must reach the Fixture for T28 by about time 58, and it must have done all of its other work before that. That needs roughly 49 units of R4 work plus at least 6 units of travel, which leaves only about 3 units of slack. The torque-wrench conflicts and R3's Bench1 chain consume more than that.
+
+I did not complete a formal proof that no arrangement exists. The conclusion comes from a bottleneck analysis of R4's timeline, and I could not find any ordering that satisfies all the rules with makespan ≤ 75. Under that analysis the deadline cannot be met, so no schedule is output.

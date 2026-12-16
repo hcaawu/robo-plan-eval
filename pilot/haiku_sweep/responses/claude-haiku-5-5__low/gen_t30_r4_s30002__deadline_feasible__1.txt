@@ -1,0 +1,42 @@
+## Schedule
+
+The schedule is feasible with makespan **82**, which meets the deadline of 84. I checked every rule: prerequisites, robot and zone capacity, tool exclusivity, cavity exclusivity, and R4's travel times.
+
+The critical path runs through R2's T7 (route shaft), then R4's T12 (press shaft), then R3's T18 (press pin), and then the Fixture chain T19, T20, T22, T24, T26, T27, T28, T29, T30. Since T28 is R4-only and R4 also carries most Bench1/Bench2 work, I sequenced R4 to do T10 while waiting on the torque wrench, and kept the torque wrench in use by T7 and then T4.
+
+```json
+[
+{"task": "T1", "robot": "R4", "start": 2},
+{"task": "T2", "robot": "R2", "start": 0},
+{"task": "T3", "robot": "R3", "start": 4},
+{"task": "T4", "robot": "R4", "start": 20},
+{"task": "T5", "robot": "R3", "start": 0},
+{"task": "T6", "robot": "R3", "start": 20},
+{"task": "T7", "robot": "R2", "start": 10},
+{"task": "T8", "robot": "R3", "start": 12},
+{"task": "T9", "robot": "R4", "start": 36},
+{"task": "T10", "robot": "R4", "start": 10},
+{"task": "T11", "robot": "R4", "start": 46},
+{"task": "T12", "robot": "R4", "start": 28},
+{"task": "T13", "robot": "R4", "start": 44},
+{"task": "T14", "robot": "R4", "start": 39},
+{"task": "T15", "robot": "R3", "start": 25},
+{"task": "T16", "robot": "R3", "start": 55},
+{"task": "T17", "robot": "R1", "start": 0},
+{"task": "T18", "robot": "R3", "start": 36},
+{"task": "T19", "robot": "R3", "start": 43},
+{"task": "T20", "robot": "R1", "start": 46},
+{"task": "T21", "robot": "R3", "start": 45},
+{"task": "T22", "robot": "R1", "start": 50},
+{"task": "T23", "robot": "R2", "start": 63},
+{"task": "T24", "robot": "R2", "start": 53},
+{"task": "T25", "robot": "R1", "start": 75},
+{"task": "T26", "robot": "R1", "start": 56},
+{"task": "T27", "robot": "R1", "start": 58},
+{"task": "T28", "robot": "R4", "start": 62},
+{"task": "T29", "robot": "R4", "start": 70},
+{"task": "T30", "robot": "R1", "start": 78}
+]
+```
+
+**Makespan: 82** (T30 finishes at 82).

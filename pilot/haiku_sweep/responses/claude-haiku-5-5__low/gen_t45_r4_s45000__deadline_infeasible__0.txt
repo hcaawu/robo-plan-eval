@@ -1,0 +1,23 @@
+**INFEASIBLE**
+
+I could not find any schedule that meets every rule and finishes by time 69. The argument below is a critical-path and resource-contention analysis, not an exhaustive search, but every step uses only the stated rules.
+
+**1. The R4 chain sets the early timeline.** R4 is the only robot that can do T4, T5, T9, T21, T32, T3 and T7. T4 (Bench2) must precede T13, which must precede T21. T5 is at Bench1, so R4 must travel after T4. The best case is T4 at 0–6, travel 6–8, T5 at 8–14, T9 at 14–18, and T21 at 18–26. Delaying T9 only pushes T25, and therefore T29, later.
+
+**2. The Fixture chain.** T27 (after T21) finishes at 28 at the earliest. T29 needs T25 (done by about 25) and T27, so it finishes at 30 at the earliest. T32 (R4, 9 units) then runs 30–39 at the earliest.
+
+**3. The tail chain.** After T32 the following must run in sequence:
+- T34 (R3, 4): 39–43
+- T35 (R3, 3): 43–46
+- T37 (R2, 2): 46–48
+- T38 (R3, 4): 48–52
+- T40 (R1, 6): 52–58 at the earliest
+
+T40 and T41 both need the cavity3 slot, so they must be serialised. That pushes one of them to finish around 62, and T42 and T45 then run after it. Chain-only, this already reaches about 65.
+
+**4. Contention pushes the schedule past 69.**
+- **Cavity1** (T36, T42, T44, T45) and **Cavity2** (T32, T33, T37, T44) both require T44 to sit between T41's completion and T42's start, while T33 (R2 only, 5 units, Press) must avoid the Press window needed by T3. The only R2 windows large enough for T33 either overlap T44's cavity2 slot or push T42 past 62.
+- **R4 workload after T32:** T3 (Press, 9 units) and T7 (Screwdriver, 7 units) are R4-only. T7 occupies the Screwdriver, which conflicts with T44. Delaying T3 to avoid the Press conflict shifts T11, T19 and T43. T43 must finish by 69 and needs T19 done about 65 at the latest, which is not achievable.
+- **R3 at Bench1** must fit T11, T15, T19 and T23 (13 units of work, with R4 alternatives that are also unavailable) after the T38 window.
+
+Each of these conflicts consumes slack that the chain does not have. Together they make a makespan of 69 or less impossible.

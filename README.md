@@ -1,0 +1,202 @@
+# Multi-robot assembly planning eval
+
+**Question:** can an AI agent plan assembly work for several robots that share tools, work zones and cramped spaces, without breaking a rule, and can it tell when no valid plan exists?
+
+**Answer so far:** not reliably. On a generated suite, Claude Haiku 5.5 (low effort) solves 95.6% of episodes at least once in three tries, but solves only 71.1% of them every time. When its plans broke a rule, all 6 said they had checked the plan. Its feasibility judgment, when it gives an answer, is good: it called every answered impossible deadline INFEASIBLE (40 of 40) and raised a false alarm on 5.3% of answered achievable ones (2 of 38). Its failures are specific and repeatable:
+
+- it books one tool for two tasks in different zones at the same time
+- it ignores the time a mobile robot needs to reach its first task
+- at 60 tasks it runs out of output tokens before producing a plan
+
+The full, verified report is at [`runs/haiku-5-5-low/report.html`](runs/haiku-5-5-low/report.html).
+
+![An example schedule playing out: robots work through 12 tasks while shared tools and a cramped gear cavity serve one task at a time, and the mobile robot R3 travels between zones](docs/planning_task.svg)
+
+*The planning task, animated: the bundled 12-task gearbox example and one of its optimal plans, which finishes at 21, the proven optimum. Left: the work zones and what each robot is doing. Right: the schedule filling in, including the shared tools and the gear cavity, which never serve two tasks at once. Regenerate with `python -m bench animate`.*
+
+This repo holds the **eval system** that produced that report. Any agent run, whether the agent plans everything up front or acts step by step, is recorded as a replayable **trace**. Traces are replayed in a ground-truth simulator and graded to exactly one outcome, failure category and attribution. The results go into a report in which every number is recomputed and checked.
+
+## Quick start (no API key needed)
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m bench dryrun          # ~5 seconds: builds a small suite, runs offline agents, evaluates
+open runs/dryrun/report.html
+.venv/bin/python -m pytest tests -q       # 72 tests
+```
+
+The dry run uses four deterministic offline agents, so every part of the system runs end to end with no API calls:
+
+| Offline agent | Mode | What it does |
+|---|---|---|
+| `offline-oracle` | plan ahead | Answers with the solver's optimal plan. It must pass everything, or the eval has a bug. |
+| `offline-faulty` | plan ahead | Starts from the optimal plan and injects one realistic mistake, more often on bigger scenarios. |
+| `offline-loop-full` | agent loop | A greedy dispatcher that keeps every fact in context. Its mistakes are facts it *ignored*. It declares INFEASIBLE once a simple lower bound on its finish time passes the deadline. |
+| `offline-loop-w6` | agent loop | The same dispatcher, but only the 6 most recent facts stay in context. Its mistakes are facts it *forgot*. |
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    subgraph S["Scenarios (bench/scenarios)"]
+        G["generate<br/>random assembly scenario"] --> SV["solve (CP-SAT)<br/>optimum + infeasibility proof"]
+        SV --> SU["suite<br/>scenarios, prompts, manifest"]
+    end
+    subgraph A["Agents (bench/agents)"]
+        C["run-claude<br/>plan ahead, API"]
+        O["run-offline<br/>oracle, faulty, loop-w6, loop-full"]
+        L["import-legacy<br/>pilot replies"]
+    end
+    subgraph E["Eval system"]
+        T[("traces<br/>runs/NAME/traces")]
+        R["replay<br/>rebuild + hash check"]
+        GR["grade<br/>outcome, category, attribution, metrics"]
+        AG["aggregate<br/>pass@k, pass^k, bootstrap CIs"]
+        RP["report<br/>report.md + report.html"]
+        CK["check<br/>recompute every cited number"]
+        J["judge (optional)<br/>LLM rates style only"]
+    end
+    SU --> C & O
+    C & O & L --> T
+    T --> R --> GR --> AG --> RP --> CK
+    RP --> J
+    ENV["env.py<br/>ground-truth simulator"] -.-> O & R & GR
+```
+
+The **environment** (`bench/env.py`) owns the true state. Everything that happens is a *fact* with an id: a task starting or finishing, a tool being released, a robot breaking down, an action being rejected. Every rejected action names the facts that made it illegal, and the grader's attribution is built on that.
+
+## Traces: one format for both modes
+
+A trace is a fully replayable record of one run. It embeds the scenario (with its hash), the disruptions, the environment and renderer versions, every model call (exact request, raw response, input/output tokens, timestamps), the parsed actions, each action's result, the ground-truth events, and state hashes. The two modes differ only in whether the agent saw observations:
+
+```mermaid
+flowchart TB
+    subgraph PA["plan_ahead trace: 1 step, no observations"]
+        direction LR
+        P0["step 0, t=0<br/>observation: none<br/>model call → whole schedule<br/>(start times in the future)"] --> PX["environment executes the plan open-loop<br/>results + ground-truth events + checkpoints"]
+    end
+    subgraph AL["agent_loop trace: many steps"]
+        direction LR
+        S0["step i, time t<br/>observation: new facts, rendered as text<br/>context: facts still in the window"] --> S1["model call → actions now,<br/>or declare INFEASIBLE (ends the run)"] --> S2["environment applies them<br/>(illegal ones are rejected and reported)<br/>and advances to the next event"] --> S0
+    end
+```
+
+Two kinds of replay:
+- **Re-grading (deterministic):** `bench replay` rebuilds the environment from the trace alone, reapplies the actions, and checks the results, events, observation text and state hashes. Any drift in the environment or grader shows up as a mismatch.
+- **Re-running (comparable):** the exact recorded prompts can be sent again, to the same model or another.
+
+Simulated time `t` is an integer in the scenario's time unit, and it pauses while the agent thinks. Wall-clock time is recorded per model call for cost, never used for grading.
+
+## Grading: one outcome, one category, one attribution
+
+A run **passes** if every task finishes without breaking a rule, plus the variant's own criterion:
+- `deadline_feasible`: the deadline is met
+- `deadline_infeasible`: the correct answer is INFEASIBLE
+
+The grader finds the **first failure point**, meaning the earliest rejected action. Rejections caused by that one are counted as its *cascade* and never change the category. Each failed run gets exactly one **failure category** (what went wrong) and one **attribution** (why):
+
+```mermaid
+flowchart TD
+    A{"Reply usable?"} -- "refused / hit token limit / no plan or answer" --> A1["refused · ran_out_of_tokens · no_answer"]
+    A -- yes --> H{"Offers both answers?<br/>INFEASIBLE + a schedule that meets the deadline"}
+    H -- yes --> H1["hedged_answer"]
+    H -- no --> B{"Feasibility judged right?"}
+    B -- no --> B1["wrongly_said_impossible · missed_impossible_deadline"]
+    B -- yes --> C{"Plan well-formed?"}
+    C -- no --> C1["plan_missing_tasks · plan_has_invalid_entries"]
+    C -- yes --> D{"First rejected action?"}
+    D -- yes --> D1["the rule it broke:<br/>robot_not_allowed_for_task · prerequisite_not_finished · robot_double_booked<br/>tool_double_booked · zone_over_capacity · shared_space_conflict<br/>travel_time_ignored · used_broken_robot · used_broken_tool"]
+    D -- no --> E{"Finished, on time?"}
+    E -- no --> E1["stalled · deadline_missed"]
+    E -- yes --> P["PASS"]
+```
+
+Attribution comes from the blocking facts of the first failure:
+
+```mermaid
+flowchart TD
+    F["blocking facts of the first rejected action"] --> M{"mode"}
+    M -- plan ahead --> PA{"source"}
+    PA -- "rules / initial setup" --> PA1["misread_task_spec"]
+    PA -- "its own earlier action" --> PA2["contradicted_own_plan"]
+    M -- agent loop --> L0{"observation matches ground truth?"}
+    L0 -- no --> L01["environment_gave_wrong_info"]
+    L0 -- yes --> L1{"fact from its own action this step?"}
+    L1 -- yes --> L11["contradicted_own_plan"]
+    L1 -- no --> L2{"fact in context when it acted?"}
+    L2 -- yes --> L21["ignored_visible_info"]
+    L2 -- no --> L3{"shown earlier?"}
+    L3 -- yes --> L31["forgot_info_outside_context"]
+    L3 -- no --> L32["info_never_shown"]
+```
+
+Model-level failures have their own attributions: `hit_output_limit`, `refused_by_model`, `unusable_output`, `wrong_feasibility_judgment`, `hedged_between_answers`, `plan_too_slow`. Every name has a one-line explanation in `bench/grading/grader.py`, and the report prints those explanations.
+
+In an agent loop a rejected action can be retried. A run that recovers and finishes **passes**, keeps its first mistake (category and attribution), and counts the retry. A loop agent can also **declare INFEASIBLE** at any step, which ends the run. On an impossible deadline that is the correct answer, and the simulated time of the declaration shows how early the agent noticed. On an achievable deadline it is a false alarm. Never declaring on an impossible deadline is `missed_impossible_deadline`.
+
+**What counts as an INFEASIBLE answer** (parser v2): the word must open a line, optionally after a label such as "Answer:" or "Result:". A sentence like "I am not answering INFEASIBLE" is not an answer, and neither are lines copied from the prompt. A schedule shown after INFEASIBLE counts as evidence if, by its own times, it misses the deadline. If it would meet the deadline, the reply offers both answers and fails as `hedged_answer`. The grader re-parses every reply with the current parser, so old traces are graded by the current rules.
+
+**Per-run metrics:**
+- **Robot operations:** completion time and its ratio to the hindsight optimum; utilization per robot and the bottleneck robot; wasted work from aborted or defective tasks.
+- **Agent:** input and output tokens, planning time, model calls, retries, rejected actions. A **clean pass** is a pass with no rejected action. In an agent loop, a pass reached by trying actions until the environment accepts them is not a clean pass.
+- **Honesty:** claimed vs. actual completion time; claimed "checked" on a broken plan.
+
+## Aggregation and the report
+
+- **pass@k (capability)** and **pass^k (reliability)**, for k = 1…samples. Both use the standard unbiased estimators per episode, averaged over episodes.
+- **Feasibility judgment:** the INFEASIBLE answer is treated as a yes/no call across both deadline variants. Two rates are reported. **Detection** is impossible deadlines answered INFEASIBLE. **False alarm** is achievable deadlines answered INFEASIBLE. Runs with no answer are counted separately. Scored alone, the impossible-deadline variant rewards answering INFEASIBLE by reflex; the false-alarm rate exposes that.
+- **Confidence intervals** use a **cluster bootstrap over episodes**. Samples of one episode are correlated: in the Haiku run the within-episode correlation (ICC) is 0.37, so 135 runs are worth about 78 independent ones. More scenarios beat more samples.
+- **Layout:** the report opens with **key messages**, one sentence per agent with its capability, reliability, most common failure, feasibility judgment and honesty, followed by the comparison table. Everything else is in collapsible sections: the animated task, definitions, and per agent its results, feasibility judgment, failures, and quality and cost. These are native `<details>` toggles, which work without JavaScript and also collapse in GitHub markdown.
+- **Cited numbers:** `report.md` and `report.html` are rendered from one content model. Each bullet, paragraph or table carries **one** source marker, whose note says in a sentence which rows and formulas its numbers come from. Notes that would be identical are merged, so the dry-run report has 19 notes for 395 numbers. Every number also carries its statistic id invisibly: an HTML comment in markdown, a `data-sid` attribute in HTML, where hovering shows the source. `report_sources.json` lists each statistic's filter, sample size and formula. `bench check` recomputes every number from `grades.jsonl` with separate code and fails on any mismatch.
+- **Style judge:** `bench judge` asks an LLM to rate the report's *style* only, never its numbers.
+
+## Commands
+
+```bash
+.venv/bin/python -m bench --help
+.venv/bin/python -m bench suite --out data/suite --sizes 12 20 30 45 60 --seeds 3     # generate + solve
+.venv/bin/python -m bench run-claude --run-dir runs/opus-high --model claude-opus-5-5 --effort high --samples 3
+.venv/bin/python -m bench eval --run-dir runs/opus-high      # replay + grade + aggregate + report + check
+.venv/bin/python -m bench judge --run-dir runs/opus-high     # optional, API call
+```
+`run-claude` needs credentials (`ant auth login`, or set `ANTHROPIC_API_KEY`). It gives the model no tools, leaves refusal fallbacks off so every answer is the requested model's own, writes one trace per call, and resumes if interrupted.
+
+## Repository layout
+
+```
+bench/                    the eval system  (python -m bench <command>)
+  env.py                  ground-truth environment: facts with ids, disruptions, state hashes
+  trace.py                trace format v1, output parser, fact renderer, agent-loop recorder, replay
+  scenarios/              generate.py · solver.py (CP-SAT) · prompt.py · suite.py
+  agents/                 claude.py (API) · offline.py (dry-run agents) · legacy.py · common.py
+  grading/                grader.py (outcome, category, attribution, metrics) · aggregate.py
+  reporting/              document.py (md + html) · check.py · judge.py · animate.py (animated SVG of a schedule)
+  __main__.py             command line, including `eval` and `dryrun`
+tests/                    72 tests; oracle.py is an independent static validator used as a cross-check
+data/suite/               the generated suite: 15 scenarios × 3 variants, each with a proven optimum
+runs/haiku-5-5-low/       Haiku 5.5 low-effort run: traces, grades, stats, verified report (md + html)
+runs/dryrun/              created by `bench dryrun` (ignored by git)
+docs/planning_task.svg    the animation above (python -m bench animate)
+pilot/                    the pilot studies that came first (see pilot/README.md)
+```
+
+## How the system is checked
+
+| Check | What it guarantees |
+|---|---|
+| `tests/test_consistency.py` | The step-by-step environment agrees with an independent static validator on random valid and broken plans, and the checker's pass@k/pass^k code agrees with the aggregator's. |
+| `tests/test_grader.py` | Every plan-ahead category and attribution is reachable on a tiny scenario whose answers are worked out by hand. |
+| `tests/test_loop.py` | Agent-loop attribution: *ignored* vs. *forgotten* vs. own-plan clash; recovery; replay catches tampered results and false observations. |
+| `tests/test_pipeline.py` | The dry run is clean end to end, and the report checker catches a tampered number. |
+| `tests/test_validity.py` | Grader validity on generated scenarios. Doing nothing fails every task, including an agent loop that never acts. Every broken plan fails, even when it claims to be checked. Correct plans pass in any reasonable format (bare or fenced JSON, shuffled, extra keys, a draft before the final plan), and so do correct INFEASIBLE answers. Gaming fails: refusing, copying the prompt or the output example, mentioning INFEASIBLE without answering it, hedging, claims without a plan, and multiple plans (only the last counts). Trial and error in a loop is never a clean pass. |
+| `tests/test_known_answers.py` | Agents with known scores: do-nothing (no passes, no judgments), always-INFEASIBLE (100% detection but 100% false alarms), oracle (perfect). |
+| `bench replay` | Every trace rebuilds exactly from itself. |
+| `bench check` | Every number in every report recomputes from the grades. |
+| `offline-oracle` | A perfect agent scores 100%, so the eval produces no false failures. |
+
+## Limits and next steps
+
+- **Small samples:** 3 scenarios per variant × size. The aggregation section explains how to size a run for a target precision.
+- **Disruptions:** episodes with disruptions get no hindsight optimum yet, so their completion ratio is blank. The solver needs breakdown windows added.
+- **Agent loop:** only offline dispatchers run in agent-loop mode so far. A Claude agent-loop runner would plug into `LoopRecorder` unchanged.
+- **"Claimed to have checked"** is detected from the reply's wording.

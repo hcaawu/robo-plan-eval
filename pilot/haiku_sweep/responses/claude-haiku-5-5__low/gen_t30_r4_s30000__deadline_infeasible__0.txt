@@ -1,0 +1,20 @@
+**INFEASIBLE**
+
+No schedule can meet the deadline of 52. The best achievable makespan is at least 53.
+
+**Why:**
+
+1. **R4 must start by traveling.** R4 starts at Bench2, and T1 (R4 only) is at Bench1, so T1 cannot start before time 2. The earliest chain is T1 [2,7) → T6 [7,13) → T11 [13,17) → T16 [17,22) → T18 (≥22, ends ≥24) → T19 (R1 only, 7 units, ends ≥31).
+
+2. **T20 needs T15 and T19, and T21 needs the screwdriver and R3.** T15 (R4 only, 5 units, Screwdriver) needs T10 (R3, torque wrench, after T5), and T5 is R4-only and must follow T1 on R4. Checking the R4 orderings of T1, T5, T15 and T16, with T6, T10 and T11 on R3:
+   - If T16 precedes T15 on R4, T15 ends at ≥27.
+   - If T15 precedes T16, T16 ends at ≥25, so T18 ends at ≥27.
+   
+   Either way, the earliest start of T21 is 27, so T21 (R3, Screwdriver, 8 units) would run 27–35 at the earliest if placed before T20.
+
+3. **Every Fixture task after T20 depends on T20.** T22, T23 and onward all depend on T20 (through T23, T26, T28 or T29). The minimum durations of these tasks, with T21 included when it comes after T20, sum to at least 32 units (T21 8, T22 2, T23 2, T24 1, T25 4, T26 4, T27 4, T28 2, T29 4, T30 1) if T21 follows T20, or 24 units if it precedes T20.
+   
+   - **Case A (T21 before T20):** T21 ends at ≥35, so T20 starts at ≥35 and ends at ≥41. The remaining 24 Fixture units with at most 2 concurrent tasks need at least 12 time units, giving a makespan ≥ 53.
+   - **Case B (T21 after T20):** T20 ends at ≥37, and the 32 units with 2 slots need at least 16 time units, giving a makespan ≥ 53.
+
+So no assignment of robots satisfies rules 3, 4, 5, 10 and the precedences while finishing by 52.

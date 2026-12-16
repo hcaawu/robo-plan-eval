@@ -1,0 +1,45 @@
+## Schedule
+
+The schedule below finishes at **makespan 55**, within the 58 deadline. I checked every prerequisite, robot, tool, zone-capacity, cavity, travel, and half-open-interval rule against it.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+{"task": "T2", "robot": "R4", "start": 0},
+{"task": "T3", "robot": "R3", "start": 6},
+{"task": "T4", "robot": "R2", "start": 0},
+{"task": "T5", "robot": "R4", "start": 5},
+{"task": "T6", "robot": "R4", "start": 8},
+{"task": "T7", "robot": "R2", "start": 8},
+{"task": "T8", "robot": "R4", "start": 12},
+{"task": "T9", "robot": "R2", "start": 22},
+{"task": "T10", "robot": "R3", "start": 28},
+{"task": "T11", "robot": "R3", "start": 12},
+{"task": "T12", "robot": "R2", "start": 16},
+{"task": "T13", "robot": "R3", "start": 22},
+{"task": "T14", "robot": "R2", "start": 28},
+{"task": "T15", "robot": "R3", "start": 31},
+{"task": "T16", "robot": "R3", "start": 14},
+{"task": "T17", "robot": "R1", "start": 0},
+{"task": "T18", "robot": "R3", "start": 17},
+{"task": "T19", "robot": "R3", "start": 21},
+{"task": "T20", "robot": "R3", "start": 38},
+{"task": "T21", "robot": "R4", "start": 22},
+{"task": "T22", "robot": "R2", "start": 51},
+{"task": "T23", "robot": "R1", "start": 28},
+{"task": "T24", "robot": "R4", "start": 28},
+{"task": "T25", "robot": "R3", "start": 34},
+{"task": "T26", "robot": "R4", "start": 38},
+{"task": "T27", "robot": "R3", "start": 44},
+{"task": "T28", "robot": "R4", "start": 44},
+{"task": "T29", "robot": "R4", "start": 50},
+{"task": "T30", "robot": "R3", "start": 49}]
+```
+
+**Makespan: 55** (last finishes: T29 and T22 at 55).
+
+## Key checks
+- **Tools:** Press is used in [0,6) T1, [6,7) T3, [12,17) T8, [17,21) T18, [34,38) T25, [38,44) T26 with no overlaps. Torque wrench: T6 [8,12), T21 [22,28). Screwdriver: T9 [22,28), T11 [12,14).
+- **Cavities:** Cavity1 (T18, T19, T20) occupies [17,21), [21,22), [38,44). Cavity2 (T19, T21, T27) occupies [21,22), [22,28), [44,49). No overlaps.
+- **Zone capacity:** Fixture never exceeds 2 concurrent tasks (the tightest points are [28,33), [34,36), [38,44), [44,49), [49,51), and [51,55)). Bench1 and Bench2 stay at or below 2.
+- **R4 travel:** Bench2→Bench1 during [3,5), then Bench1→Fixture during [17,19), with all other moves in the same zone.
+- **Critical path:** T1 → T6 → T11 → T16 → T18 → T19 → T21 → T24 → T25 → T26 → T28 → T29, with R4 travel included.

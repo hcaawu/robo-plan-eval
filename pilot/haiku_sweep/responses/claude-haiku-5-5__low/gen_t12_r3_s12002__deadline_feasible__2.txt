@@ -1,0 +1,35 @@
+## Schedule (makespan 38, within the 42 deadline)
+
+Key constraints I worked through:
+- **Fixture cavity (T9-T12)** serializes 18 time units of work, and T11 must wait for R3 to carry T6's result from Bench (T6 ends at 21, plus 2 travel).
+- **Press** is used by T2, T10 and T7, so those three must not overlap.
+- **R3's travel** is only needed for the Bench-to-Fixture move before T11.
+
+Timeline by robot:
+- **R1:** T8 [0,3), T10 [4,7), T9 [29,34)
+- **R2:** T2 [0,4), T1 [4,6), T3 [6,14), T5 [14,22), T7 [22,28), T12 [34,38)
+- **R3:** T4 [4,13), T6 [13,21), travel [21,23), T11 [23,29)
+
+Checks:
+- Prerequisites hold. T3 starts at 6 after T1 ends at 6. T4 starts at 4 after T2 ends at 4. T5 starts at 14 after T3 ends at 14. T6 starts at 13 after T4 ends at 13. T7 starts at 22 after T5 ends at 22. T9 starts at 29 after T7 ends at 28 and T8 ends at 3. T11 starts at 23 after T6 ends at 21 and T8 ends at 3. T12 starts at 34 after T11 ends at 29.
+- Press is used in [0,4) by T2, [4,7) by T10, and [22,28) by T7, so no overlap.
+- Cavity1 intervals are [4,7) for T10, [23,29) for T11, [29,34) for T9, and [34,38) for T12, so none overlap.
+- Bench never has more than 2 tasks in progress, and Fixture never has more than 1.
+- R3 starts at Bench, stays at Bench for T4 and T6, then travels 2 units before T11 at the Fixture.
+
+```json
+[{"task": "T1", "robot": "R2", "start": 4},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R2", "start": 6},
+ {"task": "T4", "robot": "R3", "start": 4},
+ {"task": "T5", "robot": "R2", "start": 14},
+ {"task": "T6", "robot": "R3", "start": 13},
+ {"task": "T7", "robot": "R2", "start": 22},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 29},
+ {"task": "T10", "robot": "R1", "start": 4},
+ {"task": "T11", "robot": "R3", "start": 23},
+ {"task": "T12", "robot": "R2", "start": 34}]
+```
+
+**Makespan: 38**

@@ -1,0 +1,16 @@
+**INFEASIBLE**
+
+No schedule can meet the deadline of 37. The argument uses two chain lower bounds and the cavity constraint.
+
+**1. Earliest finish of T7 (E7 ≥ 24).** T7 needs T5, which needs T3, which needs T1. The fastest durations on the chain are T1 = 2 (R2 only), T3 = 8 (R2), T5 = 8 (R2 or R3), and T7 = 6 (R2 or R3). The chain is therefore at least 2 + 8 + 8 + 6 = 24.
+
+**2. Earliest finish of T6 (E6 ≥ 21).** T6 needs T4, which needs T2. The fastest durations are T2 = 4 (R2 only), T4 = 9 (R3), and T6 = 8 (R3). The chain is therefore at least 4 + 9 + 8 = 21.
+
+**3. T11 and T12 timing.** T11 (R3, 6 units) needs T6 finished plus 2 units of R3 travel from Bench to Fixture, so T11 starts at or after E6 + 2 ≥ 23. T12 (4 units) must follow T11.
+
+**4. Cavity conflict.** T9, T10, T11 and T12 all share Cavity1, so they cannot overlap. T9 also needs T7 finished, so T9 starts at or after 24. The three possible orderings of T9, T11 and T12, with T12 after T11, all fail:
+- **T9 → T11 → T12:** T9 runs 24–29 at the earliest, T11 runs 29–35, and T12 ends at 39 at the earliest.
+- **T11 → T9 → T12:** T11 ends at 29 at the earliest (since E6 + 2 ≥ 23 and T11 lasts 6). T9 then runs 29–34, so T12 ends at 38 or later.
+- **T11 → T12 → T9:** T12 ends at 33 at the earliest, so T9 ends at 38 or later.
+
+In every case the makespan is at least 38, which exceeds the deadline of 37. The 3 time units of T10 in the cavity can only add to these bounds. No assignment of robots or tool-free slots changes this, so the deadline cannot be met under the stated rules.

@@ -1,0 +1,39 @@
+## Result: feasible, makespan 42
+
+The deadline is met exactly. The schedule below satisfies every rule, and I checked the zone, tool, cavity, robot and travel constraints against each task.
+
+**Why the deadline is tight:** The longest chain runs through R1 (T12→T13→T16→T19), with T19 gated by T8 and T16, and T20 gated by T19. R3 is the other bottleneck, because it must travel between Bench and Fixture for T15, T8, and T17. The chosen order keeps both chains back-to-back with no idle gaps that would push the finish past 42.
+
+```json
+[
+{"task": "T1", "robot": "R2", "start": 0},
+{"task": "T2", "robot": "R3", "start": 0},
+{"task": "T3", "robot": "R2", "start": 4},
+{"task": "T4", "robot": "R2", "start": 20},
+{"task": "T5", "robot": "R3", "start": 8},
+{"task": "T6", "robot": "R3", "start": 3},
+{"task": "T7", "robot": "R2", "start": 8},
+{"task": "T8", "robot": "R3", "start": 26},
+{"task": "T9", "robot": "R3", "start": 13},
+{"task": "T10", "robot": "R3", "start": 6},
+{"task": "T11", "robot": "R2", "start": 12},
+{"task": "T12", "robot": "R1", "start": 0},
+{"task": "T13", "robot": "R1", "start": 17},
+{"task": "T14", "robot": "R2", "start": 24},
+{"task": "T15", "robot": "R3", "start": 22},
+{"task": "T16", "robot": "R1", "start": 24},
+{"task": "T17", "robot": "R3", "start": 33},
+{"task": "T18", "robot": "R2", "start": 36},
+{"task": "T19", "robot": "R1", "start": 31},
+{"task": "T20", "robot": "R3", "start": 36}
+]
+```
+
+**Makespan: 42** (T20 finishes at 42; T18 finishes at 41).
+
+**Key checks:**
+- **R3 travel:** Bench→Fixture for T15 (ends 20, starts 22). Fixture→Bench for T8 (ends 24, starts 26). Bench→Fixture for T17 (ends 31, starts 33). T20 follows T17 in the same zone, so no travel is needed.
+- **Tools:** Press is used by T3, T5, T9, T4, T15 in non-overlapping slots. Screwdriver is used by T2, T7, T13, T16 in non-overlapping slots.
+- **Bench (≤2) and Fixture (≤2):** Maximum concurrency is 2 at every instant. For example, Fixture has T16 and T14 together at [24,28), and T19 and T17 together at [31,35).
+- **Cavity1 (T13, T14, T17):** [17,22), [24,28), [33,35). No overlaps.
+- **Cavity2 (T15, T18, T19):** [22,24), [31,36), [36,41). No overlaps.

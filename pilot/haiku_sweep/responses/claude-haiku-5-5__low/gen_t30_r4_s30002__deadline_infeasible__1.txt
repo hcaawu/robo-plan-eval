@@ -1,0 +1,29 @@
+## Result: INFEASIBLE
+
+No schedule can meet the makespan ≤ 75 deadline. The argument uses a chain of dependencies plus a shared-resource constraint on R4.
+
+**1. The forced start of the critical chain.** T12 (Press shaft, R4 only) needs T7 (Route shaft, R2 only) to finish, and T7 needs T1 (R4 only) to finish. T7 also needs the Torque wrench, which T4 (R4 only) also needs.
+
+- T1 is R4-only and R4 starts at Bench2, so R4 must travel 2 units before T1 can start. If T1 goes first, T1 runs 2–10, T7 cannot start before 10 and runs 10–19, and T4 (torque wrench) must wait until 19. Then R4 runs T4 at 19–27 and T12 at 27–35.
+- If T4 goes first (0–8), T1 cannot start until 10 and ends at 18. T7 then runs 18–27, and T12 runs 27–35.
+
+Either way, **T12 cannot finish before 35**. The T1/T4 ordering on R4 and the shared torque wrench rule out every alternative.
+
+**2. The tail after T12 has a fixed minimum length.** Using the shortest possible durations (each task on its fastest eligible robot, with no idle time):
+
+| Task | Robot | Earliest start | Earliest end |
+|---|---|---|---|
+| T18 Press pin (needs T12) | R3, 7 | 35 | 42 |
+| T19 Press motor | R3, 2 | 42 | 44 |
+| T20 Press washer | R1, 4 | 44 | 48 |
+| T22 Mount gear | R1, 3 | 48 | 51 |
+| T24 Insert cover | R2 or R3, 3 | 51 | 54 |
+| T26 Inspect clip | R1, 2 | 54 | 56 |
+| T27 Clip motor | R1, 4 | 56 | 60 |
+| T28 Torque seal | R4, 8 | 60 | 68 |
+| T29 Inspect bearing | R4, 5 (R3 would be 7) | 68 | 73 |
+| T30 Route bracket | R1, 4 | 73 | 77 |
+
+Each step is a strict prerequisite or a single-robot constraint, so this chain cannot be shortened. Its end is at least **77**, which exceeds the deadline of 75.
+
+**3. Conclusion.** Since the chain alone forces the makespan to at least 77, no assignment of robots, times, or tool/zone/cavity sharing can meet the requirement of makespan ≤ 75. No schedule is output.

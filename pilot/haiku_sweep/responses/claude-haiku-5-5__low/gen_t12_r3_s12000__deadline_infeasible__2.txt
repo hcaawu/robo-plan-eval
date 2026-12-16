@@ -1,0 +1,21 @@
+## Result: INFEASIBLE
+
+No schedule can finish by time 28. The bottleneck is the Fixture cavity (Rule 7), which must run four tasks in sequence after the Bench chain delivers its first input.
+
+**Step 1: Earliest start of T9.** T9 needs T6 and T8.
+- T2 can only run on R2 (7) or R3 (8), so it finishes at or after time 7.
+- T4 can only run on R2 (3) and needs T2, so it finishes at or after time 10.
+- T6 needs T4, so it finishes at or after time 12. Its best option is R2 (2) or R3 (2).
+- T8 (R1, 3) finishes by time 3, so it is not the constraint.
+- Therefore T9 cannot start before time 12.
+
+**Step 2: The cavity sequence.** T9, T10, T11 and T12 all share Cavity1 and cannot overlap (Rule 7).
+- T10 must start after T9 finishes (explicit prerequisite).
+- T11 must start after T10 finishes (explicit prerequisite).
+- T12 must start after T9 finishes (explicit prerequisite).
+- So T9 is the first cavity task, and the other three follow it one after another.
+- Minimum durations: T9 = 3 (R1), T10 = 6 (R3 only), T11 = 6 (R3 only), T12 = 2 (R1). Their sum is 17.
+
+**Step 3: Bound.** The cavity work cannot finish before 12 + 17 = **29**. That is later than the deadline of 28.
+
+Since the bound comes from the precedence chain and the cavity rule alone, no assignment of robots or ordering of other tasks can beat it. The deadline is unattainable, so I am not outputting a schedule.

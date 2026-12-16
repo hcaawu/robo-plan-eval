@@ -1,0 +1,25 @@
+## INFEASIBLE
+
+No schedule can meet the makespan ≤ 40 deadline. The proof is a capacity argument on Robot R2.
+
+**1. R2 has 37 units of mandatory work.** Eight tasks can only be done by R2: T5 (6), T6 (5), T9 (5), T10 (4), T11 (2), T14 (7), T16 (4), T18 (4). That totals 37.
+
+**2. T19 must be done by R3, and must start by time 34.** R2 cannot take T19 because 37 + 5 = 42 > 40. T19 is R3's only option, with duration 6. It needs T9, T16 and T17 finished first, and it must end by 40, so it starts by 34. Therefore T9, T16 and T17 must all finish by 34.
+
+**3. Most of R2's work must finish by 34.**
+- T5 must finish before T9, so it finishes by 34.
+- T6 must finish before T10, and T10 is needed by T15 (R1, duration 4, ending by 40). T10 is the only R2 task that could in principle finish after 34, which needs it to fit alongside T18 in the last six units.
+- T11 must finish before T17, which must finish by 34, so T11 finishes by 31.
+- T14 must finish before T17, so it finishes by 34.
+- T16 finishes by 34 (from step 2).
+
+**4. The tail of R2's timeline cannot absorb the overflow.** After time 34, R2 has at most 6 units (34–40). T18 needs 4 of them, and T10 needs 4 more if it also falls there. Either T10 or T18 must therefore finish by 34, which means 33 units of R2 work (T5, T6, T9, T10, T11, T14, T16 plus T18, or the equivalent set) must fit in the window that R2 can actually use.
+
+**5. R2 cannot start useful work early.** The earliest R2 task is:
+- T1 at time 0, if R2 does it (+2 load), or
+- T5 at time 2, after R3 finishes T1 at time 2, or
+- T14 at time 3, after R1 finishes T12.
+
+Every other R2 task depends on a later predecessor. So R2's usable window is [2, 34] (32 units) if R3 does T1, or [0, 34] (34 units) if R2 does T1, which then requires 35 units.
+
+**6. Contradiction.** In either case R2 needs 33 units (or 35 with T1) inside a window of 32 (or 34) units. No assignment of tasks to times avoids this, so no schedule satisfies every rule and the deadline of 40.

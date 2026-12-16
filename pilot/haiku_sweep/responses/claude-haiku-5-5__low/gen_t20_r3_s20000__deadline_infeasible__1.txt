@@ -1,0 +1,16 @@
+**INFEASIBLE**
+
+No schedule can meet every rule and finish by time 37. The argument rests on a tail bound and a chain of forced placements.
+
+**1. Tail bound.** T16 (R1, 6) → T19 (R1, 5) → T20 (R3, 6) is a forced chain, because T19 needs T16 and T20 needs T19. Using R3 for T20 is the only option that fits, since R1 would take 8. If T16 starts at time s, the makespan is at least s + 17, so T16 must start by 20. That means T13 and T15 must both finish by 20.
+
+**2. Forced early chain.** T13 needs T11, and T11 is R2-only and needs T7, which needs T3.
+- T3 must finish by 4. If R2 did T3, then T1, T7 and T11 could not all finish in time, so R3 does T3 at [0,4).
+- T7 (R2) then runs at [4,8) and T11 (R2) at [8,13), which leaves T13 at [13,18) with R1 having finished T12 at [0,3).
+- T5 (R3, needs T1 done) must then be at [4,9), since R3 is busy with T3 until 4 and T1 (R2, 0–4) is the only option.
+
+**3. T9 cannot be placed.** T15 needs T9 done and must end by 20, so T9 must end by 18.
+- **T9 on R2:** R2 is busy at [0,4) with T1, [4,8) with T7 and [8,13) with T11. The earliest T9 can start is 13, so it ends at 19. T15 then ends at 21 and T16 starts at 21, giving makespan 38. Reordering R2 does not help: T9 cannot start before T5 finishes at 9, and placing it before T11 pushes T11 past 15.
+- **T9 on R3:** R3 must run T9 at [9,16) (7 units), travel to the Fixture to reach T15 at [18,20), then serve T2 and T6, which only R3 can do. T2 and T6 both precede T10, which precedes T17, and T17 must finish by about 31 so that R3 can start T20 at the Fixture. That needs T6 done by about 25, but R3 cannot reach the Bench for T2 and T6 until 22, so T6 finishes at 28 at the earliest. T17 then cannot finish before 33, and T20 would end at 39.
+
+Both options push the makespan past 37, so no assignment satisfies every rule and the deadline together.

@@ -1,0 +1,108 @@
+{
+  "optimal_makespan": 53,
+  "critical_path_lb": 43,
+  "plan": [
+    {
+      "task": "T1",
+      "robot": "R2",
+      "start": 0
+    },
+    {
+      "task": "T2",
+      "robot": "R3",
+      "start": 0
+    },
+    {
+      "task": "T12",
+      "robot": "R1",
+      "start": 0
+    },
+    {
+      "task": "T4",
+      "robot": "R2",
+      "start": 6
+    },
+    {
+      "task": "T5",
+      "robot": "R3",
+      "start": 6
+    },
+    {
+      "task": "T3",
+      "robot": "R2",
+      "start": 10
+    },
+    {
+      "task": "T9",
+      "robot": "R3",
+      "start": 12
+    },
+    {
+      "task": "T6",
+      "robot": "R3",
+      "start": 16
+    },
+    {
+      "task": "T13",
+      "robot": "R1",
+      "start": 16
+    },
+    {
+      "task": "T7",
+      "robot": "R3",
+      "start": 22
+    },
+    {
+      "task": "T10",
+      "robot": "R2",
+      "start": 22
+    },
+    {
+      "task": "T8",
+      "robot": "R2",
+      "start": 25
+    },
+    {
+      "task": "T15",
+      "robot": "R1",
+      "start": 25
+    },
+    {
+      "task": "T14",
+      "robot": "R3",
+      "start": 26
+    },
+    {
+      "task": "T16",
+      "robot": "R1",
+      "start": 30
+    },
+    {
+      "task": "T18",
+      "robot": "R1",
+      "start": 32
+    },
+    {
+      "task": "T17",
+      "robot": "R3",
+      "start": 33
+    },
+    {
+      "task": "T20",
+      "robot": "R2",
+      "start": 41
+    },
+    {
+      "task": "T11",
+      "robot": "R3",
+      "start": 43
+    },
+    {
+      "task": "T19",
+      "robot": "R3",
+      "start": 51
+    }
+  ],
+  "infeasible_deadline": 52,
+  "feasible_deadline": 59
+}

@@ -1,0 +1,30 @@
+## Schedule
+
+**Approach:** The R3 chain is the bottleneck: T1 → T3 → T5 (bench, 14 units), then a 2-unit trip to the Fixture, then T10 and T11 (6 each), which only R3 can do. I offloaded T2, T4, T6 and T7 to R2 so that R3 only handles the tasks it must. T9 cannot start before T6 finishes at 12 (via R2's chain), so the Fixture work is sequenced as T9 → T12 → T10 → T11 inside the cavity. R1 does T12 because its 2-unit duration is the shortest option.
+
+**Checks:**
+- **Precedences:** T4 starts at 7 after T1 (5) and T2 (7). T6 starts at 10 after T4. T9 starts at 12 after T6 and T8. T7 starts at 14 after T5. T10 starts at 17 after T9. T11 starts at 23 after T7 and T10.
+- **Robots:** No robot overlaps itself. R3 finishes T5 at 14, travels 2 units to the Fixture, and starts T10 at 17.
+- **Tools:** The Screwdriver is used by T5 [10,14) and T12 [15,17), which do not overlap. The Press is not required by any task that overlaps.
+- **Bench (max 2):** At most T1/T2, T2/T3, T3/T4, T5/T6 run together.
+- **Fixture (max 2):** Only one task runs there at a time.
+- **Cavity1 (T9–T12):** Intervals [12,15), [15,17), [17,23), [23,29) do not overlap.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R3", "start": 5},
+ {"task": "T4", "robot": "R2", "start": 7},
+ {"task": "T5", "robot": "R3", "start": 10},
+ {"task": "T6", "robot": "R2", "start": 10},
+ {"task": "T7", "robot": "R2", "start": 14},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 12},
+ {"task": "T10", "robot": "R3", "start": 17},
+ {"task": "T11", "robot": "R3", "start": 23},
+ {"task": "T12", "robot": "R1", "start": 15}]
+```
+
+**Makespan: 29**
+
+This schedule is feasible and hand-checked against all rules. I did not run an exhaustive search, so I have not proven 29 is optimal, but the R3 chain bound (14 + 2 travel + 6 + 6 = 28) and the T9/T12 cavity constraint suggest little room for improvement.

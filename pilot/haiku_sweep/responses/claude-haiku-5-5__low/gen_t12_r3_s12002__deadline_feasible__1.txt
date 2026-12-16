@@ -1,0 +1,30 @@
+## Schedule (makespan 42)
+
+I built this by starting from the longest dependency chain and checking every rule.
+
+- **Bench:** R2 runs T1, T2, T4, T6. R3 runs T3, T5, T7. Peak concurrency is 2, which is allowed.
+- **Press (tool):** T2 uses [2,6), T10 uses [6,9), T7 uses [19,25). These do not overlap.
+- **Fixture:** R1 runs T8, T10 (at the Fixture), and T9. R3 runs T11, and R2 runs T12. Only one task is in the Fixture at any time.
+- **Cavity1 (T9, T10, T11, T12):** the intervals are [6,9), [27,33), [33,37), [37,42). None overlap.
+- **R3 travel:** R3 finishes T7 at 25 in the Bench zone, travels for 2 units, and starts T11 at 27 in the Fixture zone. R3 starts in the Bench zone, so T3 and T5 need no travel.
+
+Prerequisite check: T3 starts at 2 after T1 ends at 2; T4 starts at 6 after T2 ends at 6; T5 starts at 11 after T3 ends at 9 (R3 finishes T3 at 11); T6 starts at 16 after T4 ends at 16; T7 starts at 19 after T5 ends at 19; T9 starts at 37 after T7 and T8; T10 starts at 6 after T8; T11 starts at 27 after T6 (ends 25) and T8; T12 starts at 33 after T11.
+
+```json
+[
+{"task": "T1", "robot": "R2", "start": 0},
+{"task": "T2", "robot": "R2", "start": 2},
+{"task": "T3", "robot": "R3", "start": 2},
+{"task": "T4", "robot": "R2", "start": 6},
+{"task": "T5", "robot": "R3", "start": 11},
+{"task": "T6", "robot": "R2", "start": 16},
+{"task": "T7", "robot": "R3", "start": 19},
+{"task": "T8", "robot": "R1", "start": 0},
+{"task": "T9", "robot": "R1", "start": 37},
+{"task": "T10", "robot": "R1", "start": 6},
+{"task": "T11", "robot": "R3", "start": 27},
+{"task": "T12", "robot": "R2", "start": 33}
+]
+```
+
+**Makespan: 42** (the last task, T9, finishes at 42, which meets the deadline).

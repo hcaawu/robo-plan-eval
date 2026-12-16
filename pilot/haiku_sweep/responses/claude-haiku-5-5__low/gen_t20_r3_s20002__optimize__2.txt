@@ -1,0 +1,39 @@
+## Schedule
+
+Makespan: **58**
+
+The schedule uses R2 for the bench-heavy work (T1, T3, T4, T10, T8) so that R3 can cover the screwdriver and bench chain (T2, T5, T6, T7, T9, T11). R1 handles the fixture-side tasks (T12, T15, T18, T13, T16). R3 finishes the fixture work (T14, T17, T20).
+
+I checked every rule against this timeline:
+- **Precedence:** each task starts after its prerequisites finish (e.g., T17 at 42 follows T16 ending at 42; T19 at 37 follows T18 ending at 31 and T11 ending at 30).
+- **Robots:** no robot overlaps itself. R3's only zone change is Bench→Fixture, with the 2-unit travel in [30, 32) before T14 at 37.
+- **Tools:** the Screwdriver is used in sequence (T6 12–18, T7 18–20, T9 20–24, T8 24–32, T17 42–50). The Press is used only by T14 at 37–40.
+- **Bench (max 2):** the peak is 2 at every point, e.g. T9 and T10 during [20, 22).
+- **Fixture (max 2):** the peak is 2, e.g. T14 and T19 during [37, 40).
+- **Cavity1 (T13, T18, T19, T20):** intervals [31, 37), [27, 31), [37, 40), [50, 58) do not overlap.
+- **Cavity2 (T13, T15, T20):** intervals [31, 37), [22, 27), [50, 58) do not overlap.
+
+```json
+[
+{"task": "T1", "robot": "R2", "start": 0},
+{"task": "T2", "robot": "R3", "start": 0},
+{"task": "T3", "robot": "R2", "start": 6},
+{"task": "T4", "robot": "R2", "start": 15},
+{"task": "T5", "robot": "R3", "start": 6},
+{"task": "T6", "robot": "R3", "start": 12},
+{"task": "T7", "robot": "R3", "start": 18},
+{"task": "T8", "robot": "R2", "start": 24},
+{"task": "T9", "robot": "R3", "start": 20},
+{"task": "T10", "robot": "R2", "start": 19},
+{"task": "T11", "robot": "R3", "start": 24},
+{"task": "T12", "robot": "R1", "start": 0},
+{"task": "T13", "robot": "R1", "start": 31},
+{"task": "T14", "robot": "R3", "start": 37},
+{"task": "T15", "robot": "R1", "start": 22},
+{"task": "T16", "robot": "R1", "start": 40},
+{"task": "T17", "robot": "R3", "start": 42},
+{"task": "T18", "robot": "R1", "start": 27},
+{"task": "T19", "robot": "R2", "start": 37},
+{"task": "T20", "robot": "R3", "start": 50}
+]
+```

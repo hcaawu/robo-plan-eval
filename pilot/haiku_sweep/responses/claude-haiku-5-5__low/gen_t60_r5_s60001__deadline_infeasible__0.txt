@@ -1,0 +1,33 @@
+**INFEASIBLE**
+
+No schedule can meet the deadline of 81. The bound below gives a makespan of at least 82.
+
+**Step 1: Earliest finish of T43 (Torque bracket, R1 only)**
+
+T43 needs T41, which needs T39, which needs T36 (and T27, T37). T36 needs T35, which needs T33 and T34.
+
+- T11 (Align board) can start at 0 and finish at 5 at the earliest (R3 5).
+- T22 (Seat board) is R4-only, duration 6. It needs T11, so it finishes at 11 at the earliest. R4 can reach Bench1 by time 2, so the wait is not a constraint.
+- T33 (Fasten bearing) is R5-only, duration 3. It finishes at 14.
+- T35 (Mount shaft) takes at least 6 (R3). It finishes at 20.
+- T36 (Lubricate plate) takes at least 6 (R4). It finishes at 26.
+- T39 (Press board) takes at least 5 (R4). It finishes at 31.
+- T41 (Clip harness) is R2-only, duration 2. It finishes at 33.
+- T43 (Torque bracket) is R1-only, duration 9. It finishes at 42 at the earliest.
+
+**Step 2: Tail chain after T43**
+
+- T44 (Glue board) needs T43: at least 6, finishing at 48.
+- T45 (Align bracket) needs T44: at least 3, finishing at 51.
+- T47 (Lubricate shaft) needs T45: at least 1, finishing at 52.
+- T48 (Route cable) needs T47: at least 6, finishing at 58.
+- T51 (Clip spring) needs T48: at least 1, finishing at 59.
+- T52 (Lubricate cover) needs T51: at least 4, finishing at 63.
+- T54 (Fasten sensor) needs T52: at least 4, finishing at 67.
+- T56 (Fasten clip) needs T54: at least 4, finishing at 71.
+
+**Step 3: Cavity4 bottleneck at the end**
+
+T59 (Route pin, R1-only, 8) and T60 (Seat cable) both need T56 to finish and both lie in Cavity4, so they cannot overlap. The earliest T59 can start is 71, so it ends at 79 at the earliest. T60 then runs at least 3 more units (R4), finishing at 82. Starting T60 first would be no better, because T59 would still have to follow it in the cavity.
+
+So the makespan is at least 82, which exceeds the deadline of 81. Since no valid schedule can meet the deadline, I am not outputting a schedule.

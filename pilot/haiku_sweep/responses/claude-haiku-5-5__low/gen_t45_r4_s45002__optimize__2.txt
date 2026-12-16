@@ -1,0 +1,61 @@
+## Schedule
+
+The makespan is **78**. I built the schedule by hand with a list-scheduling pass, then checked every rule. It is feasible but not proven optimal.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+{"task": "T2", "robot": "R4", "start": 1},
+{"task": "T3", "robot": "R4", "start": 12},
+{"task": "T4", "robot": "R2", "start": 10},
+{"task": "T5", "robot": "R4", "start": 23},
+{"task": "T6", "robot": "R2", "start": 19},
+{"task": "T7", "robot": "R3", "start": 16},
+{"task": "T8", "robot": "R4", "start": 0},
+{"task": "T9", "robot": "R3", "start": 18},
+{"task": "T10", "robot": "R4", "start": 4},
+{"task": "T11", "robot": "R4", "start": 18},
+{"task": "T12", "robot": "R3", "start": 37},
+{"task": "T13", "robot": "R4", "start": 27},
+{"task": "T14", "robot": "R2", "start": 36},
+{"task": "T15", "robot": "R4", "start": 20},
+{"task": "T16", "robot": "R3", "start": 3},
+{"task": "T17", "robot": "R3", "start": 21},
+{"task": "T18", "robot": "R3", "start": 13},
+{"task": "T19", "robot": "R3", "start": 31},
+{"task": "T20", "robot": "R3", "start": 40},
+{"task": "T21", "robot": "R4", "start": 29},
+{"task": "T22", "robot": "R4", "start": 41},
+{"task": "T23", "robot": "R3", "start": 26},
+{"task": "T24", "robot": "R3", "start": 9},
+{"task": "T25", "robot": "R4", "start": 35},
+{"task": "T26", "robot": "R1", "start": 0},
+{"task": "T27", "robot": "R2", "start": 24},
+{"task": "T28", "robot": "R1", "start": 30},
+{"task": "T29", "robot": "R2", "start": 30},
+{"task": "T30", "robot": "R1", "start": 36},
+{"task": "T31", "robot": "R4", "start": 62},
+{"task": "T32", "robot": "R4", "start": 46},
+{"task": "T33", "robot": "R1", "start": 40},
+{"task": "T34", "robot": "R3", "start": 50},
+{"task": "T35", "robot": "R3", "start": 55},
+{"task": "T36", "robot": "R1", "start": 41},
+{"task": "T37", "robot": "R3", "start": 57},
+{"task": "T38", "robot": "R4", "start": 57},
+{"task": "T39", "robot": "R1", "start": 44},
+{"task": "T40", "robot": "R1", "start": 62},
+{"task": "T41", "robot": "R2", "start": 50},
+{"task": "T42", "robot": "R1", "start": 65},
+{"task": "T43", "robot": "R4", "start": 70},
+{"task": "T44", "robot": "R3", "start": 61},
+{"task": "T45", "robot": "R3", "start": 72}]
+```
+
+**Makespan: 78** (T45 finishes at 78).
+
+## Verification summary
+
+- **Precedence:** every task starts after its prerequisites finish. For example, T34 starts at 50 after T32 (ends 50), T20 (ends 45) and T30 (ends 40).
+- **Robot overlap and travel:** no robot runs two tasks at once. R3 and R4 each include a 2-unit trip whenever their zone changes, including the trips from Bench1 to Bench2 and from Bench2 to the Fixture.
+- **Tools:** Screwdriver tasks run at 7 [16,18), 15 [20,23), 27 [24,30), 19 [31,35), 44 [61,62). Press tasks run at 21 [29,35), 32 [46,50), 38 [57,62), 31 [62,65), 45 [72,78). Torque tasks run at 8 [0,1), 24 [9,13), 13 [27,29), 28 [30,36), 20 [40,45), 42 [65,70). No overlaps.
+- **Zone capacity:** Bench1, Bench2 and the Fixture never hold more than 2 tasks at once. The Bench2 and Fixture checks were the tightest.
+- **Cavities:** Cavity1 (T28, T34, T38) uses [30,36), [50,55), [57,62). Cavity2 (T27, T40, T43) uses [24,30), [62,65), [70,72). Cavity3 (T27, T42, T43) uses [24,30), [65,70), [70,72). No overlaps.

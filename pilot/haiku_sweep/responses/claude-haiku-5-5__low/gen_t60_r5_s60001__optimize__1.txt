@@ -1,0 +1,74 @@
+## Schedule
+
+The schedule was built by hand, so it is feasible but not proven optimal. I checked every rule (precedences, robot travel, tool and cavity exclusivity, zone capacity of 2, and durations) against the final times.
+
+**Makespan: 97**
+
+```json
+[
+{"task": "T1", "robot": "R5", "start": 0},
+{"task": "T2", "robot": "R4", "start": 0},
+{"task": "T3", "robot": "R4", "start": 10},
+{"task": "T4", "robot": "R2", "start": 4},
+{"task": "T5", "robot": "R3", "start": 5},
+{"task": "T6", "robot": "R5", "start": 10},
+{"task": "T7", "robot": "R5", "start": 22},
+{"task": "T8", "robot": "R2", "start": 0},
+{"task": "T9", "robot": "R5", "start": 30},
+{"task": "T10", "robot": "R4", "start": 4},
+{"task": "T11", "robot": "R3", "start": 0},
+{"task": "T12", "robot": "R3", "start": 14},
+{"task": "T13", "robot": "R2", "start": 14},
+{"task": "T14", "robot": "R5", "start": 36},
+{"task": "T15", "robot": "R4", "start": 42},
+{"task": "T16", "robot": "R3", "start": 9},
+{"task": "T17", "robot": "R2", "start": 33},
+{"task": "T18", "robot": "R3", "start": 34},
+{"task": "T19", "robot": "R4", "start": 21},
+{"task": "T20", "robot": "R3", "start": 39},
+{"task": "T21", "robot": "R2", "start": 9},
+{"task": "T22", "robot": "R4", "start": 13},
+{"task": "T23", "robot": "R3", "start": 19},
+{"task": "T24", "robot": "R5", "start": 52},
+{"task": "T25", "robot": "R3", "start": 45},
+{"task": "T26", "robot": "R2", "start": 66},
+{"task": "T27", "robot": "R3", "start": 22},
+{"task": "T28", "robot": "R2", "start": 35},
+{"task": "T29", "robot": "R3", "start": 50},
+{"task": "T30", "robot": "R4", "start": 23},
+{"task": "T31", "robot": "R5", "start": 45},
+{"task": "T32", "robot": "R4", "start": 69},
+{"task": "T33", "robot": "R5", "start": 19},
+{"task": "T34", "robot": "R1", "start": 0},
+{"task": "T35", "robot": "R2", "start": 22},
+{"task": "T36", "robot": "R4", "start": 29},
+{"task": "T37", "robot": "R1", "start": 24},
+{"task": "T38", "robot": "R1", "start": 35},
+{"task": "T39", "robot": "R4", "start": 35},
+{"task": "T40", "robot": "R2", "start": 30},
+{"task": "T41", "robot": "R2", "start": 40},
+{"task": "T42", "robot": "R3", "start": 57},
+{"task": "T43", "robot": "R1", "start": 42},
+{"task": "T44", "robot": "R4", "start": 51},
+{"task": "T45", "robot": "R2", "start": 63},
+{"task": "T46", "robot": "R1", "start": 51},
+{"task": "T47", "robot": "R4", "start": 66},
+{"task": "T48", "robot": "R5", "start": 67},
+{"task": "T49", "robot": "R1", "start": 53},
+{"task": "T50", "robot": "R3", "start": 67},
+{"task": "T51", "robot": "R2", "start": 73},
+{"task": "T52", "robot": "R3", "start": 74},
+{"task": "T53", "robot": "R4", "start": 75},
+{"task": "T54", "robot": "R2", "start": 78},
+{"task": "T55", "robot": "R4", "start": 77},
+{"task": "T56", "robot": "R2", "start": 82},
+{"task": "T57", "robot": "R5", "start": 86},
+{"task": "T58", "robot": "R4", "start": 80},
+{"task": "T59", "robot": "R1", "start": 86},
+{"task": "T60", "robot": "R4", "start": 94}
+]
+```
+
+**Makespan = 97** (task T60 finishes at 97).
+
+The critical path runs through the Fixture tail: T43 → T44 → T47 → T48 → T51 → T52 → T54 → T56 → T59/T57 → T60. The schedule has slack in several places, so a shorter makespan is probably achievable with a more careful search.

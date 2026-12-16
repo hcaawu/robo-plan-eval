@@ -1,0 +1,15 @@
+**INFEASIBLE**
+
+No schedule can meet the deadline of 37. The argument rests on the fixture tail of the critical chain and on the bench capacity that feeds it.
+
+**1. Fixture tail.** T19 → T20 is forced, and T20 can be done by R1 (8) or R3 (6). The chain T16 → T19 → T20 gives:
+- If T20 is on R1, then T19 must end by 29, so T16 must start by 18.
+- If T20 is on R3, then R3 must be at the Fixture at time 31 to run T20 over [31, 37), so T19 must end by 31, T16 must start by 20, and T15 must end by 20.
+
+**2. Case T20 on R1.** T16 starts by 18, so T15 (R3-only) ends by 18 and starts by 16. R3 must therefore leave the Bench by 14, and that forces T5 (which needs T1 ≥ 4 and lasts 5) and T9 into the window before 14. If T9 is on R3, it needs T5 to end by 7, which is impossible because T5 cannot start before 4 and lasts 5. If T9 is on R2, R2 must do T1 (4), T9 (6), T7 (4) and T11 (5) with T11 ending by 13 (since T13 must start by 13). That is 19 units of R2 work in a 13-unit window, so it is impossible.
+
+**3. Case T20 on R3.** T16 starts by 20, so T15 starts by 18 and R3 must leave the Bench by 16. Before 16, R3 can only fit T5 and T9 (plus T3 or T2 in the slack); T1 must finish by 4 for T5 to start.
+- If T9 is on R2, R2 needs T1, T7, T11 and T9 before T13 can start by 15 (4+4+5+6 = 19 units in a 15-unit window), which is impossible.
+- If T9 is on R3, R3's Bench work before 16 is T5 (5) + T9 (7) + one of T2/T3/T6 (at most 4 units in [0, 4)). That leaves T2 and T6 (3 each, R3-only) after R3's T15 at the Fixture (18–20). Those would need a 2-unit trip back to the Bench, both tasks (22–28), and then T10 (T10 needs T6), before T17 (R3-only) can run. T17 must also happen before R3's T20 at 31. R3 cannot fit a 2-unit trip, T2, T6, a 2-unit trip back and T17 into [20, 31] with T10 finishing before T17 starts.
+
+Every branch violates a rule or the deadline, so no schedule achieves makespan ≤ 37, and no schedule is output.

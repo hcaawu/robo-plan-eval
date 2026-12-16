@@ -1,0 +1,39 @@
+## Schedule
+
+The R2 chain is the critical resource: R2 must perform T5, T6, T9, T10, T11, T14, T16 and T18 (37 units), and it also takes T1 and T2. It runs with no idle time from 0 to 44. R3 handles the Bench-side T3, T4, T8 and T7 and then T19 after its travel. R1 handles T12, T13, T15, T17 and T20.
+
+**Checks performed:**
+- **Precedence:** every task starts after its prerequisites finish (e.g., T11 at 25 after T7 ends at 19; T15 at 31 after T10 ends at 31; T19 at 40 after T9, T16 and T17).
+- **Robots:** no overlaps on R1, R2 or R3. R3 travels from Bench to Fixture during 19–21 before T19 at 40.
+- **Tools:** Press is used at [2,7), [7,13), [13,18), [27,31), [35,38) with no overlap. Screwdriver is used at [18,25), [31,35), [36,40) with no overlap.
+- **Fixture zone (≤2):** peaks at 2 (e.g., T16 and T17 at [36,38); T19 with T18 or T20).
+- **Bench zone (≤2):** peaks at 2 (e.g., T1 and T4 at [0,2); T2 and T8 at [2,6)).
+- **Cavity1 (T16, T18, T20):** [36,40), [40,44), [44,49). No overlap.
+- **Cavity2 (T13, T16, T18, T20):** T13 at [6,8), then the same sequence as Cavity1. No overlap.
+
+```json
+[{"task": "T1", "robot": "R2", "start": 0},
+{"task": "T2", "robot": "R2", "start": 2},
+{"task": "T3", "robot": "R3", "start": 6},
+{"task": "T4", "robot": "R3", "start": 0},
+{"task": "T5", "robot": "R2", "start": 7},
+{"task": "T6", "robot": "R2", "start": 13},
+{"task": "T7", "robot": "R3", "start": 14},
+{"task": "T8", "robot": "R3", "start": 2},
+{"task": "T9", "robot": "R2", "start": 31},
+{"task": "T10", "robot": "R2", "start": 27},
+{"task": "T11", "robot": "R2", "start": 25},
+{"task": "T12", "robot": "R1", "start": 0},
+{"task": "T13", "robot": "R1", "start": 6},
+{"task": "T14", "robot": "R2", "start": 18},
+{"task": "T15", "robot": "R1", "start": 31},
+{"task": "T16", "robot": "R2", "start": 36},
+{"task": "T17", "robot": "R1", "start": 35},
+{"task": "T18", "robot": "R2", "start": 40},
+{"task": "T19", "robot": "R3", "start": 40},
+{"task": "T20", "robot": "R1", "start": 44}]
+```
+
+**Makespan: 49** (T20 finishes at 49).
+
+This schedule is feasible and not proven optimal. The main slack is R1 idling until T20 at 44, which is set by the Cavity1/Cavity2 sequence after T18.

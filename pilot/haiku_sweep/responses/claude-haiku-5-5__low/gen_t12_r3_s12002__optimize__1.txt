@@ -1,0 +1,36 @@
+## Schedule
+
+The schedule below is feasible and has makespan 40. I did not prove it optimal.
+
+The binding constraint is the Cavity1 chain (T9, T10, T11, T12, total 18 units). T9 cannot start until T7 finishes at 25, so the cavity sequence is T10, then T9 at 25, then T11, then T12. Two choices set the 40: T6 finishes late at 25 on R2, and T9 occupies the cavity until 30.
+
+**Robot assignments**
+- R1: T8 (0–3), T10 (6–9), T9 (25–30)
+- R2: T1 (0–2), T2 (2–6), T4 (6–16), T6 (16–25), T12 (36–40)
+- R3: T3 (2–11), T5 (11–19), T7 (19–25), travel to Fixture (25–27), idle, T11 (30–36)
+
+**Checks**
+- **Prerequisites:** T3 after T1; T4 after T2; T5 after T3; T6 after T4; T7 after T5; T9 after T7 and T8; T10 after T8; T11 after T6 and T8; T12 after T11. All hold.
+- **Robots:** no robot runs two tasks at once. R3's travel (25–27) comes before its Fixture task. R3 starts at Bench, so T3 needs no travel. R1 and R2 never travel.
+- **Press:** T2 [2,6), T10 [6,9), T7 [19,25). No overlaps.
+- **Screwdriver:** only T9 uses it.
+- **Bench concurrency (≤2):** the maximum is 2 (for example T2 with T3 at 2–6, and T6 with T7 at 19–25).
+- **Fixture concurrency (≤2):** tasks T8, T10, T9, T11, T12 never overlap, so the maximum is 1.
+- **Cavity1:** T10 [6,9), T9 [25,30), T11 [30,36), T12 [36,40). No overlaps.
+
+```json
+[{"task": "T1", "robot": "R2", "start": 0},
+ {"task": "T2", "robot": "R2", "start": 2},
+ {"task": "T3", "robot": "R3", "start": 2},
+ {"task": "T4", "robot": "R2", "start": 6},
+ {"task": "T5", "robot": "R3", "start": 11},
+ {"task": "T6", "robot": "R2", "start": 16},
+ {"task": "T7", "robot": "R3", "start": 19},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 25},
+ {"task": "T10", "robot": "R1", "start": 6},
+ {"task": "T11", "robot": "R3", "start": 30},
+ {"task": "T12", "robot": "R2", "start": 36}]
+```
+
+**Makespan: 40**

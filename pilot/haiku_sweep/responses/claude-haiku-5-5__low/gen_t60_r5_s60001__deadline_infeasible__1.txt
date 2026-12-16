@@ -1,0 +1,24 @@
+**INFEASIBLE**
+
+No schedule can meet the deadline of 81. The argument is a lower bound on the makespan, using minimum durations over the robots allowed for each task. Ignoring resource contention can only make the real schedule longer, so the bound still holds.
+
+**Step 1: Reach T39 (Press board).**
+- T11 (min 5) → T22 (R4 only, 6) → T33 (R5 only, 3) gives T33 finishing no earlier than time 14.
+- T35 (Mount shaft) needs T33 and T34, so it finishes no earlier than 14 + 6 = 20.
+- T36 (Lubricate plate) needs T35; its minimum duration is 6 (R4), so it finishes no earlier than 26.
+- T39 needs T36, so it starts no earlier than 26.
+
+**Step 2: Follow the forced fixture chain from T39 to T56.**
+Each task below has only one prerequisite on this chain that matters:
+- T39 (min 5) → T41 (2) → T43 (R1 only, 9) → T44 (6) → T45 (3) → T47 (1) → T48 (R1 only, 6) → T51 (1) → T52 (4) → T54 (4) → T56 (4).
+- Sum of minimum durations: 5+2+9+6+3+1+6+1+4+4+4 = 45.
+- So T56 finishes no earlier than 26 + 45 = 71.
+
+**Step 3: The tail after T56 is forced into one cavity.**
+- T59 (R1 only, 8) must start after T56, so it starts at or after 71.
+- T57 (2) must start after T56.
+- T60 (min 3) must start after T57, and it shares Cavity4 with T59.
+- Because T59 and T60 cannot overlap, they run back to back after T56, so the tail takes at least 8 + 3 = 11 after time 71.
+- The best order is T59 at 71–79 then T60 at 79–82 (T57 fits in 71–73). The other order, T57 then T60 then T59, finishes at 84.
+
+So the makespan is at least 71 + 11 = **82**, which exceeds the required 81. No assignment of robots, tools, or zone capacities can remove this bound, so the deadline cannot be met and no schedule is output.

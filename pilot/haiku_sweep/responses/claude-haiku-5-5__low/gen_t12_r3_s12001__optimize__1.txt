@@ -1,0 +1,33 @@
+## Schedule
+
+The makespan is **30**.
+
+**Key sequencing decisions:**
+- R2 starts T2 at time 0 so that T4 can begin at 4. R2 then runs the long chain T3 → T5 (the Bench critical path).
+- R3 does T1 first, then T4 and T6 at the Bench, then carries T12 to the Fixture while R1 finishes T9. It returns to the Bench for T7, then goes to the Fixture for T11.
+- T10 is placed at 17 rather than 16. Starting it at 16 would overlap T12 in the cavity (T12 runs [13,17)), so it waits one unit.
+
+**Checks:**
+- **Travel (R3):** Bench→Fixture at [9,11), Fixture→Bench at [17,19), Bench→Fixture at [24,26). Each is 2 units and R3 does nothing else during them.
+- **Press:** T1 [0,3), T5 [12,16), T7 [19,24). No overlaps.
+- **Bench (≤2):** At most T2/T1 at time 0, then T3 with T4 during [4,8). Never more than 2.
+- **Fixture (≤2):** T8 [0,3), T9 [9,13), T12 [13,17), T10 [17,21), T11 [26,30). Never more than 1.
+- **Cavity1 (T10, T11, T12):** [13,17), [17,21), [26,30). No overlaps.
+- **Prerequisites:** All satisfied, including T9 after T6 (9) and T8 (3), and T7 after T5 (16).
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R2", "start": 4},
+ {"task": "T4", "robot": "R3", "start": 4},
+ {"task": "T5", "robot": "R2", "start": 12},
+ {"task": "T6", "robot": "R3", "start": 8},
+ {"task": "T7", "robot": "R3", "start": 19},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 9},
+ {"task": "T10", "robot": "R2", "start": 17},
+ {"task": "T11", "robot": "R3", "start": 26},
+ {"task": "T12", "robot": "R3", "start": 13}]
+```
+
+Makespan: 30 (T11 finishes at 30).

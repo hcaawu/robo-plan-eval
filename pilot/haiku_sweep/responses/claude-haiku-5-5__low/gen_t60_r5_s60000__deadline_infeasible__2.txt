@@ -1,0 +1,18 @@
+**INFEASIBLE** (with the caveat that this is my best determination, not a proven bound)
+
+**Why the deadline looks unreachable**
+
+1. **Critical chain.** The Fixture chain T40 → T42 → T45 → T47 → T49 → T51 → T53 → T54 → T56 → T58 → T60 uses minimum durations of 4, 3, 9, 5, 4, 6, 4, 3, 2, 4, 5, which total 49. Each link is a hard precedence, so makespan ≥ start(T40) + 49.
+
+2. **Earliest T40.** T40 needs T37, which needs T28, which needs T17, which needs T6. The fastest path is T6 (R4, 0–6), T17 (R4, 6–12), T28 (R5, 12–14), then T37 (R4, 14–17, which requires R4's travel). So T40 starts at 17 at the earliest. That gives a lower bound of 66, which is within the deadline, so the chain alone does not rule it out.
+
+3. **Mobile-robot saturation.** The conflict comes from R4 and R5, which must also carry tasks that only they can do, in the same windows the chain needs them:
+   - R4-only tasks T3, T8, T18 (5 units each, at Bench1, Bench2, Bench1) must all finish before T29, T25 and T58 and before T19/T30/T44 in their chains.
+   - R5-only tasks T24 and T32 (2 units each, at Bench2) must be done in the Bench2 visits that R5 can fit between its Bench1 work and the chain tasks T49 and T53.
+   - T14 (R4 or R5, 5–6 units, Press), T36 (R4 or R5), T26 (R4 or R5, must finish by 57), and T9/T16 (R5) also compete for these windows.
+
+   Counting R5's required work from time 22 (T9, T16, T24, T32, T49, T51, T53, T56, T57, T60 plus about 6 units of travel) leaves almost no slack before T60 must start at 63. Adding R4's obligations (T36, T3, T8, T18, T14, T26, plus travel between Bench1, Bench2 and the Fixture) leaves no feasible arrangement in my attempts. The Press tool is also crowded: T27 must occupy [33, 40), and T43, T14, T29 and T58 must fit around it.
+
+   Every construction I tried pushed the makespan to 69 or beyond, with the last link (T58 then T60) breaking first. I did not exhaust all alternatives, so this rests on a tight-capacity argument rather than a complete proof.
+
+Because I could not produce a schedule that satisfies every rule and the makespan ≤ 69, I am not outputting a schedule.

@@ -1,0 +1,46 @@
+## Schedule
+
+The schedule below finishes at **makespan 77**. I checked every rule against it (precedence, one task per robot, tool and zone limits, both cavities, R4 travel, and half-open intervals) but did not prove it optimal.
+
+Robot choices:
+- **R4** is the bottleneck: it is the only robot for T1, T4, T9, T10, T11, T12, T13, T14 and T28, and it has to travel between Bench1 and Bench2.
+- **R2** runs the T2 → T7 chain at Bench2, then handles T24, T23 and T25 at the Fixture.
+- **R3** handles the Bench1 sub-assemblies (T5, T3, T8, T6, T15, T16) and the fixture steps T18, T19 and T21.
+- **R1** handles the fixture chain T17, T20, T22, T26, T27 and T30.
+
+Timeline of the critical path: T1 → T7 → T12 → T18 → T19 → T20 → T22 → T24 → T26 → T27 → T28 → T29 → T30.
+
+```json
+[{"task": "T1", "robot": "R4", "start": 10},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R3", "start": 4},
+ {"task": "T4", "robot": "R4", "start": 0},
+ {"task": "T5", "robot": "R3", "start": 0},
+ {"task": "T6", "robot": "R3", "start": 20},
+ {"task": "T7", "robot": "R2", "start": 18},
+ {"task": "T8", "robot": "R3", "start": 12},
+ {"task": "T9", "robot": "R4", "start": 20},
+ {"task": "T10", "robot": "R4", "start": 39},
+ {"task": "T11", "robot": "R4", "start": 47},
+ {"task": "T12", "robot": "R4", "start": 27},
+ {"task": "T13", "robot": "R4", "start": 37},
+ {"task": "T14", "robot": "R4", "start": 23},
+ {"task": "T15", "robot": "R3", "start": 47},
+ {"task": "T16", "robot": "R3", "start": 56},
+ {"task": "T17", "robot": "R1", "start": 0},
+ {"task": "T18", "robot": "R3", "start": 35},
+ {"task": "T19", "robot": "R3", "start": 42},
+ {"task": "T20", "robot": "R1", "start": 44},
+ {"task": "T21", "robot": "R3", "start": 44},
+ {"task": "T22", "robot": "R1", "start": 48},
+ {"task": "T23", "robot": "R2", "start": 64},
+ {"task": "T24", "robot": "R2", "start": 51},
+ {"task": "T25", "robot": "R2", "start": 73},
+ {"task": "T26", "robot": "R1", "start": 54},
+ {"task": "T27", "robot": "R1", "start": 56},
+ {"task": "T28", "robot": "R4", "start": 60},
+ {"task": "T29", "robot": "R4", "start": 68},
+ {"task": "T30", "robot": "R1", "start": 73}]
+```
+
+**Makespan: 77** (T25 and T30 both finish at 77).

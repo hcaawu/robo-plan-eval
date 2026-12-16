@@ -1,0 +1,28 @@
+## Answer: INFEASIBLE
+
+No schedule can finish by time 37. The best possible makespan is 38.
+
+## Why
+
+**1. Bound on T7 (Bench).** T7 needs T5, T5 needs T3, and T3 needs T1. The shortest durations are T1 = 2, T3 = 8, T5 = 8, and T7 = 6. So:
+- T1 ends at ≥ 2
+- T3 ends at ≥ 10
+- T5 ends at ≥ 18
+- T7 ends at ≥ 24
+
+T9 needs T7 finished, so **T9 starts at ≥ 24**.
+
+**2. Bound on T11 (Fixture).** T11 can only be done by R3, and it needs T6 finished. T6 needs T4, and T4 needs T2 (duration 4, so T2 ends at ≥ 4).
+- If T6 is done by R3: T4 (R3, 9) runs 4–13, T6 (R3, 8) runs 13–21. R3 then travels 2 units to the Fixture, so **T11 starts at ≥ 23**.
+- If T6 is done by R2: T6 needs 9 units on R2 after T4. R2 must also do T1 (2), T2 (4), and T3 (8) before T5 and T7 can run. Those take 14 units, so R2 cannot be free for T6 until at least 14 and T6 ends at ≥ 23. R3 can pre-position at the Fixture, but T11 still cannot start before T6 ends, so **T11 starts at ≥ 23**.
+
+Either way, T11 starts at ≥ 23.
+
+**3. Cavity bound.** T9, T11, and T12 all work in Cavity1 and cannot overlap. All three start at or after 23:
+- T9 starts at ≥ 24 (from step 1).
+- T11 starts at ≥ 23 (from step 2).
+- T12 needs T11 finished, so it starts at ≥ 29.
+
+Their durations sum to 5 + 6 + 4 = 15. Since they must run one after another inside the window starting at 23, the last one finishes at ≥ 23 + 15 = **38**.
+
+This exceeds the deadline of 37. No assignment of robots or ordering can avoid it, so the deadline is unattainable.

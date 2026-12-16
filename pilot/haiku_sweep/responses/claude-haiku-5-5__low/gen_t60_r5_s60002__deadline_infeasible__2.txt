@@ -1,0 +1,19 @@
+## INFEASIBLE
+
+No schedule can meet the deadline of 83. The bottleneck is R1, which is the only robot for the Fixture tasks T34, T40, T41, T43, T44, T46, T47, T48, T50, T51, T52, T53, T54, T56, T58 and T60.
+
+**R1's workload.** Summing R1's durations gives 3+5+7+8+4+4+6+4+4+2+8+5+3+3+7+2 = **75** time units. R1 must therefore finish no earlier than 75 time units after its first task starts.
+
+**R1 is forced to sit idle early.** Only T34 (no prerequisites) can run on R1 at the start. Every other R1 task depends, directly or through a chain, on T37 (Route housing) finishing. The earliest T37 can finish is computed as follows:
+
+- T11 (R4 only, 3 units) must wait for R4's 2-unit travel from Bench2 to Bench1, so it ends no earlier than 5.
+- T22 (R3 only, 4 units) needs T11, so it ends no earlier than 9.
+- T21 (R2, 3 units) ends no earlier than 5, so it does not delay T33.
+- T33 (R3, 2 units) needs T22 and T21, so it ends no earlier than 11.
+- T35 (R2 at minimum, 1 unit) needs T33 and T34, so it ends no earlier than 12.
+- T37 (R3 at minimum, 3 units) needs T35 and T27, so it ends no earlier than 15.
+- T38 (R2, 2 units) needs T37, so it ends no earlier than 17.
+
+Every R1 task other than T34 transitively requires T38 or T37, so R1 cannot start any other task before time 17. R1 is therefore idle from time 3 to 17, which is at least 14 idle units.
+
+**Bound on the makespan.** R1 finishes at least 17 + (75 − 3) = **89**, since its remaining 72 units of work all start at or after 17. This exceeds the required makespan of 83, so no schedule satisfies every rule and the deadline.

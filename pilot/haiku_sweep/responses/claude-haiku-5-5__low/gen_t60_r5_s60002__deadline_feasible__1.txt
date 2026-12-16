@@ -1,0 +1,18 @@
+**INFEASIBLE** (with low confidence: I could not prove this rigorously, and I did not find a schedule that meets the deadline).
+
+**Why the deadline is extremely tight**
+
+1. **R1 is the bottleneck.** R1 only works at the Fixture and must perform 16 tasks totalling 75 time units. Nothing forces it to idle, but it cannot start its second task until about time 18.
+
+2. **Forced early idle on R1.** The only R1 task with no prerequisites is T34 (0–3). Every other R1 task waits on a chain through the Bench1 and Bench2 robots:
+   - T5 (R3, 6) → T16 (R4, 3) → T27 (R5, 2), which feeds T37.
+   - T11 (R4, 3) → T22 (R3, 4) → T33 (R3, 2) → T35 (R2, 1), which also feeds T37.
+   - T37 (R3, 3) → T38 (R2, 2) → T41 (R1, 7), the earliest R1 follow-up.
+
+   Because R3 must run T5, T22 and T33 serially before T37, the earliest T41 can start is about 18. That forces roughly 15 units of R1 idle, so R1 finishes no earlier than about 90.
+
+3. **Further forced idle near the end.** T55 (R2, 6) must follow T52, and T54 cannot overlap T55 (Cavity1). This forces at least one idle unit on R1 before T54, pushing the bound to about 91.
+
+4. **Congestion on the critical chains.** T42 needs T25, which needs T14, which needs T3, which is an 8–9 unit task on R3 or R5 that competes with T5, T22, T33, T37 and T27. T44 needs T29, which needs T18 and T7 on R4 and R5. Every attempt I made to fit these chains into R1's idle-minimal timeline caused either an extra R1 gap of several units or a robot/tool/cavity conflict. A hand-built schedule reached about 92 only when I assumed these chains could be resolved without conflict, and I could not make that work for all of them.
+
+Since the absolute lower bound (~91) is below 93, this is not a proof of infeasibility. It is my best judgement that the deadline cannot be met given the R3/R4/R5 congestion, and I did not find a valid schedule that meets it. A complete search (e.g., a CP/MIP solver) would be needed to confirm either way.

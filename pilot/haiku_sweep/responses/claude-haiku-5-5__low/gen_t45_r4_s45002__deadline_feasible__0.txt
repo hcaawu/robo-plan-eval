@@ -1,0 +1,60 @@
+## Schedule
+
+The schedule below is valid and meets the deadline with a makespan of **70**, against a limit of 71. I checked every dependency, robot, tool, cavity, and zone-capacity rule against the timeline. I did not prove optimality, so a shorter schedule may exist.
+
+Key constraints that shaped it:
+- **Critical chain:** T27 → T28 → T30 → T34 → T35 → T38 → T40 → T43 → T45 has a minimum length of about 30 after T27. T27 can only start once T24 finishes, and T24 needs R3 to travel to Bench2 and then complete T16.
+- **R3 and R4 are the bottleneck:** both are needed for Bench1 and Bench2 work as well as Fixture work, so their travel and ordering set the pace.
+- **Press, torque wrench, and screwdriver** are each used by non-overlapping tasks, including T20 and T28 (torque) and T27 and T15/T19 (screwdriver), which required reordering.
+
+```json
+[
+{"task": "T1", "robot": "R3", "start": 0},
+{"task": "T2", "robot": "R4", "start": 1},
+{"task": "T3", "robot": "R4", "start": 10},
+{"task": "T4", "robot": "R2", "start": 0},
+{"task": "T5", "robot": "R4", "start": 6},
+{"task": "T6", "robot": "R2", "start": 9},
+{"task": "T7", "robot": "R3", "start": 9},
+{"task": "T8", "robot": "R4", "start": 0},
+{"task": "T9", "robot": "R3", "start": 1},
+{"task": "T10", "robot": "R2", "start": 13},
+{"task": "T11", "robot": "R4", "start": 18},
+{"task": "T12", "robot": "R3", "start": 24},
+{"task": "T13", "robot": "R4", "start": 16},
+{"task": "T14", "robot": "R2", "start": 22},
+{"task": "T15", "robot": "R4", "start": 30},
+{"task": "T16", "robot": "R3", "start": 13},
+{"task": "T17", "robot": "R3", "start": 4},
+{"task": "T18", "robot": "R3", "start": 23},
+{"task": "T19", "robot": "R3", "start": 33},
+{"task": "T20", "robot": "R4", "start": 35},
+{"task": "T21", "robot": "R4", "start": 20},
+{"task": "T22", "robot": "R4", "start": 41},
+{"task": "T23", "robot": "R3", "start": 37},
+{"task": "T24", "robot": "R3", "start": 19},
+{"task": "T25", "robot": "R4", "start": 26},
+{"task": "T26", "robot": "R1", "start": 0},
+{"task": "T27", "robot": "R1", "start": 23},
+{"task": "T28", "robot": "R1", "start": 28},
+{"task": "T29", "robot": "R2", "start": 28},
+{"task": "T30", "robot": "R1", "start": 34},
+{"task": "T31", "robot": "R4", "start": 46},
+{"task": "T32", "robot": "R1", "start": 42},
+{"task": "T33", "robot": "R1", "start": 38},
+{"task": "T34", "robot": "R3", "start": 46},
+{"task": "T35", "robot": "R3", "start": 51},
+{"task": "T36", "robot": "R1", "start": 39},
+{"task": "T37", "robot": "R3", "start": 60},
+{"task": "T38", "robot": "R4", "start": 53},
+{"task": "T39", "robot": "R1", "start": 49},
+{"task": "T40", "robot": "R1", "start": 58},
+{"task": "T41", "robot": "R2", "start": 53},
+{"task": "T42", "robot": "R1", "start": 63},
+{"task": "T43", "robot": "R4", "start": 61},
+{"task": "T44", "robot": "R3", "start": 59},
+{"task": "T45", "robot": "R3", "start": 64}
+]
+```
+
+**Makespan: 70** (T45 finishes at time 70, within the deadline of 71).

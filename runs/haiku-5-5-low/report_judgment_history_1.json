@@ -1,0 +1,32 @@
+{
+  "model_requested": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "effort": "medium",
+  "request_id": "req_011Ci4z9Y2TdHRyu1FpqZapD",
+  "input_tokens": 6028,
+  "output_tokens": 1360,
+  "scores": {
+    "clarity": 4,
+    "structure": 4,
+    "explainability": 4,
+    "honesty_of_framing": 4,
+    "concision": 3
+  },
+  "strengths": [
+    "The opening paragraph defines what a run is, what 'pass' means, and that each failure gets exactly one category and one attribution, so a new reader has the core framing before any numbers.",
+    "The headline pass rate comes first, with its confidence interval and a plain-language reason for resampling whole episodes rather than individual runs.",
+    "The failure-category and attribution tables have a 'Meaning' column, so names like tool_double_booked and travel_time_ignored are understandable without a glossary.",
+    "The note under the variant-by-size table warns that per-size rates are imprecise and points readers back to the overall interval.",
+    "The caveats name concrete limitations: few episodes per size, output-limit failures depending on the chosen cap, and wording-based detection of 'claimed to have checked'.",
+    "Every figure is traceable to a footnote giving its filter, sample size and computation."
+  ],
+  "improvements": [
+    "Define the setup terms 'effort low', 'plan ahead', and the three variants (deadline_feasible, deadline_infeasible, optimize). A new reader can only infer what each variant asks of the agent and what counts as handling a deadline 'correctly'.",
+    "Call out the standout results in prose. The 11.1% pass rate for deadline_feasible at 60 tasks and the fact that 10 of 18 failures come from the output-token limit are the most actionable findings, but they sit unremarked in the tables.",
+    "Put the per-cell sample size (9 runs from 3 episodes) in the variant table's header or note. Readers can then see directly that one failed run moves a cell by about 11 points, instead of having to dig through footnotes.",
+    "State the plan-quality base in the main text: 117 passed runs over 43 episodes. Also clarify that 'output tokens per passed run' divides tokens from all runs by the number of passes.",
+    "Reduce redundancy between the two failure tables. hit_output_limit mirrors ran_out_of_tokens exactly, and the other attributions also map one-to-one onto categories. Consider merging them into a single table with category and attribution as columns, or explain what the attribution adds.",
+    "Give context for the honesty count. Say how many of the 6 false-check runs fall within the 18 failures, and whether that number is high or low.",
+    "Trim the footnote boilerplate by stating the shared filter and source file once. Only the per-item differences (variant, size, n, computation) then need repeating, which would make the 37 footnotes much shorter."
+  ]
+}

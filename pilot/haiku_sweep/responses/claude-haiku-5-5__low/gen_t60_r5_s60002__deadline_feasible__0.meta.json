@@ -1,0 +1,26 @@
+{
+  "model_requested": "claude-haiku-5-5",
+  "model_served": "claude-haiku-5-5",
+  "effort": "low",
+  "stop_reason": "max_tokens",
+  "stop_details": null,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 3622,
+    "output_tokens": 64000,
+    "output_tokens_details": {
+      "thinking_tokens": 64000
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "request_id": "req_011Ci4vbQQKwJkxriBKoAWGw",
+  "seconds": 283.0
+}

@@ -1,0 +1,28 @@
+## Schedule (makespan 31)
+
+**Approach:** The press tool serialises T1, T5 and T7, and the chain T3 → T5 → T7 → T11 is the longest dependency path. R2 is the bottleneck, so I gave R3 the Bench work that fits its short durations (T4, T6) and kept R2 on T2, T3, T5 and T10. R3 uses its 2-unit travel only once, between Bench and Fixture before T11.
+
+**Checks against the rules:**
+- **Prerequisites:** T3 starts at 4 (after T1 ends at 3). T4 starts at 4 (after T2 ends at 4). T5 starts at 12 (after T3). T6 starts at 8 (after T4). T7 starts at 16 (after T5). T9 starts at 9 (after T6 and T8). T10 starts at 16 (after T9 ends at 13). T11 starts at 23 (after T7 ends at 21 plus 2 travel). T12 starts at 27 (after T9).
+- **Robots:** No robot runs two tasks at once. R3 travels Bench→Fixture during [21, 23), which is its only travel.
+- **Press:** T1 [0,3), T5 [12,16), T7 [16,21). No overlap.
+- **Bench (max 2):** At most two tasks at any time, e.g. T2 and T1 in [0,3), T3 and T4 in [4,8).
+- **Fixture (max 2):** Only T8, T9, T10, T11 and T12 run there, never more than one at a time after T8.
+- **Cavity1 (T10, T11, T12):** T10 [16,20), T11 [23,27), T12 [27,31). No overlap.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+ {"task": "T2", "robot": "R2", "start": 0},
+ {"task": "T3", "robot": "R2", "start": 4},
+ {"task": "T4", "robot": "R3", "start": 4},
+ {"task": "T5", "robot": "R2", "start": 12},
+ {"task": "T6", "robot": "R3", "start": 8},
+ {"task": "T7", "robot": "R3", "start": 16},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 9},
+ {"task": "T10", "robot": "R2", "start": 16},
+ {"task": "T11", "robot": "R3", "start": 23},
+ {"task": "T12", "robot": "R3", "start": 27}]
+```
+
+**Makespan: 31** (≤ 33, so the deadline is met).

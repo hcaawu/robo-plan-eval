@@ -1,0 +1,61 @@
+## Schedule
+
+I built this with a list-scheduling pass, then checked every rule. R3 is the main constraint: it is the only robot that can do T1, T3, T7, T9, T11, T14, T17, T28, T30 and T45 is R3-or-R4 but I routed it to R3, so R3 has about 65 units of mandatory work plus travel. The schedule is feasible, but I have not proven it optimal.
+
+Makespan: **89**
+
+```json
+[{"task": "T1", "robot": "R3", "start": 10},
+{"task": "T2", "robot": "R4", "start": 0},
+{"task": "T3", "robot": "R3", "start": 20},
+{"task": "T4", "robot": "R2", "start": 0},
+{"task": "T5", "robot": "R4", "start": 14},
+{"task": "T6", "robot": "R4", "start": 4},
+{"task": "T7", "robot": "R3", "start": 0},
+{"task": "T8", "robot": "R4", "start": 3},
+{"task": "T9", "robot": "R3", "start": 16},
+{"task": "T10", "robot": "R4", "start": 26},
+{"task": "T11", "robot": "R3", "start": 53},
+{"task": "T12", "robot": "R4", "start": 27},
+{"task": "T13", "robot": "R4", "start": 16},
+{"task": "T14", "robot": "R3", "start": 63},
+{"task": "T15", "robot": "R4", "start": 11},
+{"task": "T16", "robot": "R2", "start": 4},
+{"task": "T17", "robot": "R3", "start": 26},
+{"task": "T18", "robot": "R2", "start": 27},
+{"task": "T19", "robot": "R4", "start": 61},
+{"task": "T20", "robot": "R2", "start": 32},
+{"task": "T21", "robot": "R4", "start": 21},
+{"task": "T22", "robot": "R2", "start": 71},
+{"task": "T23", "robot": "R4", "start": 18},
+{"task": "T24", "robot": "R4", "start": 36},
+{"task": "T25", "robot": "R4", "start": 42},
+{"task": "T26", "robot": "R1", "start": 0},
+{"task": "T27", "robot": "R2", "start": 21},
+{"task": "T28", "robot": "R3", "start": 38},
+{"task": "T29", "robot": "R1", "start": 63},
+{"task": "T30", "robot": "R3", "start": 47},
+{"task": "T31", "robot": "R4", "start": 69},
+{"task": "T32", "robot": "R2", "start": 51},
+{"task": "T33", "robot": "R1", "start": 55},
+{"task": "T34", "robot": "R1", "start": 52},
+{"task": "T35", "robot": "R2", "start": 52},
+{"task": "T36", "robot": "R2", "start": 58},
+{"task": "T37", "robot": "R2", "start": 63},
+{"task": "T38", "robot": "R4", "start": 75},
+{"task": "T39", "robot": "R1", "start": 69},
+{"task": "T40", "robot": "R1", "start": 80},
+{"task": "T41", "robot": "R2", "start": 83},
+{"task": "T42", "robot": "R4", "start": 73},
+{"task": "T43", "robot": "R1", "start": 86},
+{"task": "T44", "robot": "R1", "start": 83},
+{"task": "T45", "robot": "R3", "start": 75}]
+```
+
+**Makespan: 89**
+
+I checked the rules against this schedule:
+- **Precedence, robot, and travel:** every task starts after its prerequisites finish. R3 and R4 include the 2-unit travel gaps between zones (e.g., R3 travels 36→38, 51→53, 61→63, 71→73; R4 travels 9→11, 24→26, 40→42, 63→65).
+- **Tools:** Press, Screwdriver and Torque wrench never overlap.
+- **Zone capacity:** Bench1, Bench2 and Fixture never exceed 2 concurrent tasks.
+- **Cavities:** Cavity1 (T37, T40, T41), Cavity2 (T28, T29, T38, T41) and Cavity3 (T34, T36, T41, T43) have no overlaps.

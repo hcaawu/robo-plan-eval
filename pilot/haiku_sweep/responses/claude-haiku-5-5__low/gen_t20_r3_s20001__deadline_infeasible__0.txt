@@ -1,0 +1,25 @@
+**INFEASIBLE**
+
+I could not find any schedule with makespan ≤ 40, and the constraints appear to rule one out. The argument below is a hand analysis of the tightest bottlenecks, not a complete exhaustive search, so treat the conclusion as strong but not formally proven.
+
+**Why the deadline is very tight**
+
+1. **R2 has 37 units of mandatory work.** T5, T6, T9, T10, T11, T14, T16 and T18 can only be done by R2, and they sum to 6+5+5+4+2+7+4+4 = 37. Giving T2 to R2 would add 5 more units (42 > 40), so T2 must go to R3 (8 units). R2 has at most about 3 units of total idle time.
+
+2. **R2 cannot start useful work immediately.** At time 0 the only task R2 can start is T1 (T2 is excluded by point 1). If R3 does T1, R2 idles until time 2. If R2 does T1, it has 39 units of work and at most about 1 unit of slack. Either way the start leaves almost no room.
+
+3. **The cavity constraints serialize the end of the schedule.** T18 and T20 both need T17. T17 needs T11, and T11 needs T7. T7 is R3-only in practice (R3: 5 units), and T7 needs T3 (R3: 8 units). So T7 finishes no earlier than 13, T11 no earlier than 15, and T17 no earlier than 18. T17 also needs the Press.
+
+4. **The Press is overloaded.** Press tasks are T2 (8, R3), T5 (6), T6 (5), T10 (4) and T17 (3), totalling 26 units. T17 must finish before T18 and T20 can start, and T18 must end by 40.
+
+5. **R3 is also overloaded.** Its forced work is T2 (8), T3 (8), T4 (2), T8 (4), T7 (5) and T19 (6, since R2 cannot take it), plus a 2-unit trip to the Fixture before T19. That is 33 units plus travel, with T19 also needing T9, T16 and T17 done first.
+
+**Where the attempts broke**
+
+Every ordering I tried failed on one of these conflicts:
+- Cavity2 (T13, T16, T18, T20) needs about 15 units of serialized time, and T20 has to fit into a gap that R2 cannot leave open without idling.
+- Getting T17 onto the Press before T2 or T6/T10 block it pushed T7 or T11 too late, which then pushed T18 and T20 past 40.
+- T13 (which needs T8 from R3) arriving late pushed T16 late, leaving no room for T20 in Cavity2.
+- Moving T1 between R2 and R3 changed the idle budget but did not remove the Press/Cavity conflicts.
+
+Because R2's workload leaves almost no idle time, and the Press, Cavity2 and R3 constraints all compete for the same early window, I conclude that no schedule satisfies every rule with makespan ≤ 40.

@@ -1,0 +1,17 @@
+**INFEASIBLE.** No schedule can finish by time 52 while satisfying every rule.
+
+**Why**
+
+1. **Critical chain to T19.** R4 starts at Bench2 and T1 is at Bench1, so R4 cannot start T1 before time 2 (rule 10). This forces:
+   - T1 at [2,7), then T6 (R3) at ≥7 and ends ≥13.
+   - T11 (R3) ends ≥17, so T16 (R4, Bench1 only) runs at [17,22).
+   - T18 ends ≥24, so T19 (R1, 7 units) ends ≥31.
+   - T20 (R3 only) needs T19, so it starts ≥31, ends ≥37.
+
+2. **Tail after T20.** T23 needs T20, T26 (R3 only) needs T23, and T27→T28→T30 follow. Ending by 52 requires T26 to start by 40, so T20 must start by 32.
+
+3. **T21 (R3, 8 units, needs T18 and the Screwdriver) must fit somewhere on R3.**
+   - **Case A: T21 after T26.** T26 ends ≥44, so T21 starts ≥44. Then T21 (8), T27 (≥4), T28 (≥2), T29 (≥4, R4), and T30 (≥1) all fall in the Fixture from 44 onward. That totals 19 slot-units, but two Fixture slots over [44,52) give only 16. Infeasible.
+   - **Case B: T21 before T20.** R3 has no room for an 8-unit task between T19's end and T20 except starting at 24. So T21 = [24,32) and T20 starts at 32 exactly. This forces T16 to [17,22) and T15 must avoid the Screwdriver during [24,32). T15 (R4, needs T10 and T14) must finish by 24 or start at 32 or later. Starting at 32 pushes T20 too late. Finishing by 24 is impossible: R4's window before T16 is [7,17), and T5 (needed before T10, which is needed before T15) already occupies [7,12). The only remaining option, T15 at [22,27), overlaps T21's Screwdriver use.
+
+Both cases fail, so the makespan cannot be ≤ 52.

@@ -1,0 +1,19 @@
+**INFEASIBLE**
+
+No schedule can meet the 81-unit deadline. The argument rests on the single R3 robot and the single Press tool.
+
+**1. R3 is overloaded.** Nine tasks can only be done by R3: T1 (6), T3 (6), T7 (10), T9 (4), T11 (8), T14 (8), T17 (10), T28 (9), T30 (4). That is 65 units of work.
+
+**2. R3 must travel.** It starts at Bench1, but T14 is at Bench2 and T28 and T30 are at the Fixture. Visiting both requires at least two zone changes, so at least 4 units of travel. R3 therefore cannot finish its required work before time 69.
+
+**3. The Press tool forms a long tail.** Press tasks are T22, T29, T38, T40, T41 and T43, and they cannot overlap. T22 needs T14, and T38 needs T22 and T37. After T38, the press must still serve T40, T41 and T43, which need at least 2 units each. So:
+
+makespan ≥ T38 start + 5 + 6 (T40, T41, T43 at minimum durations).
+
+**4. Checking where R3 finishes.**
+- If R3's last required task is T14 (ending at 69), then T22 runs 69–71, T38 starts at 71, and the press chain ends at 82.
+- If R3's last task is on Bench1 (T1, T3, T7, T9, T11, T17), its successors (T9/T17 → T25 → T34 → T37, or T11 → T19 → T29) push T38 past 75, which again gives a makespan above 81.
+- If R3's last task is at the Fixture (T28 or T30), the chain T30 → T32 (1) → T33 (4) → T37 (6) → T38 forces T38 to start at least 11 units after T30 ends. Combined with the press chain, this also exceeds 81.
+- If R3 instead does an optional task such as T43 last, the earlier R3 work and the Cavity2 constraints (T28, T29, T38, T41 cannot overlap) require the 65 units plus travel to be finished by about 58–60. That is impossible.
+
+Every ordering I checked gives a makespan of at least 82, so the deadline of 81 cannot be met. This is a hand-derived bound rather than an exhaustive search, but the R3 workload and the press-tool tail leave no slack to absorb it.

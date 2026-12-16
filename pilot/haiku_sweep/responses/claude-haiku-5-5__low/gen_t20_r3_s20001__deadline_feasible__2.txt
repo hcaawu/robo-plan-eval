@@ -1,0 +1,44 @@
+## Schedule (makespan = 46)
+
+I found a schedule that meets every rule and the deadline, so no INFEASIBLE answer is needed. The binding constraints are the Press tool, the Fixture zone at the end, and the cavity sequencing. Robot R2 carries most of the load (42 of its own time units), so its sequence is packed with almost no idle time.
+
+**Robot assignments:**
+- **R2:** T2, T6, T14, T11, T5, T9, T10, T16, T18
+- **R1:** T12, T13, T17, T20, T15
+- **R3:** T1, T3, T7, T4, T8, T19
+
+**Key checks:**
+- **Press:** T2 [0,5), T6 [5,10), T5 [19,25), T17 [25,28), T10 [30,34). No overlaps.
+- **Screwdriver:** T14 [10,17), T16 [34,38), T15 [42,46). No overlaps.
+- **Fixture zone:** at most 2 concurrent (peak is T18 and T19 during [38,42)).
+- **Bench zone:** at most 2 concurrent (peak is T8 and T11 during [17,19), and T8 and T5 during [19,21)).
+- **Cavity1** (T16 [34,38), T18 [38,42), T20 [28,33)) and **Cavity2** (adds T13 [21,23)) have no overlaps.
+- **R3 travel:** R3 finishes T8 at 21 and travels 2 units to the Fixture, arriving at 23. It starts T19 at 38, well after that.
+- **Prerequisites:** all verified. For example, T11 starts at 17 after T7 ends at 15, T17 starts at 25 after T11 and T14, and T19 starts at 38 after T9, T16, and T17.
+
+```json
+[
+{"task": "T1", "robot": "R3", "start": 0},
+{"task": "T2", "robot": "R2", "start": 0},
+{"task": "T3", "robot": "R3", "start": 2},
+{"task": "T4", "robot": "R3", "start": 15},
+{"task": "T5", "robot": "R2", "start": 19},
+{"task": "T6", "robot": "R2", "start": 5},
+{"task": "T7", "robot": "R3", "start": 10},
+{"task": "T8", "robot": "R3", "start": 17},
+{"task": "T9", "robot": "R2", "start": 25},
+{"task": "T10", "robot": "R2", "start": 30},
+{"task": "T11", "robot": "R2", "start": 17},
+{"task": "T12", "robot": "R1", "start": 0},
+{"task": "T13", "robot": "R1", "start": 21},
+{"task": "T14", "robot": "R2", "start": 10},
+{"task": "T15", "robot": "R1", "start": 42},
+{"task": "T16", "robot": "R2", "start": 34},
+{"task": "T17", "robot": "R1", "start": 25},
+{"task": "T18", "robot": "R2", "start": 38},
+{"task": "T19", "robot": "R3", "start": 38},
+{"task": "T20", "robot": "R1", "start": 28}
+]
+```
+
+**Makespan: 46** (T15 finishes at 46; T19 finishes at 44).

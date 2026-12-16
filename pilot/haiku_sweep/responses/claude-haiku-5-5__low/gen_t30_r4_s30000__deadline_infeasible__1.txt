@@ -1,0 +1,20 @@
+**INFEASIBLE**
+
+No schedule can meet the makespan of 52. The obstruction is the fixture-side chain through T20 combined with the single Screwdriver and the R3 workload.
+
+**1. Forced chain to T20.** R4 starts at Bench2 and must travel 2 units before T1 (Bench1), so T1 runs [2,7). The chain T1 → T6 → T11 → T16 → T18 → T19 → T20 then gives:
+- T6 (R3) [7,13), T11 (R3) [13,17), T16 (R4) [17,22), T18 [22,24), T19 (R1) [24,31).
+- T20 (R3) cannot start before 31, so it ends at 37 at the earliest.
+
+**2. The tail after T20 is at least 13 units.** T23 → T26 → T27 → T28 → T30 is a dependency chain of minimum durations 2 + 4 + 4 + 2 + 1 = 13. Starting from T20 ending at 37, this gives 50. Every fixture task from T22 onward depends on T20, so the tail work is also constrained by the Fixture's capacity of 2.
+
+**3. T21 cannot fit in the gap before T20.** T21 (R3, 8 units, Screwdriver) needs T18 done (≥24). R3 is also required for T20 at ≥31, so T21 would have to fit inside [24,31), which is 7 units. It would need to finish by T20's start, pushing T20 later.
+
+**4. The Screwdriver conflict with T15.** T15 (Screwdriver, R4, 5 units) needs T16 done (R4 is busy with T16 on [17,22)), so T15 starts at ≥22. T15 must also finish before T20 starts. Together with T21's 8 Screwdriver units, the two must run back to back, so T20 starts at ≥35 if T21 comes first, or at ≥37 if T15 goes first.
+
+**5. Both placements fail.**
+- **T21 before T20:** T15 then T21 gives T20 starting at 35, so the tail ends at 35 + 6 + 13 = 54.
+- **T21 after T20:** T20 ends at 37, and the work starting at 37 is the 8-unit T21 plus the 24 units of minimum-duration fixture work. That is 32 slot-units across 2 Fixture slots, so the last task finishes at 37 + 16 = 53 at the earliest.
+- **Delaying T15 to before T16 on R4:** this needs T10 after T5 (≥12), which pushes T16 and the chain later still, giving at least 53.
+
+Every case gives a makespan of at least 53, so the deadline of 52 cannot be met.

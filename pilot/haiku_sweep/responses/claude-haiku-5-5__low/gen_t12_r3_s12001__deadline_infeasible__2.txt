@@ -1,0 +1,17 @@
+**INFEASIBLE**
+
+No schedule can meet the makespan ≤ 29 deadline. The problem is R3's workload, which is forced to finish at 30 or later.
+
+**Why:**
+
+1. **T7 can't finish before time 20.** T7 (Align clip, Bench) can only be done by R3, and it needs T5 first. T5 needs T3, and T3 needs T1 (at least 3 time units, on R3). T3 is an 8-unit R2 task, so T3 ends at ≥ 11, T5 ends at ≥ 15, and T7 ends at ≥ 20.
+
+2. **R3 must do T7, T11, and T12, and T11 and T12 are both at the Fixture.** T11 can only be done by R3 and needs T7 first. T12 can only be done by R3 and needs T9 first. Both are 4-unit R3 tasks at the Fixture, so they occupy 8 units of R3 time there.
+
+3. **Case A: T12 after T7.** T7 ends at ≥ 20. R3 then travels 2 units to the Fixture, so T11 and T12 run from 22 to at least 30.
+
+4. **Case B: T12 before T7.** T12 needs T9, which needs T6 and T8. The shortest chain is T2 on R2 (0–4), T4 on R3 (4–8), T6 on R3 (8–9), and T9 on R1 (9–13). So T12 starts at ≥ 13 and ends at ≥ 17. R3 then travels 2 units back to the Bench, so T7 runs from 19 to 24 at the earliest. Travel is 2 more units, so T11 runs from 26 to 30.
+
+5. **T11 can't be before T7, so both cases end at ≥ 30.** Any schedule has R3 run T7 before T11, and T12 either falls between T7 and T11 or before T7. Both orderings, with the required travel, give a makespan of at least 30 > 29.
+
+Since the deadline cannot be met under any assignment of rules, no schedule is output.

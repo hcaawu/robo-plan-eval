@@ -1,0 +1,17 @@
+## INFEASIBLE
+
+No schedule can finish by time 28. The best possible makespan is 29.
+
+**Lower bound on when the Fixture cavity work can start:**
+- T2 (Clip sensor) can only run on R2 (7) or R3 (8). The fastest finish is at time 7.
+- T4 (Clip bearing) needs T2 and can only run on R2 (3), so it finishes at 10 at the earliest.
+- T6 (Inspect bearing) needs T4 and takes at least 2, so it finishes at 12 at the earliest.
+- T9 (Clip gasket) needs T6 and T8. T8 (R1, 3) can be done at the start, so T9 can start at 12 at the earliest.
+
+**Cavity serialization:**
+- T9, T10, T11 and T12 all use Cavity1 and cannot overlap (rule 7).
+- T10 and T12 both need T9 to finish first, and T11 needs T10 to finish first. So the four tasks must run one after another, starting with T9.
+- Their minimum durations are T9 = 3 (R1), T12 = 2 (R1), T10 = 6 (R3 only), and T11 = 6 (R3 only). Using a slower option for T9 or T12 only makes things longer.
+- Total minimum cavity time = 3 + 2 + 6 + 6 = 17.
+
+**Result:** The cavity sequence cannot start before time 12, so it cannot finish before 12 + 17 = **29**. That exceeds the deadline of 28.

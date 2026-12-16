@@ -1,0 +1,18 @@
+**INFEASIBLE**
+
+No schedule meets the 81 deadline under the rules. This is a hand-derived argument, not an exhaustive search, but the bottleneck is robust.
+
+**1. R3 is the bottleneck.** Seven tasks can only be done by R3 and must run on its timeline:
+- Bench1: T1 (6), T3 (6), T7 (10), T9 (4), T11 (8), T17 (10). Total 44.
+- Bench2: T14 (8), which is R3-only.
+- Fixture: T28 (9) and T30 (4), which are R3-only.
+
+That is 65 units of mandatory R3 work. R3 must also travel between at least two zones, at 2 units each, so it cannot finish its mandatory work before about 69.
+
+**2. The Press chain after T30 is too long.** The press tool serializes T22, T38, T40, T41, T43 and T29, and these form a dependency chain:
+- T30 → T32 (≥1 unit) → T33 and T34 (T34 also needs T25) → T37 (6) → T38 (5, Press) → T41 (2, Press) → T40 (2, Press) → T43 (2, Press).
+- Using the fastest robots, the minimum time from the end of T30 to the end of this chain is about 24 units. Finishing by 81 therefore requires T30 to end by about 57.
+
+**3. R3 cannot complete its pre-T30 work by about 57.** For T30 to end by about 57, R3 must finish the Bench1 block (44), the travel to Bench2 and back to the Fixture (4), and T14 (8) before that point. That totals 56 units plus the leading travel and any reordering. Attempts to reorder (doing T28 or T14 earlier or later) either push T30 later, or force T14 to end too late for T22 and the press chain, or put T28 inside cavity2 during T38/T41. Every ordering I tried misses the deadline, typically by 2 to 10 units.
+
+Because the R3 workload plus mandatory travel and the press/cavity chain together exceed the 81 limit, no valid schedule can meet the deadline. No schedule is output.

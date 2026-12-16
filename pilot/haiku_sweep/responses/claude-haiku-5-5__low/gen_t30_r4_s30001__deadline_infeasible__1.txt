@@ -1,0 +1,24 @@
+**INFEASIBLE**
+
+No schedule can finish by time 51. The lower bound on the makespan is 52, from a precedence chain whose minimum durations sum to more than the deadline allows.
+
+**Critical chain (each step uses the fastest robot that can perform it):**
+
+| Step | Task | Only/fastest robot | Earliest start | Earliest finish |
+|---|---|---|---|---|
+| 1 | T1 Fasten housing | R3 (6) | 0 | 6 |
+| 2 | T6 Press plate (needs T1, Torque wrench) | R4 only (4) | 6 | 10 |
+| 3 | T11 Glue housing (needs T6) | R3 only (2) | 10 | 12 |
+| 4 | T16 Torque bracket (needs T11) | R3 only (3) | 12 | 15 |
+| 5 | T18 Route washer (needs T16, T17) | R3 only (4) | 15 | 19 |
+| 6 | T19 Fasten spring (needs T18) | R3 (1) | 19 | 20 |
+| 7 | T21 Inspect spacer (needs T19) | R4 (6) | 20 | 26 |
+| 8 | T24 Inspect pin (needs T21) | R4 (5) | 26 | 31 |
+| 9 | T25 Press harness (needs T24) | R3 (4) | 31 | 35 |
+| 10 | T26 Mount housing (needs T25) | R4 only (6) | 35 | 41 |
+| 11 | T28 Glue gear (needs T26) | R4 (6) | 41 | 47 |
+| 12 | T29 Route gasket (needs T28) | R4 (5) | 47 | 52 |
+
+Step 1 is the earliest possible, since T1 is the only route into T6 and no robot can finish it sooner. T6 must start at 6 or later and needs R4, and each later step has the minimum duration among the robots allowed for it. Only R3 can perform T11, T16 and T18, so these cannot be shortened. Finishing T29 at 52 is therefore the best possible, which is one more than the deadline of 51.
+
+Because every task in this chain has a fixed minimum duration and the precedence links are fixed, no rearrangement of the other tasks or robots can recover the lost time. The rules are not violated by any particular assignment; the deadline is simply unattainable.

@@ -1,0 +1,23 @@
+## INFEASIBLE
+
+No schedule can meet the makespan ≤ 37 deadline while satisfying every rule.
+
+**1. The tail of the Fixture chain forces T16 to start by time 18.**
+T16 → T19 → T20 is a chain. T19 (R1, 5) must follow T16, and T20 must follow T19. T20 costs 8 on R1, or 6 on R3 plus 2 travel, so either way T16's start `s16` must satisfy `s16 + 6 + 5 + 8 ≤ 37`, i.e. `s16 ≤ 18`.
+
+**2. T13 and T15 must finish early enough for T16.**
+- T16 needs T13 and T15 finished, so T13 (R1, 5) starts by 13 and T13 needs T11 finished by 13. T11 is R2-only and needs T7, which is R2-only unless T3 is done first.
+- T15 (R3, 2) must finish by 18, so it starts by 16 and needs T9 finished by 16.
+
+**3. T9 cannot be done by R3 in time.**
+T9 needs T5 finished first. T5 is R3-only and needs T1 (R2, 4) finished, so T5 ends no earlier than 9 and T9 on R3 (7) ends no earlier than 16. Even with 2 travel to the Fixture, T15 would start at 18 and finish at 20, which breaks the bound from step 1. So T9 must be done by R2 (6).
+
+**4. R2 cannot fit the required work into the available window.**
+R2 must complete T1 (4), T7 (4), T11 (5) and T9 (6). All four must finish by 16:
+- T11 must end by 13, and T7 must come before it.
+- T9 must end by 16.
+- T1 must come before T5, and therefore before T9.
+
+That is 19 time units of R2 work that must fit inside [0, 16], which has only 16 units. If T3 were also assigned to R2, the shortfall would be larger still. Since R2 is a single robot, this is impossible.
+
+Because the R2 capacity bottleneck holds regardless of how the other robots are assigned, no valid schedule achieves a makespan of 37 or less. No schedule is output.

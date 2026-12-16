@@ -1,0 +1,22 @@
+**INFEASIBLE**
+
+No schedule can meet the deadline of 29. The argument below is a case analysis of the key chains, not an exhaustive search, but every case I checked forces makespan ≥ 30.
+
+**Key chains**
+
+- **T1 → T3 → T5 → T7** is a prerequisite chain. T1 (R3 only, 3) must finish before T3 (R2 only, 8) starts. T3 then precedes T5 (R2 only, 4), which precedes T7 (R3 only, 5). So T7 cannot start before 3 + 8 + 4 = 15, and cannot finish before 20.
+- **T11** (R3 only, 4) needs T7 finished, so T11 starts no earlier than 20 + 2 (travel to Fixture) = 22.
+- **T12** (R3 only, 4) needs T9 finished. T9 needs T6, which sits at the end of the T2 → T4 → T6 chain on the Bench.
+- **R3 has to do T1, T7, T11, T12** (16 units of work), plus travel.
+
+**Case A: T12 after T7.** R3 finishes T7 at ≥ 20, travels 2 units, then runs T11 and T12 back to back on the Fixture (8 units). The makespan is ≥ 20 + 2 + 8 = 30.
+
+**Case B: T12 before T7.** R3 must visit the Fixture for T12 before returning to the Bench for T7. T12 cannot start until T9 finishes, and T9 cannot start until T6 finishes. The fastest way to get T6 done requires R3 to do T1 first (since T1 must finish by 3 to keep T3 early). Trying the options for T2 and T4 gives:
+
+- R3 does T2 (3–5), T4 (5–9), T6 (9–10). Then T9 runs 10–14 on R1, so T12 starts at 14, ends at 18. R3 returns to the Bench (ends 20), T7 runs 20–25, and T11 runs 27–31.
+- R2 does T2 (0–4), then T3 runs 4–12 and T5 runs 12–16. R3 does T4 (4–8), T6 (8–9), T9 runs 9–13 on R1, T12 runs 13–17, R3 returns (19), T7 runs 19–24, and T11 runs 26–30.
+- Other assignments (R2 taking T4 or T6, R2 taking T9) push the T3/T5 chain or the T9 finish later, not earlier.
+
+In every variant the last Fixture task finishes at 30 or later.
+
+**Conclusion:** the best achievable makespan appears to be 30, which violates the deadline of 29. Because I did not enumerate every assignment, this conclusion rests on the chain bounds above, which show that finishing by 29 would require a gap that none of the variants can close.

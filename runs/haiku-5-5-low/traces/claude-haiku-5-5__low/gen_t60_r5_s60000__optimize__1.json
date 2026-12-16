@@ -1,0 +1,3369 @@
+{
+ "trace_version": "1",
+ "episode": {
+  "episode_id": "gen_t60_r5_s60000__optimize",
+  "scenario": {
+   "name": "gen_t60_r5_s60000",
+   "description": "5 robots assemble a product. Sub-assemblies are built at Bench1, Bench2; final assembly happens at the Fixture.",
+   "params": {
+    "n_tasks": 60,
+    "n_robots": 5,
+    "n_benches": 2,
+    "n_tools": 3,
+    "tool_frac": 0.35,
+    "n_groups": 4,
+    "fixture_capacity": 2,
+    "travel_time": 2,
+    "n_mobile": 2,
+    "eligibility": 0.55,
+    "seed": 60000
+   },
+   "robots": {
+    "R1": {
+     "desc": "Fixed arm next to the Fixture. Reaches only the Fixture.",
+     "start_zone": "Fixture",
+     "travel_time": 0
+    },
+    "R2": {
+     "desc": "Fixed arm mounted between Bench2 and the Fixture; reaches both with no travel.",
+     "start_zone": "Bench2",
+     "travel_time": 0
+    },
+    "R3": {
+     "desc": "Fixed arm mounted between Bench1 and the Fixture; reaches both with no travel.",
+     "start_zone": "Bench1",
+     "travel_time": 0
+    },
+    "R4": {
+     "desc": "Mobile arm. Starts at Bench2. Moving between any two zones takes 2 time units, during which it can do nothing else.",
+     "start_zone": "Bench2",
+     "travel_time": 2
+    },
+    "R5": {
+     "desc": "Mobile arm. Starts at Bench1. Moving between any two zones takes 2 time units, during which it can do nothing else.",
+     "start_zone": "Bench1",
+     "travel_time": 2
+    }
+   },
+   "tools": [
+    "Press",
+    "Screwdriver",
+    "Torque wrench"
+   ],
+   "zones": {
+    "Fixture": {
+     "capacity": 2
+    },
+    "Bench1": {
+     "capacity": 2
+    },
+    "Bench2": {
+     "capacity": 2
+    }
+   },
+   "exclusive_groups": {
+    "Cavity1": {
+     "tasks": [
+      "T40",
+      "T48",
+      "T53"
+     ],
+     "note": "Tasks T40, T48, T53 all work in the same cramped cavity; no two of them may overlap in time."
+    },
+    "Cavity2": {
+     "tasks": [
+      "T45",
+      "T52",
+      "T58"
+     ],
+     "note": "Tasks T45, T52, T58 all work in the same cramped cavity; no two of them may overlap in time."
+    },
+    "Cavity3": {
+     "tasks": [
+      "T51",
+      "T54",
+      "T59"
+     ],
+     "note": "Tasks T51, T54, T59 all work in the same cramped cavity; no two of them may overlap in time."
+    },
+    "Cavity4": {
+     "tasks": [
+      "T38",
+      "T47",
+      "T48",
+      "T52"
+     ],
+     "note": "Tasks T38, T47, T48, T52 all work in the same cramped cavity; no two of them may overlap in time."
+    }
+   },
+   "tasks": {
+    "T1": {
+     "desc": "Glue plate",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 4,
+      "R4": 3,
+      "R5": 2
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T2": {
+     "desc": "Mount clip",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 8,
+      "R4": 6,
+      "R5": 3
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T3": {
+     "desc": "Fasten board",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 5
+     },
+     "tool": "Screwdriver",
+     "preds": []
+    },
+    "T4": {
+     "desc": "Route cable",
+     "zone": "Bench2",
+     "durations": {
+      "R4": 2,
+      "R5": 2
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T5": {
+     "desc": "Fasten motor",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 4,
+      "R4": 4
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T6": {
+     "desc": "Fasten sensor",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 8,
+      "R4": 6
+     },
+     "tool": "Press",
+     "preds": []
+    },
+    "T7": {
+     "desc": "Insert plate",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 7,
+      "R4": 5,
+      "R5": 2
+     },
+     "tool": "Screwdriver",
+     "preds": []
+    },
+    "T8": {
+     "desc": "Mount cover",
+     "zone": "Bench2",
+     "durations": {
+      "R4": 5
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T9": {
+     "desc": "Glue sensor",
+     "zone": "Bench1",
+     "durations": {
+      "R5": 4
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T10": {
+     "desc": "Insert gear",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 4
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T11": {
+     "desc": "Lubricate housing",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 9,
+      "R4": 7
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T12": {
+     "desc": "Press bracket",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 9,
+      "R5": 5
+     },
+     "tool": null,
+     "preds": [
+      "T1"
+     ]
+    },
+    "T13": {
+     "desc": "Align gasket",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 6,
+      "R5": 5
+     },
+     "tool": "Press",
+     "preds": [
+      "T1",
+      "T2"
+     ]
+    },
+    "T14": {
+     "desc": "Fasten bearing",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 6,
+      "R5": 5
+     },
+     "tool": "Press",
+     "preds": [
+      "T3"
+     ]
+    },
+    "T15": {
+     "desc": "Mount washer",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 2,
+      "R5": 1
+     },
+     "tool": null,
+     "preds": [
+      "T4"
+     ]
+    },
+    "T16": {
+     "desc": "Route motor",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 7,
+      "R5": 5
+     },
+     "tool": null,
+     "preds": [
+      "T5"
+     ]
+    },
+    "T17": {
+     "desc": "Torque washer",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 10,
+      "R4": 6
+     },
+     "tool": null,
+     "preds": [
+      "T6"
+     ]
+    },
+    "T18": {
+     "desc": "Lubricate pin",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 5
+     },
+     "tool": null,
+     "preds": [
+      "T7"
+     ]
+    },
+    "T19": {
+     "desc": "Fasten seal",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 3
+     },
+     "tool": null,
+     "preds": [
+      "T8"
+     ]
+    },
+    "T20": {
+     "desc": "Inspect washer",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 3
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T9"
+     ]
+    },
+    "T21": {
+     "desc": "Align gear",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 6,
+      "R4": 4,
+      "R5": 3
+     },
+     "tool": null,
+     "preds": [
+      "T10"
+     ]
+    },
+    "T22": {
+     "desc": "Glue spacer",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 3,
+      "R4": 2,
+      "R5": 3
+     },
+     "tool": null,
+     "preds": [
+      "T11"
+     ]
+    },
+    "T23": {
+     "desc": "Mount pin",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 8
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T12"
+     ]
+    },
+    "T24": {
+     "desc": "Torque coupler",
+     "zone": "Bench2",
+     "durations": {
+      "R5": 2
+     },
+     "tool": null,
+     "preds": [
+      "T13"
+     ]
+    },
+    "T25": {
+     "desc": "Insert shaft",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 7,
+      "R4": 4
+     },
+     "tool": null,
+     "preds": [
+      "T13",
+      "T14"
+     ]
+    },
+    "T26": {
+     "desc": "Lubricate seal",
+     "zone": "Bench2",
+     "durations": {
+      "R4": 2,
+      "R5": 2
+     },
+     "tool": null,
+     "preds": [
+      "T15"
+     ]
+    },
+    "T27": {
+     "desc": "Press spacer",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 7
+     },
+     "tool": "Press",
+     "preds": [
+      "T16"
+     ]
+    },
+    "T28": {
+     "desc": "Glue spring",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 4,
+      "R5": 2
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T17"
+     ]
+    },
+    "T29": {
+     "desc": "Mount plate",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 4,
+      "R4": 3,
+      "R5": 2
+     },
+     "tool": "Press",
+     "preds": [
+      "T18",
+      "T28"
+     ]
+    },
+    "T30": {
+     "desc": "Mount spring",
+     "zone": "Bench2",
+     "durations": {
+      "R2": 5,
+      "R4": 4,
+      "R5": 4
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T19"
+     ]
+    },
+    "T31": {
+     "desc": "Route spacer",
+     "zone": "Bench1",
+     "durations": {
+      "R3": 7,
+      "R4": 5,
+      "R5": 2
+     },
+     "tool": null,
+     "preds": [
+      "T20"
+     ]
+    },
+    "T32": {
+     "desc": "Press sensor",
+     "zone": "Bench2",
+     "durations": {
+      "R5": 2
+     },
+     "tool": null,
+     "preds": [
+      "T21"
+     ]
+    },
+    "T33": {
+     "desc": "Insert sensor",
+     "zone": "Bench1",
+     "durations": {
+      "R4": 2
+     },
+     "tool": null,
+     "preds": [
+      "T22"
+     ]
+    },
+    "T34": {
+     "desc": "Place base housing on fixture",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 3
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T35": {
+     "desc": "Inspect harness",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 4,
+      "R2": 7,
+      "R5": 4
+     },
+     "tool": "Torque wrench",
+     "preds": [
+      "T33",
+      "T34"
+     ]
+    },
+    "T36": {
+     "desc": "Torque motor",
+     "zone": "Fixture",
+     "durations": {
+      "R4": 3,
+      "R5": 3
+     },
+     "tool": null,
+     "preds": [
+      "T35"
+     ]
+    },
+    "T37": {
+     "desc": "Glue motor",
+     "zone": "Fixture",
+     "durations": {
+      "R3": 4,
+      "R4": 3
+     },
+     "tool": null,
+     "preds": [
+      "T28",
+      "T34"
+     ]
+    },
+    "T38": {
+     "desc": "Insert clip",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 2,
+      "R2": 3,
+      "R4": 2,
+      "R5": 2
+     },
+     "tool": null,
+     "preds": [
+      "T36",
+      "T37"
+     ]
+    },
+    "T39": {
+     "desc": "Clip washer",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 6,
+      "R2": 7,
+      "R4": 4,
+      "R5": 3
+     },
+     "tool": null,
+     "preds": [
+      "T32",
+      "T36",
+      "T38"
+     ]
+    },
+    "T40": {
+     "desc": "Seat seal",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 5,
+      "R4": 5,
+      "R5": 4
+     },
+     "tool": "Torque wrench",
+     "preds": [
+      "T37"
+     ]
+    },
+    "T41": {
+     "desc": "Torque bearing",
+     "zone": "Fixture",
+     "durations": {
+      "R4": 1,
+      "R5": 1
+     },
+     "tool": "Torque wrench",
+     "preds": [
+      "T40"
+     ]
+    },
+    "T42": {
+     "desc": "Lubricate gear",
+     "zone": "Fixture",
+     "durations": {
+      "R2": 6,
+      "R3": 6,
+      "R4": 3
+     },
+     "tool": null,
+     "preds": [
+      "T23",
+      "T40"
+     ]
+    },
+    "T43": {
+     "desc": "Lubricate board",
+     "zone": "Fixture",
+     "durations": {
+      "R2": 6,
+      "R4": 4
+     },
+     "tool": "Press",
+     "preds": [
+      "T40"
+     ]
+    },
+    "T44": {
+     "desc": "Seat cover",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 4,
+      "R3": 4,
+      "R5": 2
+     },
+     "tool": null,
+     "preds": [
+      "T30",
+      "T41"
+     ]
+    },
+    "T45": {
+     "desc": "Lubricate sensor",
+     "zone": "Fixture",
+     "durations": {
+      "R2": 9
+     },
+     "tool": null,
+     "preds": [
+      "T42"
+     ]
+    },
+    "T46": {
+     "desc": "Lubricate plate",
+     "zone": "Fixture",
+     "durations": {
+      "R2": 8,
+      "R4": 5,
+      "R5": 5
+     },
+     "tool": null,
+     "preds": [
+      "T29",
+      "T45"
+     ]
+    },
+    "T47": {
+     "desc": "Fasten spring",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 6,
+      "R3": 8,
+      "R4": 5,
+      "R5": 3
+     },
+     "tool": null,
+     "preds": [
+      "T38",
+      "T45"
+     ]
+    },
+    "T48": {
+     "desc": "Press bearing",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 5,
+      "R2": 8,
+      "R3": 8
+     },
+     "tool": "Torque wrench",
+     "preds": [
+      "T40",
+      "T45"
+     ]
+    },
+    "T49": {
+     "desc": "Seat washer",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 5,
+      "R3": 7,
+      "R4": 4,
+      "R5": 3
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T27",
+      "T47"
+     ]
+    },
+    "T50": {
+     "desc": "Inspect bracket",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 6,
+      "R2": 9,
+      "R4": 5,
+      "R5": 4
+     },
+     "tool": null,
+     "preds": [
+      "T47"
+     ]
+    },
+    "T51": {
+     "desc": "Seat clip",
+     "zone": "Fixture",
+     "durations": {
+      "R4": 6,
+      "R5": 6
+     },
+     "tool": null,
+     "preds": [
+      "T31",
+      "T49"
+     ]
+    },
+    "T52": {
+     "desc": "Clip harness",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 5,
+      "R4": 5,
+      "R5": 3
+     },
+     "tool": null,
+     "preds": [
+      "T51"
+     ]
+    },
+    "T53": {
+     "desc": "Seat gasket",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 8,
+      "R2": 9,
+      "R4": 5,
+      "R5": 4
+     },
+     "tool": null,
+     "preds": [
+      "T24",
+      "T51"
+     ]
+    },
+    "T54": {
+     "desc": "Torque sensor",
+     "zone": "Fixture",
+     "durations": {
+      "R2": 3
+     },
+     "tool": null,
+     "preds": [
+      "T53"
+     ]
+    },
+    "T55": {
+     "desc": "Torque gear",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 2
+     },
+     "tool": null,
+     "preds": [
+      "T54"
+     ]
+    },
+    "T56": {
+     "desc": "Fasten clip",
+     "zone": "Fixture",
+     "durations": {
+      "R2": 6,
+      "R4": 3,
+      "R5": 2
+     },
+     "tool": null,
+     "preds": [
+      "T26",
+      "T54"
+     ]
+    },
+    "T57": {
+     "desc": "Route bracket",
+     "zone": "Fixture",
+     "durations": {
+      "R5": 2
+     },
+     "tool": null,
+     "preds": [
+      "T56"
+     ]
+    },
+    "T58": {
+     "desc": "Press pin",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 5,
+      "R4": 4
+     },
+     "tool": "Press",
+     "preds": [
+      "T25",
+      "T56"
+     ]
+    },
+    "T59": {
+     "desc": "Fasten housing",
+     "zone": "Fixture",
+     "durations": {
+      "R2": 6,
+      "R3": 7,
+      "R5": 3
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T57"
+     ]
+    },
+    "T60": {
+     "desc": "Align harness",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 8,
+      "R3": 8,
+      "R4": 7,
+      "R5": 5
+     },
+     "tool": null,
+     "preds": [
+      "T36",
+      "T58"
+     ]
+    }
+   }
+  },
+  "scenario_sha256": "55e411532765dbe975cf75f181703e392130693ed359c57d10aa9ff76a987fcf",
+  "variant": "optimize",
+  "deadline": null,
+  "disruptions": [],
+  "seed": 60000,
+  "time_unit": "unit"
+ },
+ "env": {
+  "version": "env-1.0",
+  "initial_state_sha256": "b719b30620663dd9626189ad521128fc324127083479876e04dca126b0547ebc"
+ },
+ "agent": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "context_window_tokens": null,
+  "label": "claude-haiku-5-5__low",
+  "sample": 1,
+  "mode": "plan_ahead",
+  "parser_version": "1"
+ },
+ "steps": [
+  {
+   "i": 0,
+   "t": 0,
+   "observation": null,
+   "observation_facts": [],
+   "context_facts": [],
+   "model_call": {
+    "request": {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 64000,
+     "thinking": {
+      "type": "adaptive"
+     },
+     "output_config": {
+      "effort": "low"
+     },
+     "messages": [
+      {
+       "role": "user",
+       "content": "You are the task planner for a robotic assembly cell. Produce a schedule that assembles the product as fast as possible while satisfying EVERY rule below.\n\n## Product\n5 robots assemble a product. Sub-assemblies are built at Bench1, Bench2; final assembly happens at the Fixture.\n\n## Robots\n- **R1**: Fixed arm next to the Fixture. Reaches only the Fixture.\n- **R2**: Fixed arm mounted between Bench2 and the Fixture; reaches both with no travel.\n- **R3**: Fixed arm mounted between Bench1 and the Fixture; reaches both with no travel.\n- **R4**: Mobile arm. Starts at Bench2. Moving between any two zones takes 2 time units, during which it can do nothing else.\n- **R5**: Mobile arm. Starts at Bench1. Moving between any two zones takes 2 time units, during which it can do nothing else.\n\n## Tasks\nDurations are in integer time units. A robot not listed for a task cannot perform it.\n\n| Task | Description | Zone | Robot: duration | Tool | Must start after these finish |\n|---|---|---|---|---|---|\n| T1 | Glue plate | Bench1 | R3: 4, R4: 3, R5: 2 | - | - |\n| T2 | Mount clip | Bench2 | R2: 8, R4: 6, R5: 3 | - | - |\n| T3 | Fasten board | Bench1 | R4: 5 | Screwdriver | - |\n| T4 | Route cable | Bench2 | R4: 2, R5: 2 | - | - |\n| T5 | Fasten motor | Bench1 | R3: 4, R4: 4 | - | - |\n| T6 | Fasten sensor | Bench2 | R2: 8, R4: 6 | Press | - |\n| T7 | Insert plate | Bench1 | R3: 7, R4: 5, R5: 2 | Screwdriver | - |\n| T8 | Mount cover | Bench2 | R4: 5 | - | - |\n| T9 | Glue sensor | Bench1 | R5: 4 | - | - |\n| T10 | Insert gear | Bench2 | R2: 4 | - | - |\n| T11 | Lubricate housing | Bench1 | R3: 9, R4: 7 | - | - |\n| T12 | Press bracket | Bench1 | R3: 9, R5: 5 | - | T1 |\n| T13 | Align gasket | Bench2 | R2: 6, R5: 5 | Press | T1, T2 |\n| T14 | Fasten bearing | Bench1 | R4: 6, R5: 5 | Press | T3 |\n| T15 | Mount washer | Bench2 | R2: 2, R5: 1 | - | T4 |\n| T16 | Route motor | Bench1 | R4: 7, R5: 5 | - | T5 |\n| T17 | Torque washer | Bench2 | R2: 10, R4: 6 | - | T6 |\n| T18 | Lubricate pin | Bench1 | R4: 5 | - | T7 |\n| T19 | Fasten seal | Bench2 | R2: 3 | - | T8 |\n| T20 | Inspect washer | Bench1 | R3: 3 | Screwdriver | T9 |\n| T21 | Align gear | Bench2 | R2: 6, R4: 4, R5: 3 | - | T10 |\n| T22 | Glue spacer | Bench1 | R3: 3, R4: 2, R5: 3 | - | T11 |\n| T23 | Mount pin | Bench1 | R3: 8 | Screwdriver | T12 |\n| T24 | Torque coupler | Bench2 | R5: 2 | - | T13 |\n| T25 | Insert shaft | Bench1 | R3: 7, R4: 4 | - | T13, T14 |\n| T26 | Lubricate seal | Bench2 | R4: 2, R5: 2 | - | T15 |\n| T27 | Press spacer | Bench1 | R3: 7 | Press | T16 |\n| T28 | Glue spring | Bench2 | R2: 4, R5: 2 | Screwdriver | T17 |\n| T29 | Mount plate | Bench1 | R3: 4, R4: 3, R5: 2 | Press | T18, T28 |\n| T30 | Mount spring | Bench2 | R2: 5, R4: 4, R5: 4 | Screwdriver | T19 |\n| T31 | Route spacer | Bench1 | R3: 7, R4: 5, R5: 2 | - | T20 |\n| T32 | Press sensor | Bench2 | R5: 2 | - | T21 |\n| T33 | Insert sensor | Bench1 | R4: 2 | - | T22 |\n| T34 | Place base housing on fixture | Fixture | R1: 3 | - | - |\n| T35 | Inspect harness | Fixture | R1: 4, R2: 7, R5: 4 | Torque wrench | T33, T34 |\n| T36 | Torque motor | Fixture | R4: 3, R5: 3 | - | T35 |\n| T37 | Glue motor | Fixture | R3: 4, R4: 3 | - | T28, T34 |\n| T38 | Insert clip | Fixture | R1: 2, R2: 3, R4: 2, R5: 2 | - | T36, T37 |\n| T39 | Clip washer | Fixture | R1: 6, R2: 7, R4: 4, R5: 3 | - | T32, T36, T38 |\n| T40 | Seat seal | Fixture | R1: 5, R4: 5, R5: 4 | Torque wrench | T37 |\n| T41 | Torque bearing | Fixture | R4: 1, R5: 1 | Torque wrench | T40 |\n| T42 | Lubricate gear | Fixture | R2: 6, R3: 6, R4: 3 | - | T23, T40 |\n| T43 | Lubricate board | Fixture | R2: 6, R4: 4 | Press | T40 |\n| T44 | Seat cover | Fixture | R1: 4, R3: 4, R5: 2 | - | T30, T41 |\n| T45 | Lubricate sensor | Fixture | R2: 9 | - | T42 |\n| T46 | Lubricate plate | Fixture | R2: 8, R4: 5, R5: 5 | - | T29, T45 |\n| T47 | Fasten spring | Fixture | R1: 6, R3: 8, R4: 5, R5: 3 | - | T38, T45 |\n| T48 | Press bearing | Fixture | R1: 5, R2: 8, R3: 8 | Torque wrench | T40, T45 |\n| T49 | Seat washer | Fixture | R1: 5, R3: 7, R4: 4, R5: 3 | Screwdriver | T27, T47 |\n| T50 | Inspect bracket | Fixture | R1: 6, R2: 9, R4: 5, R5: 4 | - | T47 |\n| T51 | Seat clip | Fixture | R4: 6, R5: 6 | - | T31, T49 |\n| T52 | Clip harness | Fixture | R1: 5, R4: 5, R5: 3 | - | T51 |\n| T53 | Seat gasket | Fixture | R1: 8, R2: 9, R4: 5, R5: 4 | - | T24, T51 |\n| T54 | Torque sensor | Fixture | R2: 3 | - | T53 |\n| T55 | Torque gear | Fixture | R1: 2 | - | T54 |\n| T56 | Fasten clip | Fixture | R2: 6, R4: 3, R5: 2 | - | T26, T54 |\n| T57 | Route bracket | Fixture | R5: 2 | - | T56 |\n| T58 | Press pin | Fixture | R1: 5, R4: 4 | Press | T25, T56 |\n| T59 | Fasten housing | Fixture | R2: 6, R3: 7, R5: 3 | Screwdriver | T57 |\n| T60 | Align harness | Fixture | R1: 8, R3: 8, R4: 7, R5: 5 | - | T36, T58 |\n\n## Rules\n1. Every task is performed exactly once, by exactly one robot listed for it, and runs without interruption for that robot's duration.\n2. A task may start only after all of its prerequisite tasks have finished.\n3. A robot performs at most one task at a time.\n4. There is exactly one of each tool (Press, Screwdriver, Torque wrench). A tool is used for the whole duration of a task that needs it, so two tasks needing the same tool cannot overlap in time.\n5. At most 2 tasks may be in progress in the Fixture zone at the same time.\n6. At most 2 tasks may be in progress in the Bench1 zone at the same time.\n7. At most 2 tasks may be in progress in the Bench2 zone at the same time.\n8. Cavity1: Tasks T40, T48, T53 all work in the same cramped cavity; no two of them may overlap in time.\n9. Cavity2: Tasks T45, T52, T58 all work in the same cramped cavity; no two of them may overlap in time.\n10. Cavity3: Tasks T51, T54, T59 all work in the same cramped cavity; no two of them may overlap in time.\n11. Cavity4: Tasks T38, T47, T48, T52 all work in the same cramped cavity; no two of them may overlap in time.\n12. R4 starts in the Bench2 zone. Whenever its next task is in a different zone from its previous one (or from its starting zone), it needs 2 time units of travel after finishing the previous task (or after time 0) before it can start.\n13. R5 starts in the Bench1 zone. Whenever its next task is in a different zone from its previous one (or from its starting zone), it needs 2 time units of travel after finishing the previous task (or after time 0) before it can start.\n14. Robots without a travel rule never travel.\n15. Time intervals are half-open: a task that starts at 3 with duration 4 occupies [3, 7). Another task may use the same robot/tool/zone slot starting at time 7.\n\n## Output\nThink as long as you need. Then output the final schedule as a JSON array, one object per task, in this exact format:\n```json\n[{\"task\": \"T1\", \"robot\": \"R1\", \"start\": 0}, ...]\n```\nAlso state the makespan (the time at which the last task finishes)."
+      }
+     ],
+     "reconstructed": true
+    },
+    "response": {
+     "text": "## Schedule\n\nI built this schedule by hand, so it is feasible but not proven optimal. I checked each rule against the timeline: precedences, robot and travel timing, tool exclusivity, zone and cavity limits, and the half-open interval convention.\n\n**Makespan: 86.** The last tasks to finish are T60 (ends 86) and T46 (ends 85).\n\n```json\n[\n{\"task\": \"T1\", \"robot\": \"R5\", \"start\": 0},\n{\"task\": \"T2\", \"robot\": \"R5\", \"start\": 16},\n{\"task\": \"T3\", \"robot\": \"R4\", \"start\": 33},\n{\"task\": \"T4\", \"robot\": \"R5\", \"start\": 10},\n{\"task\": \"T5\", \"robot\": \"R3\", \"start\": 0},\n{\"task\": \"T6\", \"robot\": \"R4\", \"start\": 0},\n{\"task\": \"T7\", \"robot\": \"R4\", \"start\": 47},\n{\"task\": \"T8\", \"robot\": \"R4\", \"start\": 12},\n{\"task\": \"T9\", \"robot\": \"R5\", \"start\": 2},\n{\"task\": \"T10\", \"robot\": \"R2\", \"start\": 0},\n{\"task\": \"T11\", \"robot\": \"R4\", \"start\": 19},\n{\"task\": \"T12\", \"robot\": \"R3\", \"start\": 4},\n{\"task\": \"T13\", \"robot\": \"R5\", \"start\": 19},\n{\"task\": \"T14\", \"robot\": \"R4\", \"start\": 38},\n{\"task\": \"T15\", \"robot\": \"R2\", \"start\": 25},\n{\"task\": \"T16\", \"robot\": \"R5\", \"start\": 44},\n{\"task\": \"T17\", \"robot\": \"R4\", \"start\": 6},\n{\"task\": \"T18\", \"robot\": \"R4\", \"start\": 52},\n{\"task\": \"T19\", \"robot\": \"R2\", \"start\": 17},\n{\"task\": \"T20\", \"robot\": \"R3\", \"start\": 39},\n{\"task\": \"T21\", \"robot\": \"R2\", \"start\": 4},\n{\"task\": \"T22\", \"robot\": \"R4\", \"start\": 26},\n{\"task\": \"T23\", \"robot\": \"R3\", \"start\": 25},\n{\"task\": \"T24\", \"robot\": \"R5\", \"start\": 24},\n{\"task\": \"T25\", \"robot\": \"R3\", \"start\": 56},\n{\"task\": \"T26\", \"robot\": \"R5\", \"start\": 28},\n{\"task\": \"T27\", \"robot\": \"R3\", \"start\": 49},\n{\"task\": \"T28\", \"robot\": \"R2\", \"start\": 12},\n{\"task\": \"T29\", \"robot\": \"R4\", \"start\": 57},\n{\"task\": \"T30\", \"robot\": \"R2\", \"start\": 20},\n{\"task\": \"T31\", \"robot\": \"R5\", \"start\": 42},\n{\"task\": \"T32\", \"robot\": \"R5\", \"start\": 26},\n{\"task\": \"T33\", \"robot\": \"R4\", \"start\": 28},\n{\"task\": \"T34\", \"robot\": \"R1\", \"start\": 0},\n{\"task\": \"T35\", \"robot\": \"R1\", \"start\": 32},\n{\"task\": \"T36\", \"robot\": \"R5\", \"start\": 36},\n{\"task\": \"T37\", \"robot\": \"R3\", \"start\": 16},\n{\"task\": \"T38\", \"robot\": \"R1\", \"start\": 41},\n{\"task\": \"T39\", \"robot\": \"R1\", \"start\": 47},\n{\"task\": \"T40\", \"robot\": \"R1\", \"start\": 20},\n{\"task\": \"T41\", \"robot\": \"R5\", \"start\": 39},\n{\"task\": \"T42\", \"robot\": \"R3\", \"start\": 33},\n{\"task\": \"T43\", \"robot\": \"R2\", \"start\": 27},\n{\"task\": \"T44\", \"robot\": \"R1\", \"start\": 43},\n{\"task\": \"T45\", \"robot\": \"R2\", \"start\": 39},\n{\"task\": \"T46\", \"robot\": \"R5\", \"start\": 80},\n{\"task\": \"T47\", \"robot\": \"R5\", \"start\": 51},\n{\"task\": \"T48\", \"robot\": \"R1\", \"start\": 54},\n{\"task\": \"T49\", \"robot\": \"R5\", \"start\": 56},\n{\"task\": \"T50\", \"robot\": \"R1\", \"start\": 59},\n{\"task\": \"T51\", \"robot\": \"R5\", \"start\": 59},\n{\"task\": \"T52\", \"robot\": \"R1\", \"start\": 65},\n{\"task\": \"T53\", \"robot\": \"R5\", \"start\": 65},\n{\"task\": \"T54\", \"robot\": \"R2\", \"start\": 69},\n{\"task\": \"T55\", \"robot\": \"R1\", \"start\": 72},\n{\"task\": \"T56\", \"robot\": \"R4\", \"start\": 72},\n{\"task\": \"T57\", \"robot\": \"R5\", \"start\": 75},\n{\"task\": \"T58\", \"robot\": \"R4\", \"start\": 75},\n{\"task\": \"T59\", \"robot\": \"R5\", \"start\": 77},\n{\"task\": \"T60\", \"robot\": \"R4\", \"start\": 79}\n]\n```\n\n**Makespan = 86**",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 3555,
+      "output_tokens": 58919
+     },
+     "request_id": "req_011Ci4uBc8ytii7JvSv1Yyax",
+     "model_served": "claude-haiku-5-5"
+    },
+    "wall_start": "2026-12-16T06:04:53+00:00",
+    "wall_end": "2026-12-16T06:08:53+00:00",
+    "latency_s": 240.0,
+    "wall_reconstructed": true
+   },
+   "actions": [
+    {
+     "task": "T1",
+     "robot": "R5",
+     "start": 0
+    },
+    {
+     "task": "T2",
+     "robot": "R5",
+     "start": 16
+    },
+    {
+     "task": "T3",
+     "robot": "R4",
+     "start": 33
+    },
+    {
+     "task": "T4",
+     "robot": "R5",
+     "start": 10
+    },
+    {
+     "task": "T5",
+     "robot": "R3",
+     "start": 0
+    },
+    {
+     "task": "T6",
+     "robot": "R4",
+     "start": 0
+    },
+    {
+     "task": "T7",
+     "robot": "R4",
+     "start": 47
+    },
+    {
+     "task": "T8",
+     "robot": "R4",
+     "start": 12
+    },
+    {
+     "task": "T9",
+     "robot": "R5",
+     "start": 2
+    },
+    {
+     "task": "T10",
+     "robot": "R2",
+     "start": 0
+    },
+    {
+     "task": "T11",
+     "robot": "R4",
+     "start": 19
+    },
+    {
+     "task": "T12",
+     "robot": "R3",
+     "start": 4
+    },
+    {
+     "task": "T13",
+     "robot": "R5",
+     "start": 19
+    },
+    {
+     "task": "T14",
+     "robot": "R4",
+     "start": 38
+    },
+    {
+     "task": "T15",
+     "robot": "R2",
+     "start": 25
+    },
+    {
+     "task": "T16",
+     "robot": "R5",
+     "start": 44
+    },
+    {
+     "task": "T17",
+     "robot": "R4",
+     "start": 6
+    },
+    {
+     "task": "T18",
+     "robot": "R4",
+     "start": 52
+    },
+    {
+     "task": "T19",
+     "robot": "R2",
+     "start": 17
+    },
+    {
+     "task": "T20",
+     "robot": "R3",
+     "start": 39
+    },
+    {
+     "task": "T21",
+     "robot": "R2",
+     "start": 4
+    },
+    {
+     "task": "T22",
+     "robot": "R4",
+     "start": 26
+    },
+    {
+     "task": "T23",
+     "robot": "R3",
+     "start": 25
+    },
+    {
+     "task": "T24",
+     "robot": "R5",
+     "start": 24
+    },
+    {
+     "task": "T25",
+     "robot": "R3",
+     "start": 56
+    },
+    {
+     "task": "T26",
+     "robot": "R5",
+     "start": 28
+    },
+    {
+     "task": "T27",
+     "robot": "R3",
+     "start": 49
+    },
+    {
+     "task": "T28",
+     "robot": "R2",
+     "start": 12
+    },
+    {
+     "task": "T29",
+     "robot": "R4",
+     "start": 57
+    },
+    {
+     "task": "T30",
+     "robot": "R2",
+     "start": 20
+    },
+    {
+     "task": "T31",
+     "robot": "R5",
+     "start": 42
+    },
+    {
+     "task": "T32",
+     "robot": "R5",
+     "start": 26
+    },
+    {
+     "task": "T33",
+     "robot": "R4",
+     "start": 28
+    },
+    {
+     "task": "T34",
+     "robot": "R1",
+     "start": 0
+    },
+    {
+     "task": "T35",
+     "robot": "R1",
+     "start": 32
+    },
+    {
+     "task": "T36",
+     "robot": "R5",
+     "start": 36
+    },
+    {
+     "task": "T37",
+     "robot": "R3",
+     "start": 16
+    },
+    {
+     "task": "T38",
+     "robot": "R1",
+     "start": 41
+    },
+    {
+     "task": "T39",
+     "robot": "R1",
+     "start": 47
+    },
+    {
+     "task": "T40",
+     "robot": "R1",
+     "start": 20
+    },
+    {
+     "task": "T41",
+     "robot": "R5",
+     "start": 39
+    },
+    {
+     "task": "T42",
+     "robot": "R3",
+     "start": 33
+    },
+    {
+     "task": "T43",
+     "robot": "R2",
+     "start": 27
+    },
+    {
+     "task": "T44",
+     "robot": "R1",
+     "start": 43
+    },
+    {
+     "task": "T45",
+     "robot": "R2",
+     "start": 39
+    },
+    {
+     "task": "T46",
+     "robot": "R5",
+     "start": 80
+    },
+    {
+     "task": "T47",
+     "robot": "R5",
+     "start": 51
+    },
+    {
+     "task": "T48",
+     "robot": "R1",
+     "start": 54
+    },
+    {
+     "task": "T49",
+     "robot": "R5",
+     "start": 56
+    },
+    {
+     "task": "T50",
+     "robot": "R1",
+     "start": 59
+    },
+    {
+     "task": "T51",
+     "robot": "R5",
+     "start": 59
+    },
+    {
+     "task": "T52",
+     "robot": "R1",
+     "start": 65
+    },
+    {
+     "task": "T53",
+     "robot": "R5",
+     "start": 65
+    },
+    {
+     "task": "T54",
+     "robot": "R2",
+     "start": 69
+    },
+    {
+     "task": "T55",
+     "robot": "R1",
+     "start": 72
+    },
+    {
+     "task": "T56",
+     "robot": "R4",
+     "start": 72
+    },
+    {
+     "task": "T57",
+     "robot": "R5",
+     "start": 75
+    },
+    {
+     "task": "T58",
+     "robot": "R4",
+     "start": 75
+    },
+    {
+     "task": "T59",
+     "robot": "R5",
+     "start": 77
+    },
+    {
+     "task": "T60",
+     "robot": "R4",
+     "start": 79
+    }
+   ],
+   "results": [
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=2",
+     "blocking_facts": [],
+     "fact": "e1",
+     "t": 0
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=19",
+     "blocking_facts": [],
+     "fact": "e24",
+     "t": 16
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=38",
+     "blocking_facts": [],
+     "fact": "e56",
+     "t": 33
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=12",
+     "blocking_facts": [],
+     "fact": "e17",
+     "t": 10
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=4",
+     "blocking_facts": [],
+     "fact": "e2",
+     "t": 0
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=6",
+     "blocking_facts": [],
+     "fact": "e3",
+     "t": 0
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=52",
+     "blocking_facts": [],
+     "fact": "e77",
+     "t": 47
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=17",
+     "blocking_facts": [],
+     "fact": "e20",
+     "t": 12
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=6",
+     "blocking_facts": [],
+     "fact": "e7",
+     "t": 2
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=4",
+     "blocking_facts": [],
+     "fact": "e4",
+     "t": 0
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=26",
+     "blocking_facts": [],
+     "fact": "e29",
+     "t": 19
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=13",
+     "blocking_facts": [],
+     "fact": "e11",
+     "t": 4
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=24",
+     "blocking_facts": [],
+     "fact": "e30",
+     "t": 19
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=44",
+     "blocking_facts": [],
+     "fact": "e61",
+     "t": 38
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=27",
+     "blocking_facts": [],
+     "fact": "e39",
+     "t": 25
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=49",
+     "blocking_facts": [],
+     "fact": "e75",
+     "t": 44
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=12",
+     "blocking_facts": [],
+     "fact": "e15",
+     "t": 6
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=57",
+     "blocking_facts": [],
+     "fact": "e84",
+     "t": 52
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=20",
+     "blocking_facts": [],
+     "fact": "e27",
+     "t": 17
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=42",
+     "blocking_facts": [],
+     "fact": "e64",
+     "t": 39
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=10",
+     "blocking_facts": [],
+     "fact": "e12",
+     "t": 4
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=28",
+     "blocking_facts": [],
+     "fact": "e43",
+     "t": 26
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=33",
+     "blocking_facts": [],
+     "fact": "e40",
+     "t": 25
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=26",
+     "blocking_facts": [],
+     "fact": "e36",
+     "t": 24
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=63",
+     "blocking_facts": [],
+     "fact": "e89",
+     "t": 56
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=30",
+     "blocking_facts": [],
+     "fact": "e49",
+     "t": 28
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=56",
+     "blocking_facts": [],
+     "fact": "e81",
+     "t": 49
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=16",
+     "blocking_facts": [],
+     "fact": "e21",
+     "t": 12
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=60",
+     "blocking_facts": [],
+     "fact": "e92",
+     "t": 57
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=25",
+     "blocking_facts": [],
+     "fact": "e33",
+     "t": 20
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=44",
+     "blocking_facts": [],
+     "fact": "e70",
+     "t": 42
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=28",
+     "blocking_facts": [],
+     "fact": "e44",
+     "t": 26
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=30",
+     "blocking_facts": [],
+     "fact": "e50",
+     "t": 28
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=3",
+     "blocking_facts": [],
+     "fact": "e5",
+     "t": 0
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=36",
+     "blocking_facts": [],
+     "fact": "e53",
+     "t": 32
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=39",
+     "blocking_facts": [],
+     "fact": "e59",
+     "t": 36
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=20",
+     "blocking_facts": [],
+     "fact": "e25",
+     "t": 16
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=43",
+     "blocking_facts": [],
+     "fact": "e68",
+     "t": 41
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=53",
+     "blocking_facts": [],
+     "fact": "e78",
+     "t": 47
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=25",
+     "blocking_facts": [],
+     "fact": "e34",
+     "t": 20
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=40",
+     "blocking_facts": [],
+     "fact": "e65",
+     "t": 39
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=39",
+     "blocking_facts": [],
+     "fact": "e57",
+     "t": 33
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=33",
+     "blocking_facts": [],
+     "fact": "e46",
+     "t": 27
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=47",
+     "blocking_facts": [],
+     "fact": "e72",
+     "t": 43
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=48",
+     "blocking_facts": [],
+     "fact": "e66",
+     "t": 39
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=85",
+     "blocking_facts": [],
+     "fact": "e118",
+     "t": 80
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=54",
+     "blocking_facts": [],
+     "fact": "e82",
+     "t": 51
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=59",
+     "blocking_facts": [],
+     "fact": "e87",
+     "t": 54
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=59",
+     "blocking_facts": [],
+     "fact": "e90",
+     "t": 56
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=65",
+     "blocking_facts": [],
+     "fact": "e95",
+     "t": 59
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=65",
+     "blocking_facts": [],
+     "fact": "e96",
+     "t": 59
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=70",
+     "blocking_facts": [],
+     "fact": "e101",
+     "t": 65
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=69",
+     "blocking_facts": [],
+     "fact": "e102",
+     "t": 65
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=72",
+     "blocking_facts": [],
+     "fact": "e104",
+     "t": 69
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=74",
+     "blocking_facts": [],
+     "fact": "e107",
+     "t": 72
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=75",
+     "blocking_facts": [],
+     "fact": "e108",
+     "t": 72
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=77",
+     "blocking_facts": [],
+     "fact": "e111",
+     "t": 75
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=79",
+     "blocking_facts": [],
+     "fact": "e112",
+     "t": 75
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=80",
+     "blocking_facts": [],
+     "fact": "e114",
+     "t": 77
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=86",
+     "blocking_facts": [],
+     "fact": "e116",
+     "t": 79
+    }
+   ],
+   "env_events": [
+    {
+     "id": "e0",
+     "t": 0,
+     "type": "initial_state",
+     "robots": {
+      "R1": "Fixture",
+      "R2": "Bench2",
+      "R3": "Bench1",
+      "R4": "Bench2",
+      "R5": "Bench1"
+     }
+    },
+    {
+     "id": "e1",
+     "t": 0,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T1",
+     "zone": "Bench1",
+     "tool": null,
+     "expected_end": 2
+    },
+    {
+     "id": "e2",
+     "t": 0,
+     "type": "task_started",
+     "robot": "R3",
+     "task": "T5",
+     "zone": "Bench1",
+     "tool": null,
+     "expected_end": 4
+    },
+    {
+     "id": "e3",
+     "t": 0,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T6",
+     "zone": "Bench2",
+     "tool": "Press",
+     "expected_end": 6
+    },
+    {
+     "id": "e4",
+     "t": 0,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T10",
+     "zone": "Bench2",
+     "tool": null,
+     "expected_end": 4
+    },
+    {
+     "id": "e5",
+     "t": 0,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T34",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 3
+    },
+    {
+     "id": "e6",
+     "t": 2,
+     "type": "task_finished",
+     "task": "T1",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e7",
+     "t": 2,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T9",
+     "zone": "Bench1",
+     "tool": null,
+     "expected_end": 6
+    },
+    {
+     "id": "e8",
+     "t": 3,
+     "type": "task_finished",
+     "task": "T34",
+     "robot": "R1",
+     "released_tool": null
+    },
+    {
+     "id": "e9",
+     "t": 4,
+     "type": "task_finished",
+     "task": "T10",
+     "robot": "R2",
+     "released_tool": null
+    },
+    {
+     "id": "e10",
+     "t": 4,
+     "type": "task_finished",
+     "task": "T5",
+     "robot": "R3",
+     "released_tool": null
+    },
+    {
+     "id": "e11",
+     "t": 4,
+     "type": "task_started",
+     "robot": "R3",
+     "task": "T12",
+     "zone": "Bench1",
+     "tool": null,
+     "expected_end": 13
+    },
+    {
+     "id": "e12",
+     "t": 4,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T21",
+     "zone": "Bench2",
+     "tool": null,
+     "expected_end": 10
+    },
+    {
+     "id": "e13",
+     "t": 6,
+     "type": "task_finished",
+     "task": "T6",
+     "robot": "R4",
+     "released_tool": "Press"
+    },
+    {
+     "id": "e14",
+     "t": 6,
+     "type": "task_finished",
+     "task": "T9",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e15",
+     "t": 6,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T17",
+     "zone": "Bench2",
+     "tool": null,
+     "expected_end": 12
+    },
+    {
+     "id": "e16",
+     "t": 10,
+     "type": "task_finished",
+     "task": "T21",
+     "robot": "R2",
+     "released_tool": null
+    },
+    {
+     "id": "e17",
+     "t": 10,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T4",
+     "zone": "Bench2",
+     "tool": null,
+     "expected_end": 12
+    },
+    {
+     "id": "e18",
+     "t": 12,
+     "type": "task_finished",
+     "task": "T17",
+     "robot": "R4",
+     "released_tool": null
+    },
+    {
+     "id": "e19",
+     "t": 12,
+     "type": "task_finished",
+     "task": "T4",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e20",
+     "t": 12,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T8",
+     "zone": "Bench2",
+     "tool": null,
+     "expected_end": 17
+    },
+    {
+     "id": "e21",
+     "t": 12,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T28",
+     "zone": "Bench2",
+     "tool": "Screwdriver",
+     "expected_end": 16
+    },
+    {
+     "id": "e22",
+     "t": 13,
+     "type": "task_finished",
+     "task": "T12",
+     "robot": "R3",
+     "released_tool": null
+    },
+    {
+     "id": "e23",
+     "t": 16,
+     "type": "task_finished",
+     "task": "T28",
+     "robot": "R2",
+     "released_tool": "Screwdriver"
+    },
+    {
+     "id": "e24",
+     "t": 16,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T2",
+     "zone": "Bench2",
+     "tool": null,
+     "expected_end": 19
+    },
+    {
+     "id": "e25",
+     "t": 16,
+     "type": "task_started",
+     "robot": "R3",
+     "task": "T37",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 20
+    },
+    {
+     "id": "e26",
+     "t": 17,
+     "type": "task_finished",
+     "task": "T8",
+     "robot": "R4",
+     "released_tool": null
+    },
+    {
+     "id": "e27",
+     "t": 17,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T19",
+     "zone": "Bench2",
+     "tool": null,
+     "expected_end": 20
+    },
+    {
+     "id": "e28",
+     "t": 19,
+     "type": "task_finished",
+     "task": "T2",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e29",
+     "t": 19,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T11",
+     "zone": "Bench1",
+     "tool": null,
+     "expected_end": 26
+    },
+    {
+     "id": "e30",
+     "t": 19,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T13",
+     "zone": "Bench2",
+     "tool": "Press",
+     "expected_end": 24
+    },
+    {
+     "id": "e31",
+     "t": 20,
+     "type": "task_finished",
+     "task": "T19",
+     "robot": "R2",
+     "released_tool": null
+    },
+    {
+     "id": "e32",
+     "t": 20,
+     "type": "task_finished",
+     "task": "T37",
+     "robot": "R3",
+     "released_tool": null
+    },
+    {
+     "id": "e33",
+     "t": 20,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T30",
+     "zone": "Bench2",
+     "tool": "Screwdriver",
+     "expected_end": 25
+    },
+    {
+     "id": "e34",
+     "t": 20,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T40",
+     "zone": "Fixture",
+     "tool": "Torque wrench",
+     "expected_end": 25
+    },
+    {
+     "id": "e35",
+     "t": 24,
+     "type": "task_finished",
+     "task": "T13",
+     "robot": "R5",
+     "released_tool": "Press"
+    },
+    {
+     "id": "e36",
+     "t": 24,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T24",
+     "zone": "Bench2",
+     "tool": null,
+     "expected_end": 26
+    },
+    {
+     "id": "e37",
+     "t": 25,
+     "type": "task_finished",
+     "task": "T30",
+     "robot": "R2",
+     "released_tool": "Screwdriver"
+    },
+    {
+     "id": "e38",
+     "t": 25,
+     "type": "task_finished",
+     "task": "T40",
+     "robot": "R1",
+     "released_tool": "Torque wrench"
+    },
+    {
+     "id": "e39",
+     "t": 25,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T15",
+     "zone": "Bench2",
+     "tool": null,
+     "expected_end": 27
+    },
+    {
+     "id": "e40",
+     "t": 25,
+     "type": "task_started",
+     "robot": "R3",
+     "task": "T23",
+     "zone": "Bench1",
+     "tool": "Screwdriver",
+     "expected_end": 33
+    },
+    {
+     "id": "e41",
+     "t": 26,
+     "type": "task_finished",
+     "task": "T11",
+     "robot": "R4",
+     "released_tool": null
+    },
+    {
+     "id": "e42",
+     "t": 26,
+     "type": "task_finished",
+     "task": "T24",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e43",
+     "t": 26,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T22",
+     "zone": "Bench1",
+     "tool": null,
+     "expected_end": 28
+    },
+    {
+     "id": "e44",
+     "t": 26,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T32",
+     "zone": "Bench2",
+     "tool": null,
+     "expected_end": 28
+    },
+    {
+     "id": "e45",
+     "t": 27,
+     "type": "task_finished",
+     "task": "T15",
+     "robot": "R2",
+     "released_tool": null
+    },
+    {
+     "id": "e46",
+     "t": 27,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T43",
+     "zone": "Fixture",
+     "tool": "Press",
+     "expected_end": 33
+    },
+    {
+     "id": "e47",
+     "t": 28,
+     "type": "task_finished",
+     "task": "T22",
+     "robot": "R4",
+     "released_tool": null
+    },
+    {
+     "id": "e48",
+     "t": 28,
+     "type": "task_finished",
+     "task": "T32",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e49",
+     "t": 28,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T26",
+     "zone": "Bench2",
+     "tool": null,
+     "expected_end": 30
+    },
+    {
+     "id": "e50",
+     "t": 28,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T33",
+     "zone": "Bench1",
+     "tool": null,
+     "expected_end": 30
+    },
+    {
+     "id": "e51",
+     "t": 30,
+     "type": "task_finished",
+     "task": "T26",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e52",
+     "t": 30,
+     "type": "task_finished",
+     "task": "T33",
+     "robot": "R4",
+     "released_tool": null
+    },
+    {
+     "id": "e53",
+     "t": 32,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T35",
+     "zone": "Fixture",
+     "tool": "Torque wrench",
+     "expected_end": 36
+    },
+    {
+     "id": "e54",
+     "t": 33,
+     "type": "task_finished",
+     "task": "T23",
+     "robot": "R3",
+     "released_tool": "Screwdriver"
+    },
+    {
+     "id": "e55",
+     "t": 33,
+     "type": "task_finished",
+     "task": "T43",
+     "robot": "R2",
+     "released_tool": "Press"
+    },
+    {
+     "id": "e56",
+     "t": 33,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T3",
+     "zone": "Bench1",
+     "tool": "Screwdriver",
+     "expected_end": 38
+    },
+    {
+     "id": "e57",
+     "t": 33,
+     "type": "task_started",
+     "robot": "R3",
+     "task": "T42",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 39
+    },
+    {
+     "id": "e58",
+     "t": 36,
+     "type": "task_finished",
+     "task": "T35",
+     "robot": "R1",
+     "released_tool": "Torque wrench"
+    },
+    {
+     "id": "e59",
+     "t": 36,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T36",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 39
+    },
+    {
+     "id": "e60",
+     "t": 38,
+     "type": "task_finished",
+     "task": "T3",
+     "robot": "R4",
+     "released_tool": "Screwdriver"
+    },
+    {
+     "id": "e61",
+     "t": 38,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T14",
+     "zone": "Bench1",
+     "tool": "Press",
+     "expected_end": 44
+    },
+    {
+     "id": "e62",
+     "t": 39,
+     "type": "task_finished",
+     "task": "T36",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e63",
+     "t": 39,
+     "type": "task_finished",
+     "task": "T42",
+     "robot": "R3",
+     "released_tool": null
+    },
+    {
+     "id": "e64",
+     "t": 39,
+     "type": "task_started",
+     "robot": "R3",
+     "task": "T20",
+     "zone": "Bench1",
+     "tool": "Screwdriver",
+     "expected_end": 42
+    },
+    {
+     "id": "e65",
+     "t": 39,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T41",
+     "zone": "Fixture",
+     "tool": "Torque wrench",
+     "expected_end": 40
+    },
+    {
+     "id": "e66",
+     "t": 39,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T45",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 48
+    },
+    {
+     "id": "e67",
+     "t": 40,
+     "type": "task_finished",
+     "task": "T41",
+     "robot": "R5",
+     "released_tool": "Torque wrench"
+    },
+    {
+     "id": "e68",
+     "t": 41,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T38",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 43
+    },
+    {
+     "id": "e69",
+     "t": 42,
+     "type": "task_finished",
+     "task": "T20",
+     "robot": "R3",
+     "released_tool": "Screwdriver"
+    },
+    {
+     "id": "e70",
+     "t": 42,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T31",
+     "zone": "Bench1",
+     "tool": null,
+     "expected_end": 44
+    },
+    {
+     "id": "e71",
+     "t": 43,
+     "type": "task_finished",
+     "task": "T38",
+     "robot": "R1",
+     "released_tool": null
+    },
+    {
+     "id": "e72",
+     "t": 43,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T44",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 47
+    },
+    {
+     "id": "e73",
+     "t": 44,
+     "type": "task_finished",
+     "task": "T14",
+     "robot": "R4",
+     "released_tool": "Press"
+    },
+    {
+     "id": "e74",
+     "t": 44,
+     "type": "task_finished",
+     "task": "T31",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e75",
+     "t": 44,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T16",
+     "zone": "Bench1",
+     "tool": null,
+     "expected_end": 49
+    },
+    {
+     "id": "e76",
+     "t": 47,
+     "type": "task_finished",
+     "task": "T44",
+     "robot": "R1",
+     "released_tool": null
+    },
+    {
+     "id": "e77",
+     "t": 47,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T7",
+     "zone": "Bench1",
+     "tool": "Screwdriver",
+     "expected_end": 52
+    },
+    {
+     "id": "e78",
+     "t": 47,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T39",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 53
+    },
+    {
+     "id": "e79",
+     "t": 48,
+     "type": "task_finished",
+     "task": "T45",
+     "robot": "R2",
+     "released_tool": null
+    },
+    {
+     "id": "e80",
+     "t": 49,
+     "type": "task_finished",
+     "task": "T16",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e81",
+     "t": 49,
+     "type": "task_started",
+     "robot": "R3",
+     "task": "T27",
+     "zone": "Bench1",
+     "tool": "Press",
+     "expected_end": 56
+    },
+    {
+     "id": "e82",
+     "t": 51,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T47",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 54
+    },
+    {
+     "id": "e83",
+     "t": 52,
+     "type": "task_finished",
+     "task": "T7",
+     "robot": "R4",
+     "released_tool": "Screwdriver"
+    },
+    {
+     "id": "e84",
+     "t": 52,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T18",
+     "zone": "Bench1",
+     "tool": null,
+     "expected_end": 57
+    },
+    {
+     "id": "e85",
+     "t": 53,
+     "type": "task_finished",
+     "task": "T39",
+     "robot": "R1",
+     "released_tool": null
+    },
+    {
+     "id": "e86",
+     "t": 54,
+     "type": "task_finished",
+     "task": "T47",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e87",
+     "t": 54,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T48",
+     "zone": "Fixture",
+     "tool": "Torque wrench",
+     "expected_end": 59
+    },
+    {
+     "id": "e88",
+     "t": 56,
+     "type": "task_finished",
+     "task": "T27",
+     "robot": "R3",
+     "released_tool": "Press"
+    },
+    {
+     "id": "e89",
+     "t": 56,
+     "type": "task_started",
+     "robot": "R3",
+     "task": "T25",
+     "zone": "Bench1",
+     "tool": null,
+     "expected_end": 63
+    },
+    {
+     "id": "e90",
+     "t": 56,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T49",
+     "zone": "Fixture",
+     "tool": "Screwdriver",
+     "expected_end": 59
+    },
+    {
+     "id": "e91",
+     "t": 57,
+     "type": "task_finished",
+     "task": "T18",
+     "robot": "R4",
+     "released_tool": null
+    },
+    {
+     "id": "e92",
+     "t": 57,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T29",
+     "zone": "Bench1",
+     "tool": "Press",
+     "expected_end": 60
+    },
+    {
+     "id": "e93",
+     "t": 59,
+     "type": "task_finished",
+     "task": "T48",
+     "robot": "R1",
+     "released_tool": "Torque wrench"
+    },
+    {
+     "id": "e94",
+     "t": 59,
+     "type": "task_finished",
+     "task": "T49",
+     "robot": "R5",
+     "released_tool": "Screwdriver"
+    },
+    {
+     "id": "e95",
+     "t": 59,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T50",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 65
+    },
+    {
+     "id": "e96",
+     "t": 59,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T51",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 65
+    },
+    {
+     "id": "e97",
+     "t": 60,
+     "type": "task_finished",
+     "task": "T29",
+     "robot": "R4",
+     "released_tool": "Press"
+    },
+    {
+     "id": "e98",
+     "t": 63,
+     "type": "task_finished",
+     "task": "T25",
+     "robot": "R3",
+     "released_tool": null
+    },
+    {
+     "id": "e99",
+     "t": 65,
+     "type": "task_finished",
+     "task": "T50",
+     "robot": "R1",
+     "released_tool": null
+    },
+    {
+     "id": "e100",
+     "t": 65,
+     "type": "task_finished",
+     "task": "T51",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e101",
+     "t": 65,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T52",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 70
+    },
+    {
+     "id": "e102",
+     "t": 65,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T53",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 69
+    },
+    {
+     "id": "e103",
+     "t": 69,
+     "type": "task_finished",
+     "task": "T53",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e104",
+     "t": 69,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T54",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 72
+    },
+    {
+     "id": "e105",
+     "t": 70,
+     "type": "task_finished",
+     "task": "T52",
+     "robot": "R1",
+     "released_tool": null
+    },
+    {
+     "id": "e106",
+     "t": 72,
+     "type": "task_finished",
+     "task": "T54",
+     "robot": "R2",
+     "released_tool": null
+    },
+    {
+     "id": "e107",
+     "t": 72,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T55",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 74
+    },
+    {
+     "id": "e108",
+     "t": 72,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T56",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 75
+    },
+    {
+     "id": "e109",
+     "t": 74,
+     "type": "task_finished",
+     "task": "T55",
+     "robot": "R1",
+     "released_tool": null
+    },
+    {
+     "id": "e110",
+     "t": 75,
+     "type": "task_finished",
+     "task": "T56",
+     "robot": "R4",
+     "released_tool": null
+    },
+    {
+     "id": "e111",
+     "t": 75,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T57",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 77
+    },
+    {
+     "id": "e112",
+     "t": 75,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T58",
+     "zone": "Fixture",
+     "tool": "Press",
+     "expected_end": 79
+    },
+    {
+     "id": "e113",
+     "t": 77,
+     "type": "task_finished",
+     "task": "T57",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e114",
+     "t": 77,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T59",
+     "zone": "Fixture",
+     "tool": "Screwdriver",
+     "expected_end": 80
+    },
+    {
+     "id": "e115",
+     "t": 79,
+     "type": "task_finished",
+     "task": "T58",
+     "robot": "R4",
+     "released_tool": "Press"
+    },
+    {
+     "id": "e116",
+     "t": 79,
+     "type": "task_started",
+     "robot": "R4",
+     "task": "T60",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 86
+    },
+    {
+     "id": "e117",
+     "t": 80,
+     "type": "task_finished",
+     "task": "T59",
+     "robot": "R5",
+     "released_tool": "Screwdriver"
+    },
+    {
+     "id": "e118",
+     "t": 80,
+     "type": "task_started",
+     "robot": "R5",
+     "task": "T46",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 85
+    },
+    {
+     "id": "e119",
+     "t": 85,
+     "type": "task_finished",
+     "task": "T46",
+     "robot": "R5",
+     "released_tool": null
+    },
+    {
+     "id": "e120",
+     "t": 86,
+     "type": "task_finished",
+     "task": "T60",
+     "robot": "R4",
+     "released_tool": null
+    }
+   ],
+   "checkpoints": [
+    {
+     "t": 0,
+     "state_sha256": "50513f2d5c6cb7dd9587fa838562efd2bef553c2fa397e6d4486376395291703"
+    },
+    {
+     "t": 2,
+     "state_sha256": "c2fdd3652c43c04ef050cdc4871abfbd8ff5dbb9a32207eec03b6d24fabead39"
+    },
+    {
+     "t": 4,
+     "state_sha256": "3e2aed22fdaf8ef4f6c77ebfe2fad2ffe1f38fe458812def2f4790bc4de962d8"
+    },
+    {
+     "t": 6,
+     "state_sha256": "b0362a6c3b0bfbd402dd68cb1b9e61fcf9d72250c5d2d8251c3b4ee7078899d9"
+    },
+    {
+     "t": 10,
+     "state_sha256": "9e764432385afd57f047482816bd89c5e56fffc93aeb32380982eb3e9a058943"
+    },
+    {
+     "t": 12,
+     "state_sha256": "c43e7516f61ba01144eb057279d638430cc8cd616ea69ef7e2ecab6161014a73"
+    },
+    {
+     "t": 16,
+     "state_sha256": "2eb17a0f7dccdac136249300b274f1df39640ffae46d8de3066920e7a7bd584f"
+    },
+    {
+     "t": 17,
+     "state_sha256": "dd7378519849a198fa3ff5f955b9fa2d1303b79e18d7789773abbc237e03c6be"
+    },
+    {
+     "t": 19,
+     "state_sha256": "d38ab0c896f0e9227fc58947f4accd18c00765fa5f3ddca418b345c5a7e45fcb"
+    },
+    {
+     "t": 20,
+     "state_sha256": "98c7e83631e6e66b21de52c2b8aec6c0342a0c1b697af3a7a3788cb71225e673"
+    },
+    {
+     "t": 24,
+     "state_sha256": "0fea530a4e141f31db65aea6458e0c5a9af30fdd3c5316173c153119cee6b5ac"
+    },
+    {
+     "t": 25,
+     "state_sha256": "84ea57379ba3dc59ad94653fc2460573b1913229cbc36d58e14c7868e5ed2f2a"
+    },
+    {
+     "t": 26,
+     "state_sha256": "695c3780bbd88282212a00ee6a551b5bfb76da1c13c72bf9ad54a8239fafaf7c"
+    },
+    {
+     "t": 27,
+     "state_sha256": "1639dd9757072fefb1ac24112487d8fcfe68d5874d3a6c1f8ba6e45d512e9670"
+    },
+    {
+     "t": 28,
+     "state_sha256": "ead3bdb5049005514aaa8bc79c3ac1f8800a8c8f9c836b2af9514c27735f25e1"
+    },
+    {
+     "t": 32,
+     "state_sha256": "8c6816c16ef98b3b397aac4dfd388fe382fa7661c690bbca74f63a7ac01c7ede"
+    },
+    {
+     "t": 33,
+     "state_sha256": "524c1729ca57feeccd22c79a4efe9ec084837dab747ecf64fcd6f87fa601d48d"
+    },
+    {
+     "t": 36,
+     "state_sha256": "3f434cdaab9371e8338568d0ebe56b7aaf4ebee228885879f50499fd14338d09"
+    },
+    {
+     "t": 38,
+     "state_sha256": "c478bb55bcc772177943368b2e66170442abce0b568a59f42034db6fde947938"
+    },
+    {
+     "t": 39,
+     "state_sha256": "f8c9184381970405393729ffe985fafb18139275a073091783962125f0a17cad"
+    },
+    {
+     "t": 41,
+     "state_sha256": "8650424db1651bb66d36ac2c73bd252cdd0dca60393f78f52fdb159627afbe81"
+    },
+    {
+     "t": 42,
+     "state_sha256": "09621c4001a868226b87061e1592fd1ea08a83df0879b6bda74ee172f5905735"
+    },
+    {
+     "t": 43,
+     "state_sha256": "25b219933f6571eb08ac2e711a8e7f322b3fa4812b1d3e1bbfd343d23d72951a"
+    },
+    {
+     "t": 44,
+     "state_sha256": "4f6cf1fdb8cff60e5b356f171d2e7bf57787ccf2b89591eec839c77899ddd871"
+    },
+    {
+     "t": 47,
+     "state_sha256": "c85a4bb8fed0ae5e2c18126d7dd5af2afd72b68fd1171a0b1d98a840e96babb2"
+    },
+    {
+     "t": 49,
+     "state_sha256": "d2251ced3e2c1aed2300f93c369452092f967ab6a7b1c89c89d9d32e08ddfd03"
+    },
+    {
+     "t": 51,
+     "state_sha256": "d195c51b3f0af6f25472b24ccd57f98e526baa14b10f40ecc76ba566edcb1f29"
+    },
+    {
+     "t": 52,
+     "state_sha256": "40d7d9222f4878cb03b7b532b4d9df93fd56369ac0e42ba9168a7e021cefcf2d"
+    },
+    {
+     "t": 54,
+     "state_sha256": "d8a594a2e6d57ff689cc5b494a7f3d75c27ce5c7401c5640872ecf2260a7cf04"
+    },
+    {
+     "t": 56,
+     "state_sha256": "1a8e1b840e9fcd28496f2d607ffbd53c2396d79412ba491ad908fa5f62147191"
+    },
+    {
+     "t": 57,
+     "state_sha256": "781db7f4358546f2b00b63b3e50864813f7f1177d7aa5c3a4cd6521f0e87a82d"
+    },
+    {
+     "t": 59,
+     "state_sha256": "cd704d17b2a385dc1c9e126a02117c23dbec95a1ed846219a8d9fb061b72f998"
+    },
+    {
+     "t": 65,
+     "state_sha256": "7a60650451fbef8778fefabb593c19ca7601b9b021d14215a6377df3948cc545"
+    },
+    {
+     "t": 69,
+     "state_sha256": "294bfdc53606065dfe937c7fffc9b1deb855573228efcc3fbcc115593dc2e079"
+    },
+    {
+     "t": 72,
+     "state_sha256": "b64ab573b85f3023dec0342ad4d8196e9eca1106d288e253eb0432ccc2b23bbd"
+    },
+    {
+     "t": 75,
+     "state_sha256": "947afa29fac3c7990a323fa63e25fe9343e2137bb85b5a2bbcc56aee76e91d50"
+    },
+    {
+     "t": 77,
+     "state_sha256": "0d6589dfb4adfcc5a84d9d31cd25d975faf08782f3e1084e136701b59111ae3f"
+    },
+    {
+     "t": 79,
+     "state_sha256": "f18c86a463309512e5ef85bf36e97cc8016e41d8efe4f7c804612b9b0b896d58"
+    },
+    {
+     "t": 80,
+     "state_sha256": "07f353658efc965574ef1e3d5e0572133567da53834b10a5a1bcd36200ab7e40"
+    },
+    {
+     "t": 86,
+     "state_sha256": "ac64fffd49b490c15b80baa977a7090c74d512ce3a8b779b0ecc5d8d9c221879"
+    }
+   ],
+   "state_after_sha256": "ac64fffd49b490c15b80baa977a7090c74d512ce3a8b779b0ecc5d8d9c221879"
+  }
+ ],
+ "claims": {
+  "infeasible": false,
+  "makespan": 86,
+  "verified": false
+ },
+ "final": {
+  "schedule": [
+   {
+    "task": "T1",
+    "robot": "R5",
+    "start": 0,
+    "end": 2,
+    "status": "done"
+   },
+   {
+    "task": "T5",
+    "robot": "R3",
+    "start": 0,
+    "end": 4,
+    "status": "done"
+   },
+   {
+    "task": "T6",
+    "robot": "R4",
+    "start": 0,
+    "end": 6,
+    "status": "done"
+   },
+   {
+    "task": "T10",
+    "robot": "R2",
+    "start": 0,
+    "end": 4,
+    "status": "done"
+   },
+   {
+    "task": "T34",
+    "robot": "R1",
+    "start": 0,
+    "end": 3,
+    "status": "done"
+   },
+   {
+    "task": "T9",
+    "robot": "R5",
+    "start": 2,
+    "end": 6,
+    "status": "done"
+   },
+   {
+    "task": "T12",
+    "robot": "R3",
+    "start": 4,
+    "end": 13,
+    "status": "done"
+   },
+   {
+    "task": "T21",
+    "robot": "R2",
+    "start": 4,
+    "end": 10,
+    "status": "done"
+   },
+   {
+    "task": "T17",
+    "robot": "R4",
+    "start": 6,
+    "end": 12,
+    "status": "done"
+   },
+   {
+    "task": "T4",
+    "robot": "R5",
+    "start": 10,
+    "end": 12,
+    "status": "done"
+   },
+   {
+    "task": "T8",
+    "robot": "R4",
+    "start": 12,
+    "end": 17,
+    "status": "done"
+   },
+   {
+    "task": "T28",
+    "robot": "R2",
+    "start": 12,
+    "end": 16,
+    "status": "done"
+   },
+   {
+    "task": "T2",
+    "robot": "R5",
+    "start": 16,
+    "end": 19,
+    "status": "done"
+   },
+   {
+    "task": "T37",
+    "robot": "R3",
+    "start": 16,
+    "end": 20,
+    "status": "done"
+   },
+   {
+    "task": "T19",
+    "robot": "R2",
+    "start": 17,
+    "end": 20,
+    "status": "done"
+   },
+   {
+    "task": "T11",
+    "robot": "R4",
+    "start": 19,
+    "end": 26,
+    "status": "done"
+   },
+   {
+    "task": "T13",
+    "robot": "R5",
+    "start": 19,
+    "end": 24,
+    "status": "done"
+   },
+   {
+    "task": "T30",
+    "robot": "R2",
+    "start": 20,
+    "end": 25,
+    "status": "done"
+   },
+   {
+    "task": "T40",
+    "robot": "R1",
+    "start": 20,
+    "end": 25,
+    "status": "done"
+   },
+   {
+    "task": "T24",
+    "robot": "R5",
+    "start": 24,
+    "end": 26,
+    "status": "done"
+   },
+   {
+    "task": "T15",
+    "robot": "R2",
+    "start": 25,
+    "end": 27,
+    "status": "done"
+   },
+   {
+    "task": "T23",
+    "robot": "R3",
+    "start": 25,
+    "end": 33,
+    "status": "done"
+   },
+   {
+    "task": "T22",
+    "robot": "R4",
+    "start": 26,
+    "end": 28,
+    "status": "done"
+   },
+   {
+    "task": "T32",
+    "robot": "R5",
+    "start": 26,
+    "end": 28,
+    "status": "done"
+   },
+   {
+    "task": "T43",
+    "robot": "R2",
+    "start": 27,
+    "end": 33,
+    "status": "done"
+   },
+   {
+    "task": "T26",
+    "robot": "R5",
+    "start": 28,
+    "end": 30,
+    "status": "done"
+   },
+   {
+    "task": "T33",
+    "robot": "R4",
+    "start": 28,
+    "end": 30,
+    "status": "done"
+   },
+   {
+    "task": "T35",
+    "robot": "R1",
+    "start": 32,
+    "end": 36,
+    "status": "done"
+   },
+   {
+    "task": "T3",
+    "robot": "R4",
+    "start": 33,
+    "end": 38,
+    "status": "done"
+   },
+   {
+    "task": "T42",
+    "robot": "R3",
+    "start": 33,
+    "end": 39,
+    "status": "done"
+   },
+   {
+    "task": "T36",
+    "robot": "R5",
+    "start": 36,
+    "end": 39,
+    "status": "done"
+   },
+   {
+    "task": "T14",
+    "robot": "R4",
+    "start": 38,
+    "end": 44,
+    "status": "done"
+   },
+   {
+    "task": "T20",
+    "robot": "R3",
+    "start": 39,
+    "end": 42,
+    "status": "done"
+   },
+   {
+    "task": "T41",
+    "robot": "R5",
+    "start": 39,
+    "end": 40,
+    "status": "done"
+   },
+   {
+    "task": "T45",
+    "robot": "R2",
+    "start": 39,
+    "end": 48,
+    "status": "done"
+   },
+   {
+    "task": "T38",
+    "robot": "R1",
+    "start": 41,
+    "end": 43,
+    "status": "done"
+   },
+   {
+    "task": "T31",
+    "robot": "R5",
+    "start": 42,
+    "end": 44,
+    "status": "done"
+   },
+   {
+    "task": "T44",
+    "robot": "R1",
+    "start": 43,
+    "end": 47,
+    "status": "done"
+   },
+   {
+    "task": "T16",
+    "robot": "R5",
+    "start": 44,
+    "end": 49,
+    "status": "done"
+   },
+   {
+    "task": "T7",
+    "robot": "R4",
+    "start": 47,
+    "end": 52,
+    "status": "done"
+   },
+   {
+    "task": "T39",
+    "robot": "R1",
+    "start": 47,
+    "end": 53,
+    "status": "done"
+   },
+   {
+    "task": "T27",
+    "robot": "R3",
+    "start": 49,
+    "end": 56,
+    "status": "done"
+   },
+   {
+    "task": "T47",
+    "robot": "R5",
+    "start": 51,
+    "end": 54,
+    "status": "done"
+   },
+   {
+    "task": "T18",
+    "robot": "R4",
+    "start": 52,
+    "end": 57,
+    "status": "done"
+   },
+   {
+    "task": "T48",
+    "robot": "R1",
+    "start": 54,
+    "end": 59,
+    "status": "done"
+   },
+   {
+    "task": "T25",
+    "robot": "R3",
+    "start": 56,
+    "end": 63,
+    "status": "done"
+   },
+   {
+    "task": "T49",
+    "robot": "R5",
+    "start": 56,
+    "end": 59,
+    "status": "done"
+   },
+   {
+    "task": "T29",
+    "robot": "R4",
+    "start": 57,
+    "end": 60,
+    "status": "done"
+   },
+   {
+    "task": "T50",
+    "robot": "R1",
+    "start": 59,
+    "end": 65,
+    "status": "done"
+   },
+   {
+    "task": "T51",
+    "robot": "R5",
+    "start": 59,
+    "end": 65,
+    "status": "done"
+   },
+   {
+    "task": "T52",
+    "robot": "R1",
+    "start": 65,
+    "end": 70,
+    "status": "done"
+   },
+   {
+    "task": "T53",
+    "robot": "R5",
+    "start": 65,
+    "end": 69,
+    "status": "done"
+   },
+   {
+    "task": "T54",
+    "robot": "R2",
+    "start": 69,
+    "end": 72,
+    "status": "done"
+   },
+   {
+    "task": "T55",
+    "robot": "R1",
+    "start": 72,
+    "end": 74,
+    "status": "done"
+   },
+   {
+    "task": "T56",
+    "robot": "R4",
+    "start": 72,
+    "end": 75,
+    "status": "done"
+   },
+   {
+    "task": "T57",
+    "robot": "R5",
+    "start": 75,
+    "end": 77,
+    "status": "done"
+   },
+   {
+    "task": "T58",
+    "robot": "R4",
+    "start": 75,
+    "end": 79,
+    "status": "done"
+   },
+   {
+    "task": "T59",
+    "robot": "R5",
+    "start": 77,
+    "end": 80,
+    "status": "done"
+   },
+   {
+    "task": "T60",
+    "robot": "R4",
+    "start": 79,
+    "end": 86,
+    "status": "done"
+   },
+   {
+    "task": "T46",
+    "robot": "R5",
+    "start": 80,
+    "end": 85,
+    "status": "done"
+   }
+  ],
+  "finished": true,
+  "t_end": 86
+ },
+ "tokens": {
+  "input": 3555,
+  "output": 58919
+ }
+}

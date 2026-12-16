@@ -1,0 +1,623 @@
+{
+  "name": "gen_t45_r4_s45000",
+  "description": "4 robots assemble a product. Sub-assemblies are built at Bench1, Bench2; final assembly happens at the Fixture.",
+  "params": {
+    "n_tasks": 45,
+    "n_robots": 4,
+    "n_benches": 2,
+    "n_tools": 3,
+    "tool_frac": 0.35,
+    "n_groups": 3,
+    "fixture_capacity": 2,
+    "travel_time": 2,
+    "n_mobile": 2,
+    "eligibility": 0.55,
+    "seed": 45000
+  },
+  "robots": {
+    "R1": {
+      "desc": "Fixed arm next to the Fixture. Reaches only the Fixture.",
+      "start_zone": "Fixture",
+      "travel_time": 0
+    },
+    "R2": {
+      "desc": "Fixed arm mounted between Bench2 and the Fixture; reaches both with no travel.",
+      "start_zone": "Bench2",
+      "travel_time": 0
+    },
+    "R3": {
+      "desc": "Mobile arm. Starts at Bench1. Moving between any two zones takes 2 time units, during which it can do nothing else.",
+      "start_zone": "Bench1",
+      "travel_time": 2
+    },
+    "R4": {
+      "desc": "Mobile arm. Starts at Bench2. Moving between any two zones takes 2 time units, during which it can do nothing else.",
+      "start_zone": "Bench2",
+      "travel_time": 2
+    }
+  },
+  "tools": [
+    "Press",
+    "Screwdriver",
+    "Torque wrench"
+  ],
+  "zones": {
+    "Fixture": {
+      "capacity": 2
+    },
+    "Bench1": {
+      "capacity": 2
+    },
+    "Bench2": {
+      "capacity": 2
+    }
+  },
+  "exclusive_groups": {
+    "Cavity1": {
+      "tasks": [
+        "T36",
+        "T42",
+        "T44",
+        "T45"
+      ],
+      "note": "Tasks T36, T42, T44, T45 all work in the same cramped cavity; no two of them may overlap in time."
+    },
+    "Cavity2": {
+      "tasks": [
+        "T32",
+        "T33",
+        "T37",
+        "T44"
+      ],
+      "note": "Tasks T32, T33, T37, T44 all work in the same cramped cavity; no two of them may overlap in time."
+    },
+    "Cavity3": {
+      "tasks": [
+        "T36",
+        "T40",
+        "T41"
+      ],
+      "note": "Tasks T36, T40, T41 all work in the same cramped cavity; no two of them may overlap in time."
+    }
+  },
+  "tasks": {
+    "T1": {
+      "desc": "Fasten spacer",
+      "zone": "Bench1",
+      "durations": {
+        "R3": 4
+      },
+      "tool": null,
+      "preds": []
+    },
+    "T2": {
+      "desc": "Mount board",
+      "zone": "Bench2",
+      "durations": {
+        "R2": 4,
+        "R3": 3
+      },
+      "tool": "Torque wrench",
+      "preds": []
+    },
+    "T3": {
+      "desc": "Torque spring",
+      "zone": "Bench1",
+      "durations": {
+        "R4": 9
+      },
+      "tool": "Press",
+      "preds": []
+    },
+    "T4": {
+      "desc": "Align sensor",
+      "zone": "Bench2",
+      "durations": {
+        "R4": 6
+      },
+      "tool": null,
+      "preds": []
+    },
+    "T5": {
+      "desc": "Route gasket",
+      "zone": "Bench1",
+      "durations": {
+        "R4": 6
+      },
+      "tool": "Screwdriver",
+      "preds": []
+    },
+    "T6": {
+      "desc": "Align washer",
+      "zone": "Bench2",
+      "durations": {
+        "R2": 2,
+        "R3": 2,
+        "R4": 2
+      },
+      "tool": "Press",
+      "preds": []
+    },
+    "T7": {
+      "desc": "Clip gear",
+      "zone": "Bench1",
+      "durations": {
+        "R4": 7
+      },
+      "tool": "Screwdriver",
+      "preds": []
+    },
+    "T8": {
+      "desc": "Clip gasket",
+      "zone": "Bench2",
+      "durations": {
+        "R2": 3,
+        "R3": 2
+      },
+      "tool": null,
+      "preds": []
+    },
+    "T9": {
+      "desc": "Press coupler",
+      "zone": "Bench1",
+      "durations": {
+        "R4": 4
+      },
+      "tool": null,
+      "preds": [
+        "T1"
+      ]
+    },
+    "T10": {
+      "desc": "Route bearing",
+      "zone": "Bench2",
+      "durations": {
+        "R2": 3,
+        "R3": 3
+      },
+      "tool": null,
+      "preds": [
+        "T2"
+      ]
+    },
+    "T11": {
+      "desc": "Seat board",
+      "zone": "Bench1",
+      "durations": {
+        "R3": 4,
+        "R4": 6
+      },
+      "tool": "Torque wrench",
+      "preds": [
+        "T3"
+      ]
+    },
+    "T12": {
+      "desc": "Lubricate bearing",
+      "zone": "Bench2",
+      "durations": {
+        "R3": 1,
+        "R4": 4
+      },
+      "tool": "Torque wrench",
+      "preds": [
+        "T4"
+      ]
+    },
+    "T13": {
+      "desc": "Clip sensor",
+      "zone": "Bench1",
+      "durations": {
+        "R3": 2
+      },
+      "tool": null,
+      "preds": [
+        "T4",
+        "T5"
+      ]
+    },
+    "T14": {
+      "desc": "Inspect pin",
+      "zone": "Bench2",
+      "durations": {
+        "R3": 3,
+        "R4": 4
+      },
+      "tool": null,
+      "preds": [
+        "T6",
+        "T13"
+      ]
+    },
+    "T15": {
+      "desc": "Glue housing",
+      "zone": "Bench1",
+      "durations": {
+        "R3": 1,
+        "R4": 6
+      },
+      "tool": null,
+      "preds": [
+        "T7"
+      ]
+    },
+    "T16": {
+      "desc": "Inspect spring",
+      "zone": "Bench2",
+      "durations": {
+        "R2": 4,
+        "R3": 3,
+        "R4": 6
+      },
+      "tool": "Press",
+      "preds": [
+        "T8"
+      ]
+    },
+    "T17": {
+      "desc": "Seat cover",
+      "zone": "Bench1",
+      "durations": {
+        "R3": 3,
+        "R4": 5
+      },
+      "tool": null,
+      "preds": [
+        "T9"
+      ]
+    },
+    "T18": {
+      "desc": "Insert coupler",
+      "zone": "Bench2",
+      "durations": {
+        "R2": 3,
+        "R4": 7
+      },
+      "tool": null,
+      "preds": [
+        "T10"
+      ]
+    },
+    "T19": {
+      "desc": "Clip housing",
+      "zone": "Bench1",
+      "durations": {
+        "R3": 3,
+        "R4": 4
+      },
+      "tool": null,
+      "preds": [
+        "T11"
+      ]
+    },
+    "T20": {
+      "desc": "Fasten bracket",
+      "zone": "Bench2",
+      "durations": {
+        "R2": 2,
+        "R3": 2
+      },
+      "tool": null,
+      "preds": [
+        "T12"
+      ]
+    },
+    "T21": {
+      "desc": "Align shaft",
+      "zone": "Bench1",
+      "durations": {
+        "R4": 8
+      },
+      "tool": "Screwdriver",
+      "preds": [
+        "T4",
+        "T13"
+      ]
+    },
+    "T22": {
+      "desc": "Lubricate board",
+      "zone": "Bench2",
+      "durations": {
+        "R2": 4,
+        "R4": 5
+      },
+      "tool": null,
+      "preds": [
+        "T14"
+      ]
+    },
+    "T23": {
+      "desc": "Inspect plate",
+      "zone": "Bench1",
+      "durations": {
+        "R3": 5
+      },
+      "tool": null,
+      "preds": [
+        "T15"
+      ]
+    },
+    "T24": {
+      "desc": "Lubricate spring",
+      "zone": "Bench2",
+      "durations": {
+        "R3": 2
+      },
+      "tool": "Press",
+      "preds": [
+        "T16"
+      ]
+    },
+    "T25": {
+      "desc": "Glue gasket",
+      "zone": "Bench1",
+      "durations": {
+        "R3": 4,
+        "R4": 8
+      },
+      "tool": "Torque wrench",
+      "preds": [
+        "T17"
+      ]
+    },
+    "T26": {
+      "desc": "Place base housing on fixture",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 3
+      },
+      "tool": null,
+      "preds": []
+    },
+    "T27": {
+      "desc": "Align board",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 2,
+        "R2": 3
+      },
+      "tool": "Screwdriver",
+      "preds": [
+        "T21",
+        "T26"
+      ]
+    },
+    "T28": {
+      "desc": "Align bracket",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 6,
+        "R3": 5
+      },
+      "tool": null,
+      "preds": [
+        "T26"
+      ]
+    },
+    "T29": {
+      "desc": "Align plate",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 3,
+        "R2": 2,
+        "R4": 4
+      },
+      "tool": "Torque wrench",
+      "preds": [
+        "T25",
+        "T26",
+        "T27"
+      ]
+    },
+    "T30": {
+      "desc": "Align spring",
+      "zone": "Fixture",
+      "durations": {
+        "R2": 3,
+        "R3": 5,
+        "R4": 8
+      },
+      "tool": null,
+      "preds": [
+        "T27",
+        "T29"
+      ]
+    },
+    "T31": {
+      "desc": "Clip washer",
+      "zone": "Fixture",
+      "durations": {
+        "R2": 1,
+        "R3": 1,
+        "R4": 3
+      },
+      "tool": null,
+      "preds": [
+        "T23",
+        "T27",
+        "T28"
+      ]
+    },
+    "T32": {
+      "desc": "Glue spring",
+      "zone": "Fixture",
+      "durations": {
+        "R4": 9
+      },
+      "tool": "Screwdriver",
+      "preds": [
+        "T29"
+      ]
+    },
+    "T33": {
+      "desc": "Mount gear",
+      "zone": "Fixture",
+      "durations": {
+        "R2": 5
+      },
+      "tool": "Press",
+      "preds": [
+        "T32"
+      ]
+    },
+    "T34": {
+      "desc": "Torque sensor",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 6,
+        "R3": 4
+      },
+      "tool": null,
+      "preds": [
+        "T24",
+        "T32"
+      ]
+    },
+    "T35": {
+      "desc": "Fasten coupler",
+      "zone": "Fixture",
+      "durations": {
+        "R2": 5,
+        "R3": 3,
+        "R4": 8
+      },
+      "tool": "Screwdriver",
+      "preds": [
+        "T30",
+        "T34"
+      ]
+    },
+    "T36": {
+      "desc": "Torque housing",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 4,
+        "R3": 2
+      },
+      "tool": null,
+      "preds": [
+        "T22",
+        "T34"
+      ]
+    },
+    "T37": {
+      "desc": "Inspect clip",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 4,
+        "R2": 2,
+        "R4": 4
+      },
+      "tool": null,
+      "preds": [
+        "T35"
+      ]
+    },
+    "T38": {
+      "desc": "Inspect board",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 8,
+        "R3": 4
+      },
+      "tool": null,
+      "preds": [
+        "T18",
+        "T37"
+      ]
+    },
+    "T39": {
+      "desc": "Align seal",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 2,
+        "R2": 1,
+        "R4": 3
+      },
+      "tool": "Screwdriver",
+      "preds": [
+        "T36"
+      ]
+    },
+    "T40": {
+      "desc": "Mount plate",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 6,
+        "R3": 6,
+        "R4": 9
+      },
+      "tool": null,
+      "preds": [
+        "T38"
+      ]
+    },
+    "T41": {
+      "desc": "Insert sensor",
+      "zone": "Fixture",
+      "durations": {
+        "R2": 4,
+        "R3": 6,
+        "R4": 8
+      },
+      "tool": null,
+      "preds": [
+        "T20",
+        "T38",
+        "T39"
+      ]
+    },
+    "T42": {
+      "desc": "Press sensor",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 8,
+        "R2": 5
+      },
+      "tool": null,
+      "preds": [
+        "T40"
+      ]
+    },
+    "T43": {
+      "desc": "Mount housing",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 4,
+        "R4": 4
+      },
+      "tool": null,
+      "preds": [
+        "T19",
+        "T41"
+      ]
+    },
+    "T44": {
+      "desc": "Seat shaft",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 4,
+        "R2": 3,
+        "R3": 4
+      },
+      "tool": "Screwdriver",
+      "preds": [
+        "T36",
+        "T41"
+      ]
+    },
+    "T45": {
+      "desc": "Lubricate clip",
+      "zone": "Fixture",
+      "durations": {
+        "R1": 2,
+        "R3": 3,
+        "R4": 2
+      },
+      "tool": null,
+      "preds": [
+        "T42"
+      ]
+    }
+  }
+}

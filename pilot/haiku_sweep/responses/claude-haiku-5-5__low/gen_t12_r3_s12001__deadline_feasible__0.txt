@@ -1,0 +1,36 @@
+## Schedule
+
+The makespan is **30**, within the deadline of 33.
+
+**Key chain:** T1 → T3 → T5 → T7 → T11 is the longest dependency path (3 + 8 + 4 + 5 + 4 = 24 units, plus 2 units of R3 travel to reach the Fixture). The schedule keeps this chain tight and fits the remaining tasks around it.
+
+**Assignments:**
+- R3 does T1 (Bench, press), then T2, T4, and T6 at the Bench. It idles briefly, then does T7 (Bench, press), travels 2 units, and does T11 (Fixture). T12 follows at the Fixture with no extra travel.
+- R2 does T3 and T5 at the Bench, then T10 at the Fixture.
+- R1 does T8 at the Fixture, then T9 at the Fixture (4 units, faster than R2's 5).
+
+**Rule checks:**
+- **Precedence:** T3 starts at 3 (after T1 ends at 3). T4 starts at 5 (after T2 ends at 5). T5 starts at 11 (after T3 ends at 11). T6 starts at 9 (after T4 ends at 9). T7 starts at 15 (after T5 ends at 15). T9 starts at 10 (after T6 ends at 10). T10 starts at 15 (after T9 ends at 14). T11 starts at 22 (after T7 ends at 20, plus travel). T12 starts at 26 (after T9 ends at 14).
+- **Press tool:** T1 [0,3), T5 [11,15), T7 [15,20). No overlaps.
+- **Bench zone (max 2):** Peak occupancy is 2 (e.g., T2 and T3 during [3,5), T3 and T4 during [5,9)).
+- **Fixture zone (max 2):** Tasks T8, T9, T10, T11, T12 never overlap, so occupancy never exceeds 1.
+- **Cavity1 (T10, T11, T12):** T10 [15,19), T11 [22,26), T12 [26,30). No overlaps.
+- **R3 travel:** R3 starts at Bench and does T1, T2, T4, T6, T7 there with no zone change. It finishes T7 at 20, travels 20–22, then starts T11 at 22. T12 is in the same zone as T11, so no travel is needed.
+- **Robot exclusivity and task-robot eligibility:** Each robot runs one task at a time, and every assignment uses a robot listed for that task.
+
+```json
+[{"task": "T1", "robot": "R3", "start": 0},
+ {"task": "T2", "robot": "R3", "start": 3},
+ {"task": "T3", "robot": "R2", "start": 3},
+ {"task": "T4", "robot": "R3", "start": 5},
+ {"task": "T5", "robot": "R2", "start": 11},
+ {"task": "T6", "robot": "R3", "start": 9},
+ {"task": "T7", "robot": "R3", "start": 15},
+ {"task": "T8", "robot": "R1", "start": 0},
+ {"task": "T9", "robot": "R1", "start": 10},
+ {"task": "T10", "robot": "R2", "start": 15},
+ {"task": "T11", "robot": "R3", "start": 22},
+ {"task": "T12", "robot": "R3", "start": 26}]
+```
+
+Makespan: 30 (T12 finishes at 30).

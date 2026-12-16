@@ -1,0 +1,1503 @@
+{
+ "claude-haiku-5-5.low.plan_ahead.category.ran_out_of_tokens": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "failure_category": "ran_out_of_tokens",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 7,
+  "n_rows": 10
+ },
+ "claude-haiku-5-5.low.plan_ahead.clean_pass_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "share(clean_pass)",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t12.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t12.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t12.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t30.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t30.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t30.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t45.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t45.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t45.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t60.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t60.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_feasible.t60.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t12.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t12.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t12.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t30.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t30.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t30.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t45.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t45.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t45.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t60.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t60.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.deadline_infeasible.t60.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.failures": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "count(not passed)",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.false_verifications": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "count(false_verification)",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.judgment.achievable.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.judgment.achievable.said_infeasible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(judged_infeasible)",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 15,
+  "n_rows": 40
+ },
+ "claude-haiku-5-5.low.plan_ahead.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 14,
+  "n_rows": 38
+ },
+ "claude-haiku-5-5.low.plan_ahead.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.judgment.impossible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.judgment.impossible.said_infeasible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(judged_infeasible)",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.mean_completion_ratio": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "passed": true
+  },
+  "formula": "mean(completion_ratio) over passed runs with a completion time",
+  "n_episodes": 43,
+  "n_rows": 114
+ },
+ "claude-haiku-5-5.low.plan_ahead.mean_input_tokens": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "mean(input_tokens)",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.mean_output_tokens": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "mean(output_tokens)",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.mean_planning_time_s": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "mean(planning_time_s)",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.mean_utilization": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "passed": true
+  },
+  "formula": "mean(mean_utilization) over passed runs with a schedule",
+  "n_episodes": 43,
+  "n_rows": 114
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 15,
+  "n_rows": 45
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t12.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t12.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t12.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t30.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t30.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t30.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t45.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t45.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t45.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t60.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t60.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.optimize.t60.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.output_tokens_per_pass": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "sum(output_tokens) / count(passed rows)",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.pair.no_answer.unusable_output": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "unusable_output",
+   "effort": "low",
+   "failure_category": "no_answer",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 3
+ },
+ "claude-haiku-5-5.low.plan_ahead.pair.ran_out_of_tokens.hit_output_limit": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "hit_output_limit",
+   "effort": "low",
+   "failure_category": "ran_out_of_tokens",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 7,
+  "n_rows": 10
+ },
+ "claude-haiku-5-5.low.plan_ahead.pair.tool_double_booked.contradicted_own_plan": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "contradicted_own_plan",
+   "effort": "low",
+   "failure_category": "tool_double_booked",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 4
+ },
+ "claude-haiku-5-5.low.plan_ahead.pair.travel_time_ignored.misread_task_spec": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "misread_task_spec",
+   "effort": "low",
+   "failure_category": "travel_time_ignored",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 2
+ },
+ "claude-haiku-5-5.low.plan_ahead.pair.wrongly_said_impossible.wrong_feasibility_judgment": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "wrong_feasibility_judgment",
+   "effort": "low",
+   "failure_category": "wrongly_said_impossible",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 1,
+  "n_rows": 2
+ },
+ "claude-haiku-5-5.low.plan_ahead.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.pass_at_1_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "cluster bootstrap of pass@k, k=1, 2000 reps, seed 0",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.pass_at_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "mean over episodes of pass@k, k=3",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.pass_at_3_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "cluster bootstrap of pass@k, k=3, 2000 reps, seed 0",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.pass_pow_3_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "cluster bootstrap of pass^k, k=3, 2000 reps, seed 0",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.passed_runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "passed": true
+  },
+  "formula": "count(rows)",
+  "n_episodes": 43,
+  "n_rows": 114
+ },
+ "claude-haiku-5-5.low.plan_ahead.rejected_actions": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "sum(rejected_actions)",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.rule_breaking_runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "count(broke_rule)",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.samples_per_episode": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5"
+  },
+  "formula": "min over episodes of samples",
+  "n_episodes": 45,
+  "n_rows": 135
+ },
+ "claude-haiku-5-5.low.plan_ahead.t12.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t12.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t12.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t12.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t12.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t12.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 12,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t20.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t20.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t20.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t20.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t20.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t20.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t30.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t30.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t30.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t30.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t30.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t30.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 30,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t45.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 8
+ },
+ "claude-haiku-5-5.low.plan_ahead.t45.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t45.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 3,
+  "n_rows": 7
+ },
+ "claude-haiku-5-5.low.plan_ahead.t45.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 3,
+  "n_rows": 8
+ },
+ "claude-haiku-5-5.low.plan_ahead.t45.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 7
+ },
+ "claude-haiku-5-5.low.plan_ahead.t45.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 45,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t60.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 3
+ },
+ "claude-haiku-5-5.low.plan_ahead.t60.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 3,
+  "n_rows": 9
+ },
+ "claude-haiku-5-5.low.plan_ahead.t60.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 3,
+  "n_rows": 6
+ },
+ "claude-haiku-5-5.low.plan_ahead.t60.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 3
+ },
+ "claude-haiku-5-5.low.plan_ahead.t60.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 6
+ },
+ "claude-haiku-5-5.low.plan_ahead.t60.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "low",
+   "mode": "plan_ahead",
+   "model": "claude-haiku-5-5",
+   "n_tasks": 60,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 3,
+  "n_rows": 9
+ }
+}

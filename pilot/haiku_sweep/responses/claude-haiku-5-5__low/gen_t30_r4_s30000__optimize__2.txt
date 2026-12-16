@@ -1,0 +1,46 @@
+## Schedule
+
+The makespan is **55**. Tool, zone-capacity, cavity, travel, and precedence constraints were checked against the timeline.
+
+Key choices:
+- **R4 starts with a 2-unit trip** to Bench1 for T1, so T1 begins at 2.
+- **R2 handles most Bench2 work** (T2, T7, T12, T4, T9, T14) without travel, then T18 and the late Fixture chain.
+- **T21 waits for T15** because both use the screwdriver, so T21 runs at 27.
+- **Cavity1 forces T24, T25, T29 to run in sequence** after T23, which sets the tail of the schedule (T25 at 46, T29 at 50).
+
+```json
+[
+{"task": "T1", "robot": "R4", "start": 2},
+{"task": "T2", "robot": "R2", "start": 0},
+{"task": "T3", "robot": "R3", "start": 0},
+{"task": "T4", "robot": "R2", "start": 9},
+{"task": "T5", "robot": "R4", "start": 7},
+{"task": "T6", "robot": "R3", "start": 7},
+{"task": "T7", "robot": "R2", "start": 4},
+{"task": "T8", "robot": "R3", "start": 19},
+{"task": "T9", "robot": "R2", "start": 14},
+{"task": "T10", "robot": "R3", "start": 17},
+{"task": "T11", "robot": "R3", "start": 13},
+{"task": "T12", "robot": "R2", "start": 8},
+{"task": "T13", "robot": "R3", "start": 41},
+{"task": "T14", "robot": "R2", "start": 17},
+{"task": "T15", "robot": "R4", "start": 22},
+{"task": "T16", "robot": "R4", "start": 17},
+{"task": "T17", "robot": "R1", "start": 0},
+{"task": "T18", "robot": "R2", "start": 22},
+{"task": "T19", "robot": "R1", "start": 24},
+{"task": "T20", "robot": "R3", "start": 35},
+{"task": "T21", "robot": "R3", "start": 27},
+{"task": "T22", "robot": "R1", "start": 41},
+{"task": "T23", "robot": "R2", "start": 41},
+{"task": "T24", "robot": "R4", "start": 43},
+{"task": "T25", "robot": "R4", "start": 46},
+{"task": "T26", "robot": "R1", "start": 44},
+{"task": "T27", "robot": "R2", "start": 48},
+{"task": "T28", "robot": "R2", "start": 52},
+{"task": "T29", "robot": "R4", "start": 50},
+{"task": "T30", "robot": "R2", "start": 54}
+]
+```
+
+**Makespan: 55** (T30 finishes at 55; T29 finishes at 54 and T28 at 54.)

@@ -1,0 +1,63 @@
+## Schedule
+
+The schedule below finishes at **makespan 76**. I checked every rule against it: prerequisites, robot and tool conflicts, zone capacity (max 2 per zone), the three cavities, and the 2-unit travel gaps for R3 and R4.
+
+Main structure:
+- **Bench2 start:** R2 runs T8 and T6 first, and R4 runs T2. This lets T16 and T24 reach the Fixture chain early.
+- **Bench1 chain:** R4 carries the heavy Bench1 load (T5, T13, T3, T11, T21, T15, T25), while R3 handles the T1/T9/T7 start, then T19/T17/T23.
+- **Fixture:** R1 runs the core Fixture sequence, with R4 covering T32, T38, T31 and T43, and R3 covering T34, T37, T44 and T45. T41 goes to R2.
+- **Final stretch:** the Cavity3 conflict between T42 and T43 is resolved by delaying T42 to 70, which still leaves the makespan at 76.
+
+```json
+[
+{"task": "T1", "robot": "R3", "start": 0},
+{"task": "T2", "robot": "R4", "start": 0},
+{"task": "T3", "robot": "R4", "start": 11},
+{"task": "T4", "robot": "R2", "start": 7},
+{"task": "T5", "robot": "R4", "start": 5},
+{"task": "T6", "robot": "R2", "start": 3},
+{"task": "T7", "robot": "R3", "start": 4},
+{"task": "T8", "robot": "R2", "start": 0},
+{"task": "T9", "robot": "R3", "start": 1},
+{"task": "T10", "robot": "R2", "start": 16},
+{"task": "T11", "robot": "R4", "start": 17},
+{"task": "T12", "robot": "R3", "start": 39},
+{"task": "T13", "robot": "R4", "start": 9},
+{"task": "T14", "robot": "R2", "start": 25},
+{"task": "T15", "robot": "R4", "start": 28},
+{"task": "T16", "robot": "R3", "start": 8},
+{"task": "T17", "robot": "R3", "start": 27},
+{"task": "T18", "robot": "R3", "start": 42},
+{"task": "T19", "robot": "R3", "start": 23},
+{"task": "T20", "robot": "R3", "start": 43},
+{"task": "T21", "robot": "R4", "start": 19},
+{"task": "T22", "robot": "R4", "start": 38},
+{"task": "T23", "robot": "R3", "start": 32},
+{"task": "T24", "robot": "R3", "start": 14},
+{"task": "T25", "robot": "R4", "start": 32},
+{"task": "T26", "robot": "R1", "start": 0},
+{"task": "T27", "robot": "R1", "start": 18},
+{"task": "T28", "robot": "R1", "start": 23},
+{"task": "T29", "robot": "R1", "start": 43},
+{"task": "T30", "robot": "R1", "start": 29},
+{"task": "T31", "robot": "R4", "start": 65},
+{"task": "T32", "robot": "R4", "start": 47},
+{"task": "T33", "robot": "R1", "start": 33},
+{"task": "T34", "robot": "R3", "start": 51},
+{"task": "T35", "robot": "R1", "start": 56},
+{"task": "T36", "robot": "R1", "start": 36},
+{"task": "T37", "robot": "R3", "start": 60},
+{"task": "T38", "robot": "R4", "start": 60},
+{"task": "T39", "robot": "R1", "start": 47},
+{"task": "T40", "robot": "R1", "start": 65},
+{"task": "T41", "robot": "R2", "start": 51},
+{"task": "T42", "robot": "R1", "start": 70},
+{"task": "T43", "robot": "R4", "start": 68},
+{"task": "T44", "robot": "R3", "start": 64},
+{"task": "T45", "robot": "R3", "start": 70}
+]
+```
+
+**Makespan: 76**
+
+This schedule is feasible but not proven optimal. I built it by hand, so a solver could probably shorten it.
