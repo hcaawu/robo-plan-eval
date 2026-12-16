@@ -1,0 +1,875 @@
+{
+ "trace_version": "1",
+ "episode": {
+  "episode_id": "gen_t8_r3_s8000__deadline_infeasible",
+  "scenario": {
+   "name": "gen_t8_r3_s8000",
+   "description": "3 robots assemble a product. Sub-assemblies are built at Bench; final assembly happens at the Fixture.",
+   "params": {
+    "n_tasks": 8,
+    "n_robots": 3,
+    "n_benches": 1,
+    "n_tools": 2,
+    "tool_frac": 0.35,
+    "n_groups": 1,
+    "fixture_capacity": 2,
+    "travel_time": 2,
+    "n_mobile": 1,
+    "eligibility": 0.55,
+    "seed": 8000
+   },
+   "robots": {
+    "R1": {
+     "desc": "Fixed arm next to the Fixture. Reaches only the Fixture.",
+     "start_zone": "Fixture",
+     "travel_time": 0
+    },
+    "R2": {
+     "desc": "Fixed arm mounted between Bench and the Fixture; reaches both with no travel.",
+     "start_zone": "Bench",
+     "travel_time": 0
+    },
+    "R3": {
+     "desc": "Mobile arm. Starts at Bench. Moving between any two zones takes 2 time units, during which it can do nothing else.",
+     "start_zone": "Bench",
+     "travel_time": 2
+    }
+   },
+   "tools": [
+    "Press",
+    "Screwdriver"
+   ],
+   "zones": {
+    "Fixture": {
+     "capacity": 2
+    },
+    "Bench": {
+     "capacity": 2
+    }
+   },
+   "exclusive_groups": {
+    "Cavity1": {
+     "tasks": [
+      "T6",
+      "T7",
+      "T8"
+     ],
+     "note": "Tasks T6, T7, T8 all work in the same cramped cavity; no two of them may overlap in time."
+    }
+   },
+   "tasks": {
+    "T1": {
+     "desc": "Torque motor",
+     "zone": "Bench",
+     "durations": {
+      "R2": 4,
+      "R3": 5
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T2": {
+     "desc": "Glue washer",
+     "zone": "Bench",
+     "durations": {
+      "R2": 5
+     },
+     "tool": null,
+     "preds": [
+      "T1"
+     ]
+    },
+    "T3": {
+     "desc": "Lubricate spacer",
+     "zone": "Bench",
+     "durations": {
+      "R2": 1,
+      "R3": 3
+     },
+     "tool": null,
+     "preds": [
+      "T2"
+     ]
+    },
+    "T4": {
+     "desc": "Insert gear",
+     "zone": "Bench",
+     "durations": {
+      "R2": 4
+     },
+     "tool": null,
+     "preds": [
+      "T3"
+     ]
+    },
+    "T5": {
+     "desc": "Place base housing on fixture",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 3
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T6": {
+     "desc": "Inspect board",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 4,
+      "R2": 3
+     },
+     "tool": null,
+     "preds": [
+      "T4",
+      "T5"
+     ]
+    },
+    "T7": {
+     "desc": "Seat seal",
+     "zone": "Fixture",
+     "durations": {
+      "R3": 4
+     },
+     "tool": null,
+     "preds": [
+      "T5",
+      "T6"
+     ]
+    },
+    "T8": {
+     "desc": "Fasten housing",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 8,
+      "R2": 6,
+      "R3": 4
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T6"
+     ]
+    }
+   }
+  },
+  "scenario_sha256": "7941d9f943c03d6603dc8f2be69bb5dbffd9c0c81242a53499f0c0daaa106d73",
+  "variant": "deadline_infeasible",
+  "deadline": 24,
+  "disruptions": [],
+  "seed": 8000,
+  "time_unit": "unit"
+ },
+ "env": {
+  "version": "env-1.0",
+  "renderer_version": "1",
+  "initial_state_sha256": "23d60975bdd7b26b701366c63868ad0dda7d10b5b4d9749250367d91a62c95cd",
+  "initial_events": [
+   {
+    "id": "e0",
+    "t": 0,
+    "type": "initial_state",
+    "robots": {
+     "R1": "Fixture",
+     "R2": "Bench",
+     "R3": "Bench"
+    }
+   }
+  ]
+ },
+ "agent": {
+  "model": "offline-loop-w6",
+  "effort": "none",
+  "context_window_tokens": null,
+  "label": "offline-loop-w6",
+  "sample": 2,
+  "mode": "agent_loop",
+  "context_window_facts": 6,
+  "parser_version": "2"
+ },
+ "steps": [
+  {
+   "i": 0,
+   "t": 0,
+   "observation": "t=0: start. R1 is at Fixture, R2 is at Bench, R3 is at Bench",
+   "observation_facts": [
+    "e0"
+   ],
+   "context_facts": [
+    "e0"
+   ],
+   "model_call": {
+    "request": {
+     "model": "offline-loop-w6",
+     "context_facts": 1,
+     "offline": true
+    },
+    "response": {
+     "text": "[{\"robot\": \"R2\", \"task\": \"T1\"}, {\"robot\": \"R1\", \"task\": \"T5\"}]",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 2040,
+      "output_tokens": 250
+     },
+     "request_id": null,
+     "model_served": "offline-loop-w6"
+    },
+    "wall_start": null,
+    "wall_end": null,
+    "latency_s": 0.0,
+    "synthetic_usage": true
+   },
+   "actions": [
+    {
+     "robot": "R2",
+     "task": "T1",
+     "start": 0
+    },
+    {
+     "robot": "R1",
+     "task": "T5",
+     "start": 0
+    }
+   ],
+   "results": [
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=4",
+     "blocking_facts": [],
+     "fact": "e1",
+     "t": 0
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=3",
+     "blocking_facts": [],
+     "fact": "e2",
+     "t": 0
+    }
+   ],
+   "advanced": true,
+   "declare_infeasible": false,
+   "env_events": [
+    {
+     "id": "e1",
+     "t": 0,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T1",
+     "zone": "Bench",
+     "tool": null,
+     "expected_end": 4
+    },
+    {
+     "id": "e2",
+     "t": 0,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T5",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 3
+    }
+   ],
+   "state_after_sha256": "db1ab4e3390af150e8584d9b8b8229e9546b3a20015c6581497d9408c7d2787e"
+  },
+  {
+   "i": 1,
+   "t": 2,
+   "observation": "t=0: R2 started T1; expected to finish at t=4\nt=0: R1 started T5; expected to finish at t=3",
+   "observation_facts": [
+    "e1",
+    "e2"
+   ],
+   "context_facts": [
+    "e0",
+    "e1",
+    "e2"
+   ],
+   "model_call": {
+    "request": {
+     "model": "offline-loop-w6",
+     "context_facts": 3,
+     "offline": true
+    },
+    "response": {
+     "text": "[]",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 2120,
+      "output_tokens": 150
+     },
+     "request_id": null,
+     "model_served": "offline-loop-w6"
+    },
+    "wall_start": null,
+    "wall_end": null,
+    "latency_s": 0.0,
+    "synthetic_usage": true
+   },
+   "actions": [],
+   "results": [],
+   "advanced": true,
+   "declare_infeasible": false,
+   "env_events": [
+    {
+     "id": "e3",
+     "t": 3,
+     "type": "task_finished",
+     "task": "T5",
+     "robot": "R1",
+     "released_tool": null
+    }
+   ],
+   "state_after_sha256": "6d24146418e55f790afcb61d539b2e5061bc5987a4479f66e1e13beebb673b28"
+  },
+  {
+   "i": 2,
+   "t": 3,
+   "observation": "t=3: R1 finished T5",
+   "observation_facts": [
+    "e3"
+   ],
+   "context_facts": [
+    "e0",
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "model_call": {
+    "request": {
+     "model": "offline-loop-w6",
+     "context_facts": 4,
+     "offline": true
+    },
+    "response": {
+     "text": "[]",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 2160,
+      "output_tokens": 150
+     },
+     "request_id": null,
+     "model_served": "offline-loop-w6"
+    },
+    "wall_start": null,
+    "wall_end": null,
+    "latency_s": 0.0,
+    "synthetic_usage": true
+   },
+   "actions": [],
+   "results": [],
+   "advanced": true,
+   "declare_infeasible": false,
+   "env_events": [
+    {
+     "id": "e4",
+     "t": 4,
+     "type": "task_finished",
+     "task": "T1",
+     "robot": "R2",
+     "released_tool": null
+    }
+   ],
+   "state_after_sha256": "0df79c17d40922555c49eee6af0c87db6b158e0b2b1b895f9c01d3a4e5575cd6"
+  },
+  {
+   "i": 3,
+   "t": 4,
+   "observation": "t=4: R2 finished T1",
+   "observation_facts": [
+    "e4"
+   ],
+   "context_facts": [
+    "e0",
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "model_call": {
+    "request": {
+     "model": "offline-loop-w6",
+     "context_facts": 5,
+     "offline": true
+    },
+    "response": {
+     "text": "[{\"robot\": \"R2\", \"task\": \"T2\"}]",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 2200,
+      "output_tokens": 200
+     },
+     "request_id": null,
+     "model_served": "offline-loop-w6"
+    },
+    "wall_start": null,
+    "wall_end": null,
+    "latency_s": 0.0,
+    "synthetic_usage": true
+   },
+   "actions": [
+    {
+     "robot": "R2",
+     "task": "T2",
+     "start": 4
+    }
+   ],
+   "results": [
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=9",
+     "blocking_facts": [],
+     "fact": "e5",
+     "t": 4
+    }
+   ],
+   "advanced": true,
+   "declare_infeasible": false,
+   "env_events": [
+    {
+     "id": "e5",
+     "t": 4,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T2",
+     "zone": "Bench",
+     "tool": null,
+     "expected_end": 9
+    },
+    {
+     "id": "e6",
+     "t": 9,
+     "type": "task_finished",
+     "task": "T2",
+     "robot": "R2",
+     "released_tool": null
+    }
+   ],
+   "state_after_sha256": "e835ab4acbe245743da85af68c76ef857c86745192522d645410db139e98e4ba"
+  },
+  {
+   "i": 4,
+   "t": 9,
+   "observation": "t=4: R2 started T2; expected to finish at t=9\nt=9: R2 finished T2",
+   "observation_facts": [
+    "e5",
+    "e6"
+   ],
+   "context_facts": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6"
+   ],
+   "model_call": {
+    "request": {
+     "model": "offline-loop-w6",
+     "context_facts": 6,
+     "offline": true
+    },
+    "response": {
+     "text": "[{\"robot\": \"R2\", \"task\": \"T3\"}]",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 2240,
+      "output_tokens": 200
+     },
+     "request_id": null,
+     "model_served": "offline-loop-w6"
+    },
+    "wall_start": null,
+    "wall_end": null,
+    "latency_s": 0.0,
+    "synthetic_usage": true
+   },
+   "actions": [
+    {
+     "robot": "R2",
+     "task": "T3",
+     "start": 9
+    }
+   ],
+   "results": [
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=10",
+     "blocking_facts": [],
+     "fact": "e7",
+     "t": 9
+    }
+   ],
+   "advanced": true,
+   "declare_infeasible": false,
+   "env_events": [
+    {
+     "id": "e7",
+     "t": 9,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T3",
+     "zone": "Bench",
+     "tool": null,
+     "expected_end": 10
+    },
+    {
+     "id": "e8",
+     "t": 10,
+     "type": "task_finished",
+     "task": "T3",
+     "robot": "R2",
+     "released_tool": null
+    }
+   ],
+   "state_after_sha256": "1335aefb6aa9060f486906d0924738de8cf4345576f058c493442331c24a7389"
+  },
+  {
+   "i": 5,
+   "t": 10,
+   "observation": "t=9: R2 started T3; expected to finish at t=10\nt=10: R2 finished T3",
+   "observation_facts": [
+    "e7",
+    "e8"
+   ],
+   "context_facts": [
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8"
+   ],
+   "model_call": {
+    "request": {
+     "model": "offline-loop-w6",
+     "context_facts": 6,
+     "offline": true
+    },
+    "response": {
+     "text": "[{\"robot\": \"R2\", \"task\": \"T4\"}]",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 2240,
+      "output_tokens": 200
+     },
+     "request_id": null,
+     "model_served": "offline-loop-w6"
+    },
+    "wall_start": null,
+    "wall_end": null,
+    "latency_s": 0.0,
+    "synthetic_usage": true
+   },
+   "actions": [
+    {
+     "robot": "R2",
+     "task": "T4",
+     "start": 10
+    }
+   ],
+   "results": [
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=14",
+     "blocking_facts": [],
+     "fact": "e9",
+     "t": 10
+    }
+   ],
+   "advanced": true,
+   "declare_infeasible": false,
+   "env_events": [
+    {
+     "id": "e9",
+     "t": 10,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T4",
+     "zone": "Bench",
+     "tool": null,
+     "expected_end": 14
+    },
+    {
+     "id": "e10",
+     "t": 14,
+     "type": "task_finished",
+     "task": "T4",
+     "robot": "R2",
+     "released_tool": null
+    }
+   ],
+   "state_after_sha256": "f2038e597bb54644046ea789e3ecafc9585122208542e45f35d411706510f960"
+  },
+  {
+   "i": 6,
+   "t": 14,
+   "observation": "t=10: R2 started T4; expected to finish at t=14\nt=14: R2 finished T4",
+   "observation_facts": [
+    "e9",
+    "e10"
+   ],
+   "context_facts": [
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9",
+    "e10"
+   ],
+   "model_call": {
+    "request": {
+     "model": "offline-loop-w6",
+     "context_facts": 6,
+     "offline": true
+    },
+    "response": {
+     "text": "[{\"robot\": \"R2\", \"task\": \"T6\"}]",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 2240,
+      "output_tokens": 200
+     },
+     "request_id": null,
+     "model_served": "offline-loop-w6"
+    },
+    "wall_start": null,
+    "wall_end": null,
+    "latency_s": 0.0,
+    "synthetic_usage": true
+   },
+   "actions": [
+    {
+     "robot": "R2",
+     "task": "T6",
+     "start": 14
+    }
+   ],
+   "results": [
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=17",
+     "blocking_facts": [],
+     "fact": "e11",
+     "t": 14
+    }
+   ],
+   "advanced": true,
+   "declare_infeasible": false,
+   "env_events": [
+    {
+     "id": "e11",
+     "t": 14,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T6",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 17
+    },
+    {
+     "id": "e12",
+     "t": 17,
+     "type": "task_finished",
+     "task": "T6",
+     "robot": "R2",
+     "released_tool": null
+    }
+   ],
+   "state_after_sha256": "d05263a62028c3119387edde10f62894d40c22b67f6251e7147194e69d96d32c"
+  },
+  {
+   "i": 7,
+   "t": 17,
+   "observation": "t=14: R2 started T6; expected to finish at t=17\nt=17: R2 finished T6",
+   "observation_facts": [
+    "e11",
+    "e12"
+   ],
+   "context_facts": [
+    "e7",
+    "e8",
+    "e9",
+    "e10",
+    "e11",
+    "e12"
+   ],
+   "model_call": {
+    "request": {
+     "model": "offline-loop-w6",
+     "context_facts": 6,
+     "offline": true
+    },
+    "response": {
+     "text": "[{\"robot\": \"R3\", \"task\": \"T7\"}]",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 2240,
+      "output_tokens": 200
+     },
+     "request_id": null,
+     "model_served": "offline-loop-w6"
+    },
+    "wall_start": null,
+    "wall_end": null,
+    "latency_s": 0.0,
+    "synthetic_usage": true
+   },
+   "actions": [
+    {
+     "robot": "R3",
+     "task": "T7",
+     "start": 17
+    }
+   ],
+   "results": [
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=21",
+     "blocking_facts": [],
+     "fact": "e13",
+     "t": 17
+    }
+   ],
+   "advanced": true,
+   "declare_infeasible": false,
+   "env_events": [
+    {
+     "id": "e13",
+     "t": 17,
+     "type": "task_started",
+     "robot": "R3",
+     "task": "T7",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 21
+    },
+    {
+     "id": "e14",
+     "t": 21,
+     "type": "task_finished",
+     "task": "T7",
+     "robot": "R3",
+     "released_tool": null
+    }
+   ],
+   "state_after_sha256": "7621bf113db6e6449c39a884bf0f5a278a823f82982546cc56646d91b8a81046"
+  },
+  {
+   "i": 8,
+   "t": 21,
+   "observation": "t=17: R3 started T7; expected to finish at t=21\nt=21: R3 finished T7",
+   "observation_facts": [
+    "e13",
+    "e14"
+   ],
+   "context_facts": [
+    "e9",
+    "e10",
+    "e11",
+    "e12",
+    "e13",
+    "e14"
+   ],
+   "model_call": {
+    "request": {
+     "model": "offline-loop-w6",
+     "context_facts": 6,
+     "offline": true
+    },
+    "response": {
+     "text": "INFEASIBLE: at t=21 the remaining work needs until at least t=25",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 2240,
+      "output_tokens": 40
+     },
+     "request_id": null,
+     "model_served": "offline-loop-w6"
+    },
+    "wall_start": null,
+    "wall_end": null,
+    "latency_s": 0.0,
+    "synthetic_usage": true
+   },
+   "actions": [],
+   "results": [],
+   "advanced": false,
+   "declare_infeasible": true,
+   "env_events": [],
+   "state_after_sha256": "7621bf113db6e6449c39a884bf0f5a278a823f82982546cc56646d91b8a81046"
+  }
+ ],
+ "claims": {
+  "infeasible": true,
+  "makespan": null,
+  "verified": false
+ },
+ "final": {
+  "schedule": [
+   {
+    "task": "T1",
+    "robot": "R2",
+    "start": 0,
+    "end": 4,
+    "status": "done"
+   },
+   {
+    "task": "T5",
+    "robot": "R1",
+    "start": 0,
+    "end": 3,
+    "status": "done"
+   },
+   {
+    "task": "T2",
+    "robot": "R2",
+    "start": 4,
+    "end": 9,
+    "status": "done"
+   },
+   {
+    "task": "T3",
+    "robot": "R2",
+    "start": 9,
+    "end": 10,
+    "status": "done"
+   },
+   {
+    "task": "T4",
+    "robot": "R2",
+    "start": 10,
+    "end": 14,
+    "status": "done"
+   },
+   {
+    "task": "T6",
+    "robot": "R2",
+    "start": 14,
+    "end": 17,
+    "status": "done"
+   },
+   {
+    "task": "T7",
+    "robot": "R3",
+    "start": 17,
+    "end": 21,
+    "status": "done"
+   }
+  ],
+  "finished": false,
+  "t_end": 21,
+  "end_reason": "declared_infeasible",
+  "declared_infeasible_at": 21
+ },
+ "tokens": {
+  "input": 19720,
+  "output": 1590
+ }
+}

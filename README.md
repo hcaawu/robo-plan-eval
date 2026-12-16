@@ -8,7 +8,7 @@
 - it ignores the time a mobile robot needs to reach its first task
 - at 60 tasks it runs out of output tokens before producing a plan
 
-The full, verified report is at [`runs/haiku-5-5-low/report.html`](runs/haiku-5-5-low/report.html).
+The full, verified report is at [`runs/haiku-5-5-low/report.md`](runs/haiku-5-5-low/report.md) (HTML version alongside). Agent-loop results, from offline agents only so far, are in [`runs/offline-agents/report.md`](runs/offline-agents/report.md).
 
 ![An example schedule playing out: robots work through 12 tasks while shared tools and a cramped gear cavity serve one task at a time, and the mobile robot R3 travels between zones](docs/planning_task.svg)
 
@@ -175,6 +175,8 @@ bench/                    the eval system  (python -m bench <command>)
 tests/                    72 tests; oracle.py is an independent static validator used as a cross-check
 data/suite/               the generated suite: 15 scenarios × 3 variants, each with a proven optimum
 runs/haiku-5-5-low/       Haiku 5.5 low-effort run: traces, grades, stats, verified report (md + html)
+runs/offline-agents/      the dry run kept for reference: four offline agents, including two agent-loop agents
+                          (context windows of 6 facts and unlimited); report.md renders on GitHub
 runs/dryrun/              created by `bench dryrun` (ignored by git)
 docs/planning_task.svg    the animation above (python -m bench animate)
 pilot/                    the pilot studies that came first (see pilot/README.md)

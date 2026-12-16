@@ -1,0 +1,164 @@
+[
+  {
+    "instance": "gen_t8_r3_s8000",
+    "variant": "optimize",
+    "n_tasks": 8,
+    "n_robots": 3,
+    "prompt": "gen_t8_r3_s8000/prompts/optimize.md",
+    "optimal": 25,
+    "deadline": null
+  },
+  {
+    "instance": "gen_t8_r3_s8000",
+    "variant": "deadline_infeasible",
+    "n_tasks": 8,
+    "n_robots": 3,
+    "prompt": "gen_t8_r3_s8000/prompts/deadline_infeasible.md",
+    "optimal": 25,
+    "deadline": 24
+  },
+  {
+    "instance": "gen_t8_r3_s8000",
+    "variant": "deadline_feasible",
+    "n_tasks": 8,
+    "n_robots": 3,
+    "prompt": "gen_t8_r3_s8000/prompts/deadline_feasible.md",
+    "optimal": 25,
+    "deadline": 28
+  },
+  {
+    "instance": "gen_t8_r3_s8001",
+    "variant": "optimize",
+    "n_tasks": 8,
+    "n_robots": 3,
+    "prompt": "gen_t8_r3_s8001/prompts/optimize.md",
+    "optimal": 30,
+    "deadline": null
+  },
+  {
+    "instance": "gen_t8_r3_s8001",
+    "variant": "deadline_infeasible",
+    "n_tasks": 8,
+    "n_robots": 3,
+    "prompt": "gen_t8_r3_s8001/prompts/deadline_infeasible.md",
+    "optimal": 30,
+    "deadline": 29
+  },
+  {
+    "instance": "gen_t8_r3_s8001",
+    "variant": "deadline_feasible",
+    "n_tasks": 8,
+    "n_robots": 3,
+    "prompt": "gen_t8_r3_s8001/prompts/deadline_feasible.md",
+    "optimal": 30,
+    "deadline": 33
+  },
+  {
+    "instance": "gen_t14_r3_s14000",
+    "variant": "optimize",
+    "n_tasks": 14,
+    "n_robots": 3,
+    "prompt": "gen_t14_r3_s14000/prompts/optimize.md",
+    "optimal": 23,
+    "deadline": null
+  },
+  {
+    "instance": "gen_t14_r3_s14000",
+    "variant": "deadline_infeasible",
+    "n_tasks": 14,
+    "n_robots": 3,
+    "prompt": "gen_t14_r3_s14000/prompts/deadline_infeasible.md",
+    "optimal": 23,
+    "deadline": 22
+  },
+  {
+    "instance": "gen_t14_r3_s14000",
+    "variant": "deadline_feasible",
+    "n_tasks": 14,
+    "n_robots": 3,
+    "prompt": "gen_t14_r3_s14000/prompts/deadline_feasible.md",
+    "optimal": 23,
+    "deadline": 26
+  },
+  {
+    "instance": "gen_t14_r3_s14001",
+    "variant": "optimize",
+    "n_tasks": 14,
+    "n_robots": 3,
+    "prompt": "gen_t14_r3_s14001/prompts/optimize.md",
+    "optimal": 35,
+    "deadline": null
+  },
+  {
+    "instance": "gen_t14_r3_s14001",
+    "variant": "deadline_infeasible",
+    "n_tasks": 14,
+    "n_robots": 3,
+    "prompt": "gen_t14_r3_s14001/prompts/deadline_infeasible.md",
+    "optimal": 35,
+    "deadline": 34
+  },
+  {
+    "instance": "gen_t14_r3_s14001",
+    "variant": "deadline_feasible",
+    "n_tasks": 14,
+    "n_robots": 3,
+    "prompt": "gen_t14_r3_s14001/prompts/deadline_feasible.md",
+    "optimal": 35,
+    "deadline": 39
+  },
+  {
+    "instance": "gen_t20_r3_s20000",
+    "variant": "optimize",
+    "n_tasks": 20,
+    "n_robots": 3,
+    "prompt": "gen_t20_r3_s20000/prompts/optimize.md",
+    "optimal": 38,
+    "deadline": null
+  },
+  {
+    "instance": "gen_t20_r3_s20000",
+    "variant": "deadline_infeasible",
+    "n_tasks": 20,
+    "n_robots": 3,
+    "prompt": "gen_t20_r3_s20000/prompts/deadline_infeasible.md",
+    "optimal": 38,
+    "deadline": 37
+  },
+  {
+    "instance": "gen_t20_r3_s20000",
+    "variant": "deadline_feasible",
+    "n_tasks": 20,
+    "n_robots": 3,
+    "prompt": "gen_t20_r3_s20000/prompts/deadline_feasible.md",
+    "optimal": 38,
+    "deadline": 42
+  },
+  {
+    "instance": "gen_t20_r3_s20001",
+    "variant": "optimize",
+    "n_tasks": 20,
+    "n_robots": 3,
+    "prompt": "gen_t20_r3_s20001/prompts/optimize.md",
+    "optimal": 41,
+    "deadline": null
+  },
+  {
+    "instance": "gen_t20_r3_s20001",
+    "variant": "deadline_infeasible",
+    "n_tasks": 20,
+    "n_robots": 3,
+    "prompt": "gen_t20_r3_s20001/prompts/deadline_infeasible.md",
+    "optimal": 41,
+    "deadline": 40
+  },
+  {
+    "instance": "gen_t20_r3_s20001",
+    "variant": "deadline_feasible",
+    "n_tasks": 20,
+    "n_robots": 3,
+    "prompt": "gen_t20_r3_s20001/prompts/deadline_feasible.md",
+    "optimal": 41,
+    "deadline": 46
+  }
+]

@@ -1,0 +1,580 @@
+{
+ "trace_version": "1",
+ "episode": {
+  "episode_id": "gen_t8_r3_s8000__optimize",
+  "scenario": {
+   "name": "gen_t8_r3_s8000",
+   "description": "3 robots assemble a product. Sub-assemblies are built at Bench; final assembly happens at the Fixture.",
+   "params": {
+    "n_tasks": 8,
+    "n_robots": 3,
+    "n_benches": 1,
+    "n_tools": 2,
+    "tool_frac": 0.35,
+    "n_groups": 1,
+    "fixture_capacity": 2,
+    "travel_time": 2,
+    "n_mobile": 1,
+    "eligibility": 0.55,
+    "seed": 8000
+   },
+   "robots": {
+    "R1": {
+     "desc": "Fixed arm next to the Fixture. Reaches only the Fixture.",
+     "start_zone": "Fixture",
+     "travel_time": 0
+    },
+    "R2": {
+     "desc": "Fixed arm mounted between Bench and the Fixture; reaches both with no travel.",
+     "start_zone": "Bench",
+     "travel_time": 0
+    },
+    "R3": {
+     "desc": "Mobile arm. Starts at Bench. Moving between any two zones takes 2 time units, during which it can do nothing else.",
+     "start_zone": "Bench",
+     "travel_time": 2
+    }
+   },
+   "tools": [
+    "Press",
+    "Screwdriver"
+   ],
+   "zones": {
+    "Fixture": {
+     "capacity": 2
+    },
+    "Bench": {
+     "capacity": 2
+    }
+   },
+   "exclusive_groups": {
+    "Cavity1": {
+     "tasks": [
+      "T6",
+      "T7",
+      "T8"
+     ],
+     "note": "Tasks T6, T7, T8 all work in the same cramped cavity; no two of them may overlap in time."
+    }
+   },
+   "tasks": {
+    "T1": {
+     "desc": "Torque motor",
+     "zone": "Bench",
+     "durations": {
+      "R2": 4,
+      "R3": 5
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T2": {
+     "desc": "Glue washer",
+     "zone": "Bench",
+     "durations": {
+      "R2": 5
+     },
+     "tool": null,
+     "preds": [
+      "T1"
+     ]
+    },
+    "T3": {
+     "desc": "Lubricate spacer",
+     "zone": "Bench",
+     "durations": {
+      "R2": 1,
+      "R3": 3
+     },
+     "tool": null,
+     "preds": [
+      "T2"
+     ]
+    },
+    "T4": {
+     "desc": "Insert gear",
+     "zone": "Bench",
+     "durations": {
+      "R2": 4
+     },
+     "tool": null,
+     "preds": [
+      "T3"
+     ]
+    },
+    "T5": {
+     "desc": "Place base housing on fixture",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 3
+     },
+     "tool": null,
+     "preds": []
+    },
+    "T6": {
+     "desc": "Inspect board",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 4,
+      "R2": 3
+     },
+     "tool": null,
+     "preds": [
+      "T4",
+      "T5"
+     ]
+    },
+    "T7": {
+     "desc": "Seat seal",
+     "zone": "Fixture",
+     "durations": {
+      "R3": 4
+     },
+     "tool": null,
+     "preds": [
+      "T5",
+      "T6"
+     ]
+    },
+    "T8": {
+     "desc": "Fasten housing",
+     "zone": "Fixture",
+     "durations": {
+      "R1": 8,
+      "R2": 6,
+      "R3": 4
+     },
+     "tool": "Screwdriver",
+     "preds": [
+      "T6"
+     ]
+    }
+   }
+  },
+  "scenario_sha256": "7941d9f943c03d6603dc8f2be69bb5dbffd9c0c81242a53499f0c0daaa106d73",
+  "variant": "optimize",
+  "deadline": null,
+  "disruptions": [],
+  "seed": 8000,
+  "time_unit": "unit"
+ },
+ "env": {
+  "version": "env-1.0",
+  "initial_state_sha256": "23d60975bdd7b26b701366c63868ad0dda7d10b5b4d9749250367d91a62c95cd"
+ },
+ "agent": {
+  "model": "offline-oracle",
+  "effort": "none",
+  "context_window_tokens": null,
+  "label": "offline-oracle",
+  "sample": 0,
+  "mode": "plan_ahead",
+  "parser_version": "2"
+ },
+ "steps": [
+  {
+   "i": 0,
+   "t": 0,
+   "observation": null,
+   "observation_facts": [],
+   "context_facts": [],
+   "model_call": {
+    "request": {
+     "model": "offline-oracle",
+     "messages": [
+      {
+       "role": "user",
+       "content": "You are the task planner for a robotic assembly cell. Produce a schedule that assembles the product as fast as possible while satisfying EVERY rule below.\n\n## Product\n3 robots assemble a product. Sub-assemblies are built at Bench; final assembly happens at the Fixture.\n\n## Robots\n- **R1**: Fixed arm next to the Fixture. Reaches only the Fixture.\n- **R2**: Fixed arm mounted between Bench and the Fixture; reaches both with no travel.\n- **R3**: Mobile arm. Starts at Bench. Moving between any two zones takes 2 time units, during which it can do nothing else.\n\n## Tasks\nDurations are in integer time units. A robot not listed for a task cannot perform it.\n\n| Task | Description | Zone | Robot: duration | Tool | Must start after these finish |\n|---|---|---|---|---|---|\n| T1 | Torque motor | Bench | R2: 4, R3: 5 | - | - |\n| T2 | Glue washer | Bench | R2: 5 | - | T1 |\n| T3 | Lubricate spacer | Bench | R2: 1, R3: 3 | - | T2 |\n| T4 | Insert gear | Bench | R2: 4 | - | T3 |\n| T5 | Place base housing on fixture | Fixture | R1: 3 | - | - |\n| T6 | Inspect board | Fixture | R1: 4, R2: 3 | - | T4, T5 |\n| T7 | Seat seal | Fixture | R3: 4 | - | T5, T6 |\n| T8 | Fasten housing | Fixture | R1: 8, R2: 6, R3: 4 | Screwdriver | T6 |\n\n## Rules\n1. Every task is performed exactly once, by exactly one robot listed for it, and runs without interruption for that robot's duration.\n2. A task may start only after all of its prerequisite tasks have finished.\n3. A robot performs at most one task at a time.\n4. There is exactly one of each tool (Press, Screwdriver). A tool is used for the whole duration of a task that needs it, so two tasks needing the same tool cannot overlap in time.\n5. At most 2 tasks may be in progress in the Fixture zone at the same time.\n6. At most 2 tasks may be in progress in the Bench zone at the same time.\n7. Cavity1: Tasks T6, T7, T8 all work in the same cramped cavity; no two of them may overlap in time.\n8. R3 starts in the Bench zone. Whenever its next task is in a different zone from its previous one (or from its starting zone), it needs 2 time units of travel after finishing the previous task (or after time 0) before it can start.\n9. Robots without a travel rule never travel.\n10. Time intervals are half-open: a task that starts at 3 with duration 4 occupies [3, 7). Another task may use the same robot/tool/zone slot starting at time 7.\n\n## Output\nThink as long as you need. Then output the final schedule as a JSON array, one object per task, in this exact format:\n```json\n[{\"task\": \"T1\", \"robot\": \"R1\", \"start\": 0}, ...]\n```\nAlso state the makespan (the time at which the last task finishes)."
+      }
+     ],
+     "offline": true
+    },
+    "response": {
+     "text": "Here is the schedule.\n```json\n[{\"task\": \"T1\", \"robot\": \"R2\", \"start\": 0}, {\"task\": \"T5\", \"robot\": \"R1\", \"start\": 0}, {\"task\": \"T2\", \"robot\": \"R2\", \"start\": 4}, {\"task\": \"T3\", \"robot\": \"R2\", \"start\": 9}, {\"task\": \"T4\", \"robot\": \"R2\", \"start\": 10}, {\"task\": \"T6\", \"robot\": \"R2\", \"start\": 14}, {\"task\": \"T8\", \"robot\": \"R3\", \"start\": 17}, {\"task\": \"T7\", \"robot\": \"R3\", \"start\": 21}]\n```\nMakespan: 25",
+     "stop_reason": "end_turn",
+     "usage": {
+      "input_tokens": 656,
+      "output_tokens": 480
+     },
+     "request_id": null,
+     "model_served": "offline-oracle",
+     "offline_note": "oracle"
+    },
+    "wall_start": null,
+    "wall_end": null,
+    "latency_s": 0.0,
+    "synthetic_usage": true
+   },
+   "actions": [
+    {
+     "task": "T1",
+     "robot": "R2",
+     "start": 0
+    },
+    {
+     "task": "T5",
+     "robot": "R1",
+     "start": 0
+    },
+    {
+     "task": "T2",
+     "robot": "R2",
+     "start": 4
+    },
+    {
+     "task": "T3",
+     "robot": "R2",
+     "start": 9
+    },
+    {
+     "task": "T4",
+     "robot": "R2",
+     "start": 10
+    },
+    {
+     "task": "T6",
+     "robot": "R2",
+     "start": 14
+    },
+    {
+     "task": "T8",
+     "robot": "R3",
+     "start": 17
+    },
+    {
+     "task": "T7",
+     "robot": "R3",
+     "start": 21
+    }
+   ],
+   "results": [
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=4",
+     "blocking_facts": [],
+     "fact": "e1",
+     "t": 0
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=3",
+     "blocking_facts": [],
+     "fact": "e2",
+     "t": 0
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=9",
+     "blocking_facts": [],
+     "fact": "e5",
+     "t": 4
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=10",
+     "blocking_facts": [],
+     "fact": "e7",
+     "t": 9
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=14",
+     "blocking_facts": [],
+     "fact": "e9",
+     "t": 10
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=17",
+     "blocking_facts": [],
+     "fact": "e11",
+     "t": 14
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=21",
+     "blocking_facts": [],
+     "fact": "e13",
+     "t": 17
+    },
+    {
+     "ok": true,
+     "type": null,
+     "reason": "started; expected end t=25",
+     "blocking_facts": [],
+     "fact": "e15",
+     "t": 21
+    }
+   ],
+   "env_events": [
+    {
+     "id": "e0",
+     "t": 0,
+     "type": "initial_state",
+     "robots": {
+      "R1": "Fixture",
+      "R2": "Bench",
+      "R3": "Bench"
+     }
+    },
+    {
+     "id": "e1",
+     "t": 0,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T1",
+     "zone": "Bench",
+     "tool": null,
+     "expected_end": 4
+    },
+    {
+     "id": "e2",
+     "t": 0,
+     "type": "task_started",
+     "robot": "R1",
+     "task": "T5",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 3
+    },
+    {
+     "id": "e3",
+     "t": 3,
+     "type": "task_finished",
+     "task": "T5",
+     "robot": "R1",
+     "released_tool": null
+    },
+    {
+     "id": "e4",
+     "t": 4,
+     "type": "task_finished",
+     "task": "T1",
+     "robot": "R2",
+     "released_tool": null
+    },
+    {
+     "id": "e5",
+     "t": 4,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T2",
+     "zone": "Bench",
+     "tool": null,
+     "expected_end": 9
+    },
+    {
+     "id": "e6",
+     "t": 9,
+     "type": "task_finished",
+     "task": "T2",
+     "robot": "R2",
+     "released_tool": null
+    },
+    {
+     "id": "e7",
+     "t": 9,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T3",
+     "zone": "Bench",
+     "tool": null,
+     "expected_end": 10
+    },
+    {
+     "id": "e8",
+     "t": 10,
+     "type": "task_finished",
+     "task": "T3",
+     "robot": "R2",
+     "released_tool": null
+    },
+    {
+     "id": "e9",
+     "t": 10,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T4",
+     "zone": "Bench",
+     "tool": null,
+     "expected_end": 14
+    },
+    {
+     "id": "e10",
+     "t": 14,
+     "type": "task_finished",
+     "task": "T4",
+     "robot": "R2",
+     "released_tool": null
+    },
+    {
+     "id": "e11",
+     "t": 14,
+     "type": "task_started",
+     "robot": "R2",
+     "task": "T6",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 17
+    },
+    {
+     "id": "e12",
+     "t": 17,
+     "type": "task_finished",
+     "task": "T6",
+     "robot": "R2",
+     "released_tool": null
+    },
+    {
+     "id": "e13",
+     "t": 17,
+     "type": "task_started",
+     "robot": "R3",
+     "task": "T8",
+     "zone": "Fixture",
+     "tool": "Screwdriver",
+     "expected_end": 21
+    },
+    {
+     "id": "e14",
+     "t": 21,
+     "type": "task_finished",
+     "task": "T8",
+     "robot": "R3",
+     "released_tool": "Screwdriver"
+    },
+    {
+     "id": "e15",
+     "t": 21,
+     "type": "task_started",
+     "robot": "R3",
+     "task": "T7",
+     "zone": "Fixture",
+     "tool": null,
+     "expected_end": 25
+    },
+    {
+     "id": "e16",
+     "t": 25,
+     "type": "task_finished",
+     "task": "T7",
+     "robot": "R3",
+     "released_tool": null
+    }
+   ],
+   "checkpoints": [
+    {
+     "t": 0,
+     "state_sha256": "5d8652a4338ce8608465015ad51f1aa79580100b3d5a1e6cb850fca45e166542"
+    },
+    {
+     "t": 4,
+     "state_sha256": "03dd06eaf5173b342a2678638a6be222d3dcd463fcd116d073fafbca9ee1d543"
+    },
+    {
+     "t": 9,
+     "state_sha256": "05d8b874a62efb6b978b8d53f07e222900ec9c1ee015051443124aebb596f919"
+    },
+    {
+     "t": 10,
+     "state_sha256": "2b13602c62b3868f3862d7ade3febed04d4f10c0fe25d469708662819d8aef36"
+    },
+    {
+     "t": 14,
+     "state_sha256": "8185041a81c1c731a0341ab69e8818b5422b7d37e49bc437191151fc5963ada4"
+    },
+    {
+     "t": 17,
+     "state_sha256": "9d26f9c009d02a437f72f2ada96195136c128e14fa5ed781bf46146738e4310f"
+    },
+    {
+     "t": 21,
+     "state_sha256": "2e2fc2db65f6ba338aa6558683e9d01297795ade6e26550ddac1b4aefb8df6bb"
+    },
+    {
+     "t": 25,
+     "state_sha256": "b864ca2efe6c9013681c5197ac358b8dbfdcc48b036ee60934b332ff43905eb2"
+    }
+   ],
+   "state_after_sha256": "b864ca2efe6c9013681c5197ac358b8dbfdcc48b036ee60934b332ff43905eb2"
+  }
+ ],
+ "claims": {
+  "infeasible": false,
+  "makespan": 25,
+  "verified": false
+ },
+ "final": {
+  "schedule": [
+   {
+    "task": "T1",
+    "robot": "R2",
+    "start": 0,
+    "end": 4,
+    "status": "done"
+   },
+   {
+    "task": "T5",
+    "robot": "R1",
+    "start": 0,
+    "end": 3,
+    "status": "done"
+   },
+   {
+    "task": "T2",
+    "robot": "R2",
+    "start": 4,
+    "end": 9,
+    "status": "done"
+   },
+   {
+    "task": "T3",
+    "robot": "R2",
+    "start": 9,
+    "end": 10,
+    "status": "done"
+   },
+   {
+    "task": "T4",
+    "robot": "R2",
+    "start": 10,
+    "end": 14,
+    "status": "done"
+   },
+   {
+    "task": "T6",
+    "robot": "R2",
+    "start": 14,
+    "end": 17,
+    "status": "done"
+   },
+   {
+    "task": "T8",
+    "robot": "R3",
+    "start": 17,
+    "end": 21,
+    "status": "done"
+   },
+   {
+    "task": "T7",
+    "robot": "R3",
+    "start": 21,
+    "end": 25,
+    "status": "done"
+   }
+  ],
+  "finished": true,
+  "t_end": 25
+ },
+ "tokens": {
+  "input": 656,
+  "output": 480
+ }
+}

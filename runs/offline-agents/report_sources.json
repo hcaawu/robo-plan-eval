@@ -1,0 +1,4580 @@
+{
+ "offline-faulty.none.plan_ahead.category.missed_impossible_deadline": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "failure_category": "missed_impossible_deadline",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 5,
+  "n_rows": 8
+ },
+ "offline-faulty.none.plan_ahead.clean_pass_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "share(clean_pass)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_feasible.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.deadline_infeasible.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.failures": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(not passed)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.false_verifications": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(false_verification)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.judgment.achievable.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.judgment.achievable.said_infeasible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 17
+ },
+ "offline-faulty.none.plan_ahead.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.judgment.impossible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.judgment.impossible.said_infeasible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.mean_completion_ratio": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "passed": true
+  },
+  "formula": "mean(completion_ratio) over passed runs with a completion time",
+  "n_episodes": 18,
+  "n_rows": 32
+ },
+ "offline-faulty.none.plan_ahead.mean_input_tokens": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "mean(input_tokens)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.mean_output_tokens": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "mean(output_tokens)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.mean_planning_time_s": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "mean(planning_time_s)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.mean_utilization": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "passed": true
+  },
+  "formula": "mean(mean_utilization) over passed runs with a schedule",
+  "n_episodes": 18,
+  "n_rows": 32
+ },
+ "offline-faulty.none.plan_ahead.optimize.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.optimize.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.optimize.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-faulty.none.plan_ahead.optimize.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.optimize.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.optimize.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.optimize.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.optimize.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.optimize.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.optimize.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.optimize.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.optimize.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.output_tokens_per_pass": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "sum(output_tokens) / count(passed rows)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.pair.missed_impossible_deadline.wrong_feasibility_judgment": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "wrong_feasibility_judgment",
+   "effort": "none",
+   "failure_category": "missed_impossible_deadline",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 5,
+  "n_rows": 8
+ },
+ "offline-faulty.none.plan_ahead.pair.plan_missing_tasks.unusable_output": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "unusable_output",
+   "effort": "none",
+   "failure_category": "plan_missing_tasks",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 2
+ },
+ "offline-faulty.none.plan_ahead.pair.prerequisite_not_finished.contradicted_own_plan": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "contradicted_own_plan",
+   "effort": "none",
+   "failure_category": "prerequisite_not_finished",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 2
+ },
+ "offline-faulty.none.plan_ahead.pair.prerequisite_not_finished.misread_task_spec": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "misread_task_spec",
+   "effort": "none",
+   "failure_category": "prerequisite_not_finished",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 2
+ },
+ "offline-faulty.none.plan_ahead.pair.ran_out_of_tokens.hit_output_limit": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "hit_output_limit",
+   "effort": "none",
+   "failure_category": "ran_out_of_tokens",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 1,
+  "n_rows": 1
+ },
+ "offline-faulty.none.plan_ahead.pair.robot_double_booked.contradicted_own_plan": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "contradicted_own_plan",
+   "effort": "none",
+   "failure_category": "robot_double_booked",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 5,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.pair.robot_not_allowed_for_task.misread_task_spec": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "misread_task_spec",
+   "effort": "none",
+   "failure_category": "robot_not_allowed_for_task",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 1,
+  "n_rows": 1
+ },
+ "offline-faulty.none.plan_ahead.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.pass_at_1_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "cluster bootstrap of pass@k, k=1, 2000 reps, seed 0",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.pass_at_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "mean over episodes of pass@k, k=3",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.pass_at_3_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "cluster bootstrap of pass@k, k=3, 2000 reps, seed 0",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.pass_pow_3_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "cluster bootstrap of pass^k, k=3, 2000 reps, seed 0",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.passed_runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "passed": true
+  },
+  "formula": "count(rows)",
+  "n_episodes": 18,
+  "n_rows": 32
+ },
+ "offline-faulty.none.plan_ahead.rejected_actions": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "sum(rejected_actions)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.rule_breaking_runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(broke_rule)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.samples_per_episode": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty"
+  },
+  "formula": "min over episodes of samples",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-faulty.none.plan_ahead.t14.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t14.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t14.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t14.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t14.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t14.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t20.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 5
+ },
+ "offline-faulty.none.plan_ahead.t20.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t20.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t20.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 5
+ },
+ "offline-faulty.none.plan_ahead.t20.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t20.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t8.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t8.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t8.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t8.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t8.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-faulty.none.plan_ahead.t8.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-faulty",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.category.wrongly_said_impossible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "failure_category": "wrongly_said_impossible",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.clean_pass_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "share(clean_pass)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_feasible.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.deadline_infeasible.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.failures": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "count(not passed)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.first_mistake.ignored_visible_info": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "first_mistake_attribution": "ignored_visible_info",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 17,
+  "n_rows": 34
+ },
+ "offline-loop-full.none.agent_loop.first_mistake.wrong_feasibility_judgment": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "first_mistake_attribution": "wrong_feasibility_judgment",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.judgment.achievable.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.judgment.achievable.said_infeasible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.judgment.impossible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.judgment.impossible.said_infeasible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.mean_completion_ratio": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "passed": true
+  },
+  "formula": "mean(completion_ratio) over passed runs with a completion time",
+  "n_episodes": 22,
+  "n_rows": 66
+ },
+ "offline-loop-full.none.agent_loop.mean_input_tokens": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "mean(input_tokens)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.mean_output_tokens": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "mean(output_tokens)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.mean_planning_time_s": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "mean(planning_time_s)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.mean_utilization": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "passed": true
+  },
+  "formula": "mean(mean_utilization) over passed runs with a schedule",
+  "n_episodes": 22,
+  "n_rows": 66
+ },
+ "offline-loop-full.none.agent_loop.optimize.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.optimize.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.optimize.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.optimize.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "variant": "optimize_disrupted"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.optimize_disrupted.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.output_tokens_per_pass": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "sum(output_tokens) / count(passed rows)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.pair.wrongly_said_impossible.wrong_feasibility_judgment": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "wrong_feasibility_judgment",
+   "effort": "none",
+   "failure_category": "wrongly_said_impossible",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.pass_at_1_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "cluster bootstrap of pass@k, k=1, 2000 reps, seed 0",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.pass_at_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "mean over episodes of pass@k, k=3",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.pass_at_3_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "cluster bootstrap of pass@k, k=3, 2000 reps, seed 0",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.pass_pow_3_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "cluster bootstrap of pass^k, k=3, 2000 reps, seed 0",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.passed_runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "passed": true
+  },
+  "formula": "count(rows)",
+  "n_episodes": 22,
+  "n_rows": 66
+ },
+ "offline-loop-full.none.agent_loop.recovered_runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "count(recovered)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.rejected_actions": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "sum(rejected_actions)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.retries": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "sum(retries)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.samples_per_episode": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full"
+  },
+  "formula": "min over episodes of samples",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-full.none.agent_loop.t14.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t14.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t14.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t14.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t14.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t14.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t20.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t20.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t20.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t20.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t20.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t20.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t8.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t8.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t8.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t8.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t8.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-full.none.agent_loop.t8.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-full",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.category.wrongly_said_impossible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "failure_category": "wrongly_said_impossible",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.clean_pass_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "share(clean_pass)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_feasible.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.deadline_infeasible.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.failures": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "count(not passed)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.first_mistake.forgot_info_outside_context": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "first_mistake_attribution": "forgot_info_outside_context",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 3,
+  "n_rows": 4
+ },
+ "offline-loop-w6.none.agent_loop.first_mistake.wrong_feasibility_judgment": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "first_mistake_attribution": "wrong_feasibility_judgment",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.judgment.achievable.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.judgment.achievable.said_infeasible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.judgment.impossible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.judgment.impossible.said_infeasible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.mean_completion_ratio": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "passed": true
+  },
+  "formula": "mean(completion_ratio) over passed runs with a completion time",
+  "n_episodes": 22,
+  "n_rows": 66
+ },
+ "offline-loop-w6.none.agent_loop.mean_input_tokens": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "mean(input_tokens)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.mean_output_tokens": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "mean(output_tokens)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.mean_planning_time_s": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "mean(planning_time_s)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.mean_utilization": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "passed": true
+  },
+  "formula": "mean(mean_utilization) over passed runs with a schedule",
+  "n_episodes": 22,
+  "n_rows": 66
+ },
+ "offline-loop-w6.none.agent_loop.optimize.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.optimize.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.optimize.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.optimize.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "variant": "optimize_disrupted"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.optimize_disrupted.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "optimize_disrupted"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.output_tokens_per_pass": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "sum(output_tokens) / count(passed rows)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.pair.wrongly_said_impossible.wrong_feasibility_judgment": {
+  "file": "grades.jsonl",
+  "filter": {
+   "attribution": "wrong_feasibility_judgment",
+   "effort": "none",
+   "failure_category": "wrongly_said_impossible",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.pass_at_1_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "cluster bootstrap of pass@k, k=1, 2000 reps, seed 0",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.pass_at_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "mean over episodes of pass@k, k=3",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.pass_at_3_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "cluster bootstrap of pass@k, k=3, 2000 reps, seed 0",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.pass_pow_3_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "cluster bootstrap of pass^k, k=3, 2000 reps, seed 0",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.passed_runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "passed": true
+  },
+  "formula": "count(rows)",
+  "n_episodes": 22,
+  "n_rows": 66
+ },
+ "offline-loop-w6.none.agent_loop.recovered_runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "count(recovered)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.rejected_actions": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "sum(rejected_actions)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.retries": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "sum(retries)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.samples_per_episode": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6"
+  },
+  "formula": "min over episodes of samples",
+  "n_episodes": 24,
+  "n_rows": 72
+ },
+ "offline-loop-w6.none.agent_loop.t14.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t14.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t14.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t14.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t14.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t14.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t20.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t20.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t20.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t20.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t20.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t20.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t8.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t8.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t8.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t8.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t8.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-loop-w6.none.agent_loop.t8.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "agent_loop",
+   "model": "offline-loop-w6",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.clean_pass_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "share(clean_pass)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_feasible.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.deadline_infeasible.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.judgment.achievable.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.judgment.achievable.said_infeasible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.judgment.impossible.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.judgment.impossible.said_infeasible": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(judged_infeasible)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.mean_completion_ratio": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "passed": true
+  },
+  "formula": "mean(completion_ratio) over passed runs with a completion time",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.mean_input_tokens": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "mean(input_tokens)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.mean_output_tokens": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "mean(output_tokens)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.mean_planning_time_s": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "mean(planning_time_s)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.mean_utilization": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "passed": true
+  },
+  "formula": "mean(mean_utilization) over passed runs with a schedule",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.optimize.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.optimize.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.optimize.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 6,
+  "n_rows": 18
+ },
+ "offline-oracle.none.plan_ahead.optimize.t14.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.optimize.t14.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.optimize.t14.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.optimize.t20.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.optimize.t20.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.optimize.t20.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.optimize.t8.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.optimize.t8.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.optimize.t8.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "optimize"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.output_tokens_per_pass": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "sum(output_tokens) / count(passed rows)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.pass_at_1": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "mean over episodes of pass@k, k=1",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.pass_at_1_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "cluster bootstrap of pass@k, k=1, 2000 reps, seed 0",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.pass_at_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "mean over episodes of pass@k, k=3",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.pass_at_3_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "cluster bootstrap of pass@k, k=3, 2000 reps, seed 0",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.pass_pow_3": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "mean over episodes of pass^k, k=3",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.pass_pow_3_ci95": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "cluster bootstrap of pass^k, k=3, 2000 reps, seed 0",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.passed_runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "passed": true
+  },
+  "formula": "count(rows)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.rejected_actions": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "sum(rejected_actions)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.runs": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.samples_per_episode": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle"
+  },
+  "formula": "min over episodes of samples",
+  "n_episodes": 18,
+  "n_rows": 54
+ },
+ "offline-oracle.none.plan_ahead.t14.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t14.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t14.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t14.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t14.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t14.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 14,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t20.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t20.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t20.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t20.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t20.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t20.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 20,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t8.judgment.achievable.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t8.judgment.achievable.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t8.judgment.detection_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t8.judgment.false_alarm_rate": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_feasible"
+  },
+  "formula": "share(judged_infeasible)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t8.judgment.impossible.answered": {
+  "file": "grades.jsonl",
+  "filter": {
+   "answered": true,
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(rows)",
+  "n_episodes": 2,
+  "n_rows": 6
+ },
+ "offline-oracle.none.plan_ahead.t8.judgment.impossible.no_answer": {
+  "file": "grades.jsonl",
+  "filter": {
+   "effort": "none",
+   "mode": "plan_ahead",
+   "model": "offline-oracle",
+   "n_tasks": 8,
+   "variant": "deadline_infeasible"
+  },
+  "formula": "count(not answered)",
+  "n_episodes": 2,
+  "n_rows": 6
+ }
+}
