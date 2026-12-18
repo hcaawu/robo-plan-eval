@@ -254,6 +254,8 @@ table.looptbl td.k { font-weight: 700; }
 .mini.accent h3 { color: #1F63B8; }
 .mini ul, .mini ol { font-size: 24px; line-height: 1.3; color: #14171F; margin: 0; padding-left: 32px; }
 
+section.tight { gap: 36px; }
+
 </style>
 </head>
 <body>
@@ -433,38 +435,7 @@ The failures repeat: every tool clash crossed zones, 4 of 4, so it seems to trea
 It is confidently wrong: all 6 rule-breaking plans said they had been checked. Its feasibility judgment holds, though: 40 of 40 impossible deadlines caught, 2 false alarms in 38.</aside>
 </section>
 
-<section id="future">
-<h2 class="title">Future: scale the harness, and keep the tasks ahead of the models</h2>
-<div class="cols">
-<div class="col fut">
-<h3>Scaling to thousands of rollouts</h3>
-<ul>
-<li>A stateless environment API: state in, new state and its hash out</li>
-<li>Scale the environment out; model calls set the pace</li>
-<li>Per-model queues, rate limits, retries that never apply a step twice</li>
-<li>Pinned environment versions and cached solver answers</li>
-</ul>
-</div>
-<div class="col fut accent">
-<h3>Red teaming as models improve</h3>
-<ul>
-<li>A difficulty ladder from the generator’s settings</li>
-<li>Search for scenarios the strongest model fails</li>
-<li>Mid-run breakdowns and smaller context windows</li>
-<li>Answers stay solver-proven; a fixed anchor set tracks progress</li>
-</ul>
-</div>
-</div>
-<aside>(~60 s) Two things I would build as this grows.
-
-Scaling. Today the environment is an in-process Python object. To serve thousands of rollouts from several models at once, I would put it behind a stateless API: each step call carries the run’s state and returns the new state and its hash, so any server can answer any call, and replay still works. Simulated time pauses while the model thinks, so the environment itself is cheap; model calls set the pace. So the real work is per-model queues with rate limits, and step ids so a retried call is never applied twice. Each run pins the environment and suite versions, and solver answers are cached per scenario, as the grader already does for its hindsight bound.
-
-Red teaming. The generator already has settings for task count, robots, benches, shared tools and mobile robots. I would turn them into a difficulty ladder and search for scenarios the strongest model fails, aimed at its known weak spots such as cross-zone tools and travel from the start position. In the agent loop I would add mid-run breakdowns and smaller context windows. Two guardrails: every answer must stay proven by the solver, so difficulty never outruns ground truth, and a fixed anchor set stays in every run so scores stay comparable over time.
-
-The next slide shows the red-teaming idea as an automatic loop.</aside>
-</section>
-
-<section id="loop" class="with-foot">
+<section id="loop" class="with-foot tight">
 <h2 class="title">Limits, next steps, and the red vs blue loop</h2>
 <div class="teams"><p class="red">Red team: make the tasks harder</p><p class="blue">Blue team: make the agent better</p></div>
 <div class="loopdiag compact">
@@ -499,15 +470,18 @@ The next slide shows the red-teaming idea as an automatic loop.</aside>
 <li>About 120 scenarios, for ±5-point intervals</li>
 <li>Run Claude in the agent loop</li>
 <li>Brute-force the solver; audit attributions</li>
+<li>Stateless environment API for parallel rollouts</li>
 </ol>
 </div>
 </div>
 <p class="foot">Guardrails: every job is solver-proven before use, and a fixed anchor set runs every round, so a rising score means real progress.</p>
 <aside>(~60 s) Limits I’d raise myself: one model at one setting, so this shows where Haiku breaks, not yet frontier models in general. Small samples. The 64,000-token cap caused 10 of 21 failures, although 44,000 tokens for a 60-task plan is a cost finding in itself. And the agent loop has run only with offline stand-ins.
 
-Next, in order: Sonnet and Opus at two effort levels to see where their curves bend; about 120 scenarios for plus-or-minus 5 points; a Claude runner for the loop; and a brute-force check of the solver plus a human audit of attributions.
+Next, in order: Sonnet and Opus at two effort levels to see where their curves bend; about 120 scenarios for plus-or-minus 5 points; a Claude runner for the loop; a brute-force check of the solver plus a human audit of attributions; and then scale.
 
-Longer term, the diagram: an automatic loop with the eval system as referee. Left, the red team turns the generator’s settings up to make harder jobs, keeps only the ones the solver can prove, and runs them through the eval system; once the agent passes a level reliably, judged by pass^k, it moves up to the next level. Right, the blue team clusters the failures by category and attribution, improves the agent with prompts, tools or training data, and re-tests on the same suite.
+Scaling: today the environment is an in-process Python object. To serve thousands of rollouts from several models at once, I would put it behind a stateless API: each step call carries the run’s state and returns the new state and its hash, so any server can answer any call, and replay still works. Simulated time pauses while the model thinks, so the environment itself is cheap; model calls set the pace. So the real work is per-model queues with rate limits, and step ids so a retried call is never applied twice. Each run pins the environment and suite versions, and solver answers are cached per scenario.
+
+Longer term, the diagram: an automatic loop with the eval system as referee. Left, the red team turns the generator’s settings up to make harder jobs, keeps only the ones the solver can prove, and runs them through the eval system; once the agent passes a level reliably, judged by pass^k, it moves up to the next level. Right, the blue team clusters the failures by category and attribution, improves the agent with prompts, tools or training data, and re-tests on the same suite. The generator already has the settings for a difficulty ladder: task count, robots, benches, shared tools and mobile robots. In the agent loop I would add mid-run breakdowns and smaller context windows.
 
 Two guardrails keep it honest: nothing enters the suite without a proof, and a fixed anchor set runs every round, so a rising score is real progress, not an easier suite.
 
