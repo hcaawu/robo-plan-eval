@@ -264,12 +264,31 @@ section.tight { gap: 36px; }
 .chart .qnote { font-size: 24px; color: #4A5160; margin: 0; }
 
 /* Eval levels */
-table.levels { width: 100%; font-size: 25px; line-height: 1.3; color: #14171F; border-collapse: collapse; }
-table.levels td, table.levels th { padding: 14px 16px; vertical-align: top; text-align: left; border-bottom: 1px solid #D9DCE1; }
-table.levels th { font-weight: 700; color: #59606E; }
-table.levels td.k { font-weight: 700; white-space: nowrap; }
-table.levels .n { display: inline-block; width: 34px; height: 34px; line-height: 34px; margin-right: 12px; border-radius: 50%;
-  background: #E3EDFA; color: #2A77D4; text-align: center; font-size: 20px; vertical-align: 1px; }
+section.levels-slide { gap: 40px; }
+.lv-groups { display: flex; gap: 48px; align-items: stretch; }
+.lv-group { display: flex; flex-direction: column; gap: 16px; }
+.lv-group.measure { flex: 4; }
+.lv-group.find { flex: 2; }
+.lv-head { display: flex; align-items: center; justify-content: space-between; font: 700 26px 'Space Grotesk', Arial, sans-serif; padding-bottom: 10px; border-bottom: 4px solid; }
+.measure .lv-head { color: #2A77D4; border-color: #2A77D4; }
+.find .lv-head { color: #D9572B; border-color: #D9572B; }
+.lv-axis { display: flex; align-items: center; gap: 12px; font: 400 20px Inter, Arial, sans-serif; color: #59606E; }
+.lv-axis i { display: inline-block; width: 90px; height: 2px; background: #9AA1AD; position: relative; }
+.lv-axis i::after { content: ""; position: absolute; right: -2px; top: -6px; border-left: 12px solid #9AA1AD; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.lv-cards { display: flex; gap: 16px; flex: 1; }
+.lv-card { flex: 1; background: #FFFFFF; border: 1px solid #D9DCE1; border-radius: 16px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; }
+.lv-name { display: flex; align-items: center; gap: 10px; font: 700 22px Inter, Arial, sans-serif; color: #59606E; }
+.lv-name b { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; color: #FFFFFF; }
+.measure .lv-name b { background: #2A77D4; }
+.find .lv-name b { background: #D9572B; }
+.lv-q { margin: 0; font: 700 29px/1.15 'Space Grotesk', Arial, sans-serif; color: #14171F; min-height: 104px; }
+.lv-run { margin: 0; font-size: 21px; line-height: 1.35; color: #3A404C; flex: 1; }
+.lv-gate { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; color: #14171F; padding-top: 12px; border-top: 1px solid #E4E6EA; }
+.lv-gate.soft { color: #59606E; font-weight: 400; }
+.lv-back { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; color: #D9572B; background: #FBEDE7; border-radius: 12px; padding: 14px 18px; }
+.lv-back::before { content: "↩ "; }
+.lv-shared { background: #16181D; color: #E8EAEE; border-radius: 16px; padding: 22px 28px; font-size: 24px; display: flex; align-items: center; gap: 24px; }
+.lv-shared span { font: 700 24px 'Space Grotesk', Arial, sans-serif; color: #8DB8F2; white-space: nowrap; }
 
 </style>
 </head>
@@ -458,31 +477,35 @@ And plan quality is not the problem either: plans that pass finish at 1.09 times
 Every figure here comes from the report the system generates, and the checker recomputes each one.</aside>
 </section>
 
-<section id="levels" class="with-foot tight">
-<h2 class="title">Different questions need different eval levels</h2>
-<table class="levels">
-<tr><th style="width:15%">Level</th><th style="width:25%">Used when</th><th style="width:33%">What runs</th><th>Pass or fail</th></tr>
-<tr><td class="k"><span class="n">1</span>Smoke</td><td>Any change to the eval code</td><td>Offline agents and the checker; seconds, no API calls</td><td>Every check must hold</td></tr>
-<tr><td class="k"><span class="n">2</span>Dev loop</td><td>Tuning a prompt or agent</td><td>A small sample covering every size, 1–3 runs each</td><td>None: direction only, noisy</td></tr>
-<tr><td class="k"><span class="n">3</span>Release gate</td><td>Shipping a prompt, agent or model</td><td>The fixed anchor set, compared with the last release</td><td>Blocked by a drop beyond the interval or a new failure category</td></tr>
-<tr><td class="k"><span class="n">4</span>Thorough</td><td>Choosing a model; headline numbers</td><td>About 120 scenarios, every size, both modes</td><td>None: it produces the report</td></tr>
-<tr><td class="k"><span class="n">5</span>Red team</td><td>Looking for new failures</td><td>New, harder jobs; many jobs, few runs each</td><td>New categories join levels 3 and 4</td></tr>
-<tr><td class="k"><span class="n">6</span>Production</td><td>After deploy</td><td>Real job logs replayed through the same grader</td><td>Alert when the failure mix shifts</td></tr>
-</table>
-<p class="foot">Every level uses the same grader; only the jobs and the number of runs change. Add jobs before repeats: 135 correlated runs count as about 76.</p>
-<aside>(~45 s) One eval system, six levels, each answering a different question at a different cost.
+<section id="levels" class="levels-slide">
+<h2 class="title">One grader, six levels, each for a different purpose</h2>
+<div class="lv-groups">
+  <div class="lv-group measure">
+    <div class="lv-head"><span>Measure a change</span><span class="lv-axis">seconds, free <i></i> hours, many API calls</span></div>
+    <div class="lv-cards">
+      <div class="lv-card"><div class="lv-name"><b>1</b>Smoke</div><p class="lv-q">Keep the eval itself correct</p><p class="lv-run">Offline agents and the checker</p><p class="lv-gate">Every check must hold</p></div>
+      <div class="lv-card"><div class="lv-name"><b>2</b>Dev loop</div><p class="lv-q">Quick feedback while tuning</p><p class="lv-run">Small sample, 1–3 runs each</p><p class="lv-gate soft">No gate: direction only</p></div>
+      <div class="lv-card"><div class="lv-name"><b>3</b>Release gate</div><p class="lv-q">Catch regressions before release</p><p class="lv-run">Fixed anchor set vs the last release</p><p class="lv-gate">Blocks on a real drop or a new failure category</p></div>
+      <div class="lv-card"><div class="lv-name"><b>4</b>Thorough</div><p class="lv-q">Compare models with tight intervals</p><p class="lv-run">About 120 scenarios, both modes</p><p class="lv-gate soft">Produces the report</p></div>
+    </div>
+  </div>
+  <div class="lv-group find">
+    <div class="lv-head"><span>Find what’s new</span></div>
+    <div class="lv-cards">
+      <div class="lv-card"><div class="lv-name"><b>5</b>Red team</div><p class="lv-q">Find new failures before users do</p><p class="lv-run">New, harder jobs; many jobs, few runs</p></div>
+      <div class="lv-card"><div class="lv-name"><b>6</b>Production</div><p class="lv-q">Catch drift on real jobs</p><p class="lv-run">Real job logs through the same grader</p></div>
+    </div>
+    <p class="lv-back">Every new failure becomes a permanent test in levels 3 and 4</p>
+  </div>
+</div>
+<div class="lv-shared"><span>Shared by every level</span>solver-proven jobs · one trace format · one grader · a checker that recomputes every number</div>
+<aside>(~45 s) The point: one eval system, used at six levels, each for a different purpose and at a different cost.
 
-Smoke runs on every change to the eval code: the oracle must pass every job, each faulty agent must fail with its expected category, and the checker must recompute every number. Seconds, no API calls.
+Four levels measure a change, from cheapest to costliest. Smoke keeps the eval itself correct: the oracle must pass every job, each faulty agent must fail with its expected category, and the checker must recompute every number. Seconds, no API calls. The dev loop gives quick feedback while tuning a prompt or agent: a small sample, noisy, never a gate. The release gate catches regressions before release: the fixed anchor set against the last release, same jobs and seeds, blocking on a drop beyond the interval or any new failure category. Thorough compares models with tight intervals: about 120 scenarios for ±5-point intervals; it produces the report.
 
-The dev loop is a small sample for quick direction while tuning a prompt or agent. It is noisy and never a gate.
+Two levels find what’s new. The red team generates harder jobs to find new failures before users do; production replays real job logs through the same grader and alerts when the mix of failures shifts. Anything either one finds becomes a permanent test in the release gate and the thorough run.
 
-The release gate runs the fixed anchor set against the last release, same jobs and seeds, and blocks on a drop beyond the interval or any new failure category.
-
-Thorough is the full grid, about 120 scenarios for ±5-point intervals, for choosing between models and for headline numbers.
-
-The red team generates new, harder jobs to find failures; anything new becomes a permanent test in levels 3 and 4. Production replays real job logs through the same grader and alerts when the mix of failures shifts.
-
-The point that ties them together: the grader never changes between levels, so a category means the same thing everywhere. And because runs of one job are correlated, a bigger level should add jobs, not repeats.</aside>
+What ties them together is the bottom band: the jobs, the trace format, the grader and the checker never change between levels, so a failure category means the same thing everywhere. And because runs of one job are correlated, a bigger level adds jobs, not repeats.</aside>
 </section>
 
 <section id="loop" class="with-foot tight">

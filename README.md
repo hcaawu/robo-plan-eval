@@ -206,16 +206,16 @@ pilot/                    the pilot studies that came first (see pilot/README.md
 
 ## Eval levels
 
-Different questions need different runs. Today every run uses the one suite in `data/suite`; this is how it would split into levels. Every level uses the same grader, so a failure category means the same thing at every level; only the jobs and the number of runs change.
+Different purposes need different runs. Today every run uses the one suite in `data/suite`; this is how it would split into levels. Every level uses the same grader, so a failure category means the same thing at every level; only the jobs and the number of runs change.
 
-| Level | Used when | What runs | Pass or fail |
+| Level | Purpose | What runs | Pass or fail |
 |---|---|---|---|
-| 1 · Smoke | Any change to the eval code | `pytest` and `bench dryrun`: the oracle passes every job, each faulty agent fails with its expected category, `bench check` recomputes every number. Seconds, no API calls | Every check must hold |
-| 2 · Dev loop | Tuning a prompt or agent | A small sample covering every size, 1–3 runs each | None: direction only, noisy |
-| 3 · Release gate | Shipping a prompt, agent or model | The fixed anchor set, same jobs and seeds, compared with the last release | Blocked by a drop beyond the confidence interval or a new failure category |
-| 4 · Thorough | Choosing a model or effort setting; headline numbers | The full grid: every size, both modes, about 120 scenarios for ±5-point intervals | None: it produces the report |
-| 5 · Red team | Looking for new failures | New, harder generated jobs; many jobs, few runs each | New failure categories become permanent tests in levels 3 and 4 |
-| 6 · Production | After deploy | Real job logs replayed through the same grader | Alert when the mix of failure categories shifts |
+| 1 · Smoke | Keep the eval itself correct, on any change to the eval code | `pytest` and `bench dryrun`: the oracle passes every job, each faulty agent fails with its expected category, `bench check` recomputes every number. Seconds, no API calls | Every check must hold |
+| 2 · Dev loop | Quick feedback while tuning a prompt or agent | A small sample covering every size, 1–3 runs each | None: direction only, noisy |
+| 3 · Release gate | Catch regressions before releasing a prompt, agent or model | The fixed anchor set, same jobs and seeds, compared with the last release | Blocked by a drop beyond the confidence interval or a new failure category |
+| 4 · Thorough | Compare models or effort settings with tight intervals; headline numbers | The full grid: every size, both modes, about 120 scenarios for ±5-point intervals | None: it produces the report |
+| 5 · Red team | Find new failures before users do | New, harder generated jobs; many jobs, few runs each | New failure categories become permanent tests in levels 3 and 4 |
+| 6 · Production | Catch drift on real jobs after deploy | Real job logs replayed through the same grader | Alert when the mix of failure categories shifts |
 
 Runs of one episode are correlated (see the aggregation section), so a bigger level should add scenarios, not repeats.
 
