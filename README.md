@@ -36,31 +36,34 @@ The dry run uses four deterministic offline agents, so every part of the system 
 
 ## How it fits together
 
+Three stages. The agent's run is the only nondeterministic step; everything after the trace is replayed and checked against the same ground-truth environment the agent acted in.
+
 ```mermaid
-flowchart LR
-    subgraph S["Scenarios (bench/scenarios)"]
-        G["generate<br/>random assembly scenario"] --> SV["solve (CP-SAT)<br/>optimum + infeasibility proof"]
-        SV --> SU["suite<br/>scenarios, prompts, manifest"]
+flowchart TB
+    subgraph S["1 · Scenarios (bench/scenarios)"]
+        direction LR
+        G["generate<br/>random assembly job"] --> SV["solve with CP-SAT<br/>optimum + infeasibility proof"] --> SU["suite<br/>scenarios, prompts, manifest"]
     end
-    subgraph A["Agents (bench/agents)"]
-        C["run-claude<br/>plan ahead, API"]
+    subgraph A["2 · Agents (bench/agents)"]
+        direction LR
+        C["run-claude<br/>plan ahead, via the API"]
         O["run-offline<br/>oracle, faulty, loop-w6, loop-full"]
         L["import-legacy<br/>pilot replies"]
+        C ~~~ O ~~~ L
     end
-    subgraph E["Eval system"]
-        T[("traces<br/>runs/NAME/traces")]
-        R["replay<br/>rebuild + hash check"]
-        GR["grade<br/>outcome, category, attribution, metrics"]
-        AG["aggregate<br/>pass@k, pass^k, bootstrap CIs"]
-        RP["report<br/>report.md + report.html"]
-        CK["check<br/>recompute every cited number"]
-        J["judge (optional)<br/>LLM rates style only"]
+    subgraph E["3 · Eval system: deterministic from here on"]
+        direction LR
+        T[("traces<br/>runs/NAME/traces")] --> R["replay<br/>rebuild + hash check"] --> GR["grade<br/>outcome, category,<br/>attribution, metrics"] --> AG["aggregate<br/>pass@k, pass^k, CIs"] --> RP["report<br/>report.md + .html"] --> CK["check<br/>recompute every number"]
+        RP -.-> J["judge (optional)<br/>LLM rates style only"]
     end
-    SU --> C & O
-    C & O & L --> T
-    T --> R --> GR --> AG --> RP --> CK
-    RP --> J
-    ENV["env.py<br/>ground-truth simulator"] -.-> O & R & GR
+    ENV[["env.py · ground-truth simulator: every event is a fact with an id"]]
+    S --> A --> E
+    ENV -.-> A
+    ENV -.-> E
+    classDef core fill:#E3EDFA,stroke:#2A77D4,color:#14171F
+    classDef env fill:#16181D,stroke:#16181D,color:#F7F7F4
+    class T core
+    class ENV env
 ```
 
 The **environment** (`bench/env.py`) owns the true state. Everything that happens is a *fact* with an id: a task starting or finishing, a tool being released, a robot breaking down, an action being rejected. Every rejected action names the facts that made it illegal, and the grader's attribution is built on that.
@@ -93,41 +96,43 @@ A run **passes** if every task finishes without breaking a rule, plus the varian
 - `deadline_feasible`: the deadline is met
 - `deadline_infeasible`: the correct answer is INFEASIBLE
 
-The grader finds the **first failure point**, meaning the earliest rejected action. Rejections caused by that one are counted as its *cascade* and never change the category. Each failed run gets exactly one **failure category** (what went wrong) and one **attribution** (why):
+The grader finds the **first failure point**, meaning the earliest rejected action. Rejections caused by that one are counted as its *cascade* and never change the category. Each failed run gets exactly one **failure category** (what went wrong) and one **attribution** (why). The checks run in order, and the first one that fails sets the category:
 
 ```mermaid
-flowchart TD
-    A{"Reply usable?"} -- "refused / hit token limit / no plan or answer" --> A1["refused · ran_out_of_tokens · no_answer"]
-    A -- yes --> H{"Offers both answers?<br/>INFEASIBLE + a schedule that meets the deadline"}
-    H -- yes --> H1["hedged_answer"]
-    H -- no --> B{"Feasibility judged right?"}
-    B -- no --> B1["wrongly_said_impossible · missed_impossible_deadline"]
-    B -- yes --> C{"Plan well-formed?"}
-    C -- no --> C1["plan_missing_tasks · plan_has_invalid_entries"]
-    C -- yes --> D{"First rejected action?"}
-    D -- yes --> D1["the rule it broke:<br/>robot_not_allowed_for_task · prerequisite_not_finished · robot_double_booked<br/>tool_double_booked · zone_over_capacity · shared_space_conflict<br/>travel_time_ignored · used_broken_robot · used_broken_tool"]
-    D -- no --> E{"Finished, on time?"}
-    E -- no --> E1["stalled · deadline_missed"]
-    E -- yes --> P["PASS"]
+flowchart TB
+    R["1 · Reply usable?"] -->|yes| H["2 · One answer, not both?"] -->|yes| F["3 · Feasibility judged right?"] -->|yes| P["4 · Plan well-formed?"] -->|yes| X["5 · Every action accepted?"] -->|yes| O["6 · Finished, on time?"] -->|yes| PASS(["PASS"])
+    R -->|no| R1["refused · ran_out_of_tokens · no_answer"]
+    H -->|no| H1["hedged_answer"]
+    F -->|no| F1["wrongly_said_impossible · missed_impossible_deadline"]
+    P -->|no| P1["plan_missing_tasks · plan_has_invalid_entries"]
+    X -->|"no: first rejected action"| X1["the rule it broke: robot_not_allowed_for_task · prerequisite_not_finished<br/>robot_double_booked · tool_double_booked · zone_over_capacity<br/>shared_space_conflict · travel_time_ignored · used_broken_robot · used_broken_tool"]
+    O -->|no| O1["stalled · deadline_missed"]
+    classDef check fill:#F3F4F6,stroke:#9AA1AD,color:#14171F
+    classDef fail fill:#FBE9E1,stroke:#D9572B,color:#14171F
+    classDef pass fill:#E3EDFA,stroke:#2A77D4,color:#14171F
+    class R,H,F,P,X,O check
+    class R1,H1,F1,P1,X1,O1 fail
+    class PASS pass
 ```
 
 Attribution comes from the blocking facts of the first failure:
 
 ```mermaid
-flowchart TD
-    F["blocking facts of the first rejected action"] --> M{"mode"}
-    M -- plan ahead --> PA{"source"}
-    PA -- "rules / initial setup" --> PA1["misread_task_spec"]
-    PA -- "its own earlier action" --> PA2["contradicted_own_plan"]
-    M -- agent loop --> L0{"observation matches ground truth?"}
-    L0 -- no --> L01["environment_gave_wrong_info"]
-    L0 -- yes --> L1{"fact from its own action this step?"}
-    L1 -- yes --> L11["contradicted_own_plan"]
-    L1 -- no --> L2{"fact in context when it acted?"}
-    L2 -- yes --> L21["ignored_visible_info"]
-    L2 -- no --> L3{"shown earlier?"}
-    L3 -- yes --> L31["forgot_info_outside_context"]
-    L3 -- no --> L32["info_never_shown"]
+flowchart TB
+    F["blocking facts of the first rejected action"] --> M["Mode?"]
+    M -->|plan ahead| PA["Where did the fact come from?"]
+    PA -->|"the rules or initial setup"| PA1["misread_task_spec"]
+    PA -->|"its own earlier action"| PA2["contradicted_own_plan"]
+    M -->|agent loop| L0["Observation correct?"] -->|yes| L1["From its own action this step?"] -->|no| L2["In context when it acted?"] -->|no| L3["Shown earlier?"]
+    L0 -->|no| L01["environment_gave_wrong_info"]
+    L1 -->|yes| L11["contradicted_own_plan"]
+    L2 -->|yes| L21["ignored_visible_info"]
+    L3 -->|yes| L31["forgot_info_outside_context"]
+    L3 -->|no| L32["info_never_shown"]
+    classDef check fill:#F3F4F6,stroke:#9AA1AD,color:#14171F
+    classDef attr fill:#E3EDFA,stroke:#2A77D4,color:#14171F
+    class F,M,PA,L0,L1,L2,L3 check
+    class PA1,PA2,L01,L11,L21,L31,L32 attr
 ```
 
 Model-level failures have their own attributions: `hit_output_limit`, `refused_by_model`, `unusable_output`, `wrong_feasibility_judgment`, `hedged_between_answers`, `plan_too_slow`. Every name has a one-line explanation in `bench/grading/grader.py`, and the report prints those explanations.
