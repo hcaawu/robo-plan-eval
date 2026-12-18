@@ -485,7 +485,7 @@ Every figure here comes from the report the system generates, and the checker re
 </ol>
 </div>
 </div>
-<p class="foot">Guardrails: every job is solver-proven before use, and a fixed anchor set runs every round, so a rising score means real progress.</p>
+<p class="foot">Guardrails: every job is solver-proven before use, a fixed anchor set runs every round, and every new failure category or attribution becomes a permanent part of the suite.</p>
 <aside>(~60 s) Limits I’d raise myself: one model at one setting, so this shows where Haiku breaks, not yet frontier models in general. Small samples. The 64,000-token cap caused 10 of 21 failures, although 44,000 tokens for a 60-task plan is a cost finding in itself. And the agent loop has run only with offline stand-ins.
 
 One more: simulated time pauses while the agent thinks. That isolates decision quality from model speed and keeps runs reproducible, and thinking time is still logged per call. But it never charges for slow thinking, which a live agent would pay for: robots sit idle and the world moves on. A real-time mode that advances the clock by thinking time would measure that.
@@ -496,7 +496,7 @@ Scaling: today the environment is an in-process Python object. To serve thousand
 
 Longer term, the diagram: an automatic loop with the eval system as referee. Left, the red team turns the generator’s settings up to make harder jobs, keeps only the ones the solver can prove, and runs them through the eval system; once the agent passes a level reliably, judged by pass^k, it moves up to the next level. Right, the blue team clusters the failures by category and attribution, improves the agent with prompts, tools or training data, and re-tests on the same suite. The generator already has the settings for a difficulty ladder: task count, robots, benches, shared tools and mobile robots. In the agent loop I would add mid-run breakdowns and smaller context windows.
 
-Two guardrails keep it honest: nothing enters the suite without a proof, and a fixed anchor set runs every round, so a rising score is real progress, not an easier suite.
+Three guardrails keep it honest: nothing enters the suite without a proof; a fixed anchor set runs every round, so a rising score is real progress, not an easier suite; and every new failure category or attribution the loop turns up becomes a permanent part of the suite, so a fix for one failure can never quietly bring back another.
 
 That’s where I’d take it next. Happy to take questions.</aside>
 </section>
