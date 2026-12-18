@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-robot planning eval: onsite talk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Viewer */
+html, body { margin: 0; height: 100%; background: #0E0F12; overflow: hidden; }
+#stage { position: absolute; width: 1920px; height: 1080px; left: 50%; top: 50%; transform-origin: 0 0; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+#stage > section:not(.active) { display: none; }
+h1, h2, h3, p { margin: 0; }
+section aside { display: none; }
+.conn { position: absolute; left: 0; top: 0; overflow: visible; }
+.flow .arrow { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
+table { border-collapse: collapse; }
+table.decisions td, table.decisions th, table.looptbl td, table.looptbl th { border-bottom: 1px solid #D9DCE1; }
+#bar { position: fixed; right: 16px; bottom: 12px; font: 13px Inter, Arial, sans-serif; color: #9AA1AD; }
+#notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto;
+  background: rgba(14, 15, 18, 0.94); color: #E8EAEE; font: 17px/1.5 Inter, Arial, sans-serif; padding: 18px 28px; white-space: pre-wrap; }
+body.show-notes #notes { display: block; }
+body.show-notes #bar { display: none; }
+
+/* Deck styles */
+body { font-family: 'Inter', Arial, sans-serif; color: #14171F; }
+
+section {
+  padding: 128px;
+  box-sizing: border-box;
+  background: #F7F7F4;
+  color: #14171F;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+section.with-foot { padding: 128px 128px 160px; }
+
+h2.title {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  color: #14171F;
+  margin: 0;
+}
+
+.foot {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  width: 1664px;
+  margin: 0;
+  font-size: 24px;
+  color: #59606E;
+}
+
+/* Cover */
+section.cover {
+  background: #16181D;
+  color: #F2F3F5;
+  justify-content: center;
+  gap: 40px;
+}
+.cover .eyebrow { font-size: 24px; color: #8DB8F2; margin: 0; letter-spacing: 0.3px; }
+.cover .cover-title {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: #F7F7F4;
+  margin: 0;
+  width: 1500px;
+}
+.cover .cover-body { display: flex; flex-direction: column; gap: 22px; width: 1500px; }
+.cover .lead { font-size: 44px; line-height: 1.3; color: #F7F7F4; margin: 0; }
+.cover .point { font-size: 34px; line-height: 1.45; color: #BFC6D2; margin: 0; }
+.cover .point b { color: #F7F7F4; }
+
+/* Flow of three cards */
+.flow { display: flex; align-items: stretch; gap: 20px; }
+.flow .arrow { align-self: center; width: 44px; height: 24px; background: #9AA1AD; }
+.step {
+  flex: 1;
+  box-sizing: border-box;
+  padding: 48px;
+  border-radius: 24px;
+  background: #ECEEF1;
+}
+.step h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  margin: 0 0 20px;
+  color: #14171F;
+}
+.step .body { font-size: 34px; line-height: 1.4; color: #3F4655; margin: 0; }
+.step.accent { background: #E3EDFA; border: 3px solid #2A77D4; }
+.step.accent h3 { color: #1F63B8; }
+.note { font-size: 32px; color: #4A5160; margin: 0; }
+
+/* Decision table */
+table.decisions { width: 100%; font-size: 30px; color: #14171F; }
+table.decisions td, table.decisions th { padding: 22px 18px; }
+table.decisions th { text-align: left; font-weight: 700; color: #59606E; }
+table.decisions td.k { font-weight: 700; }
+
+/* Grader slide */
+.split { display: flex; gap: 64px; align-items: flex-start; }
+.checks { flex: 1; display: flex; flex-direction: column; gap: 36px; padding-top: 8px; }
+.checks .check { font-size: 36px; line-height: 1.35; margin: 0; color: #3F4655; }
+.checks .check b { color: #14171F; }
+.aicard {
+  width: 700px;
+  box-sizing: border-box;
+  padding: 48px;
+  border-radius: 24px;
+  background: #E3EDFA;
+  border: 3px solid #2A77D4;
+}
+.aicard h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1F63B8;
+  margin: 0 0 20px;
+}
+.aicard ul { font-size: 32px; line-height: 1.4; color: #14171F; margin: 0; padding-left: 36px; }
+.aicard li { margin-bottom: 12px; }
+
+/* Findings chart */
+.findings-row { display: flex; gap: 64px; align-items: flex-start; }
+.chart { width: 1080px; display: flex; flex-direction: column; gap: 20px; }
+.legend { display: flex; align-items: center; gap: 40px; }
+.legend .clabel { font-size: 28px; color: #4A5160; margin: 0; }
+.key { display: flex; align-items: center; gap: 12px; }
+.key .sw { width: 22px; height: 22px; }
+.key p { font-size: 24px; color: #4A5160; margin: 0 16px 0 0; }
+.sw.gray, .bar.gray { background: #C2C6CC; }
+.sw.blue, .bar.blue { background: #2A77D4; }
+.bars { display: flex; height: 440px; align-items: flex-end; border-bottom: 2px solid #B5BAC1; }
+.grp { flex: 1; display: flex; justify-content: center; align-items: flex-end; gap: 8px; }
+.barcol { width: 86px; display: flex; flex-direction: column; align-items: center; }
+.barcol .val { font-size: 24px; color: #59606E; margin: 0 0 8px; white-space: nowrap; }
+.barcol .val.blue { color: #1F63B8; font-weight: 700; }
+.bar { width: 86px; }
+.cats { display: flex; }
+.cats p { flex: 1; text-align: center; font-size: 26px; color: #4A5160; margin: 0; }
+.side { flex: 1; display: flex; flex-direction: column; gap: 44px; padding-top: 56px; }
+.side h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1F63B8;
+  margin: 0 0 10px;
+}
+.side .body { font-size: 28px; line-height: 1.4; color: #3F4655; margin: 0; }
+
+/* Limits and next steps */
+.cols { display: flex; gap: 48px; align-items: stretch; }
+.col {
+  flex: 1;
+  box-sizing: border-box;
+  padding: 48px;
+  border-radius: 24px;
+  background: #ECEEF1;
+}
+.col.accent { background: #E3EDFA; }
+.col h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #4A5160;
+  margin: 0 0 24px;
+}
+.col.accent h3 { color: #1F63B8; }
+.col ul, .col ol { font-size: 32px; line-height: 1.4; color: #14171F; margin: 0; padding-left: 40px; }
+.col li { margin-bottom: 14px; }
+.question { font-size: 40px; font-weight: 700; color: #1F63B8; margin: 0; }
+
+/* Animated plan */
+.anim-frame {
+  height: 644px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 24px;
+}
+
+/* Red team vs blue team loop */
+.teams { display: flex; justify-content: space-between; }
+.teams p { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; margin: 0; }
+.teams .red { color: #B8461E; }
+.teams .blue { color: #1F63B8; }
+.loopdiag { position: relative; width: 1664px; height: 520px; }
+.node {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 22px 26px;
+  border-radius: 20px;
+  border: 3px solid;
+}
+.node h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700; margin: 0 0 6px; color: #14171F; }
+.node .sub { font-size: 24px; line-height: 1.3; margin: 0; color: #3F4655; }
+.node.redn { background: #FBE9E1; border-color: #D9572B; }
+.node.bluen { background: #E3EDFA; border-color: #2A77D4; }
+.node.hub { background: #16181D; border-color: #16181D; }
+.node.hub h3 { color: #F7F7F4; }
+.node.hub .sub { color: #BFC6D2; }
+x-connector.redc { color: #D9572B; border-width: 3px; }
+x-connector.bluec { color: #2A77D4; border-width: 3px; }
+.edge { position: absolute; margin: 0; font-size: 24px; white-space: nowrap; }
+.edge.red { color: #B8461E; }
+.edge.blue { color: #1F63B8; }
+
+/* Agent loop slide */
+.loopcard {
+  width: 780px;
+  box-sizing: border-box;
+  padding: 40px 40px 28px;
+  border-radius: 24px;
+  background: #ECEEF1;
+}
+.loopcard .loopcap { font-size: 26px; line-height: 1.3; color: #4A5160; margin: 0 0 16px; }
+table.looptbl { width: 100%; font-size: 30px; color: #14171F; }
+table.looptbl td, table.looptbl th { padding: 16px 14px; }
+table.looptbl th { text-align: left; font-weight: 700; color: #4A5160; }
+table.looptbl td.k { font-weight: 700; }
+
+/* Closing slide: compact loop plus limits and next steps */
+.loopdiag.compact { height: 360px; }
+.strip { display: flex; gap: 32px; }
+.mini {
+  flex: 1;
+  box-sizing: border-box;
+  padding: 22px 32px 18px;
+  border-radius: 20px;
+  background: #ECEEF1;
+}
+.mini.accent { background: #E3EDFA; }
+.mini h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #4A5160;
+  margin: 0 0 8px;
+}
+.mini.accent h3 { color: #1F63B8; }
+.mini ul, .mini ol { font-size: 24px; line-height: 1.3; color: #14171F; margin: 0; padding-left: 32px; }
+
+section.tight { gap: 36px; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="cover" data-transition="fade">
+<p class="eyebrow">Multi-robot assembly planning eval · Haochen Wu · December 2026</p>
+<h1 class="cover-title">An eval system for long-horizon planning failures</h1>
+<div class="cover-body">
+<p class="lead">These failures are hard to find and easy to mismeasure.</p>
+<p class="point"><b>To find them,</b> it generates assembly jobs of up to 60 tasks with proven answers.</p>
+<p class="point"><b>To measure them,</b> it replays every run against ground truth and recomputes every reported number.</p>
+</div>
+<aside>(~20 s) You’ve read the write-up and the code, so I’ll focus on the calls I made and why.
+
+The contribution is the eval system. Long-horizon planning failures are hard to surface: small jobs were solved every time, so the system has to simulate and prove much longer jobs. And they’re easy to mismeasure, so every run is replayed in a ground-truth simulator, graded to one root cause, and every reported number is recomputed.
+
+Nearly half my time, 132 of 282 minutes, went into that system.</aside>
+</section>
+
+<section id="task" class="task">
+<h2 class="title">One optimal 12-task plan: shared tools and the gear cavity serve one task at a time</h2>
+<div class="anim-frame">
+<svg xmlns="http://www.w3.org/2000/svg" class="anim" viewBox="0 0 900 434" width="1336" height="644" role="img" aria-label="Animation of an assembly schedule: robots work through 12 tasks, finishing at time 21"><style>
+.anim{--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--zone:#f4f4f4;
+ --r1:#257de0;--r2:#f47230;--r3:#00b894;--rx:#8a8a8a;--cursor:#191919}
+.anim text{font:12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink2)}
+.anim .ink{fill:var(--ink)} .anim .title{font-size:15px;font-weight:600;fill:var(--ink)}
+.anim .zl{font-size:13px;font-weight:600;fill:var(--ink)} .anim .bar-t{font-size:11px;fill:#ffffff}
+.anim .grow{transform-box:fill-box;transform-origin:left center}
+@media (prefers-reduced-motion: reduce){.anim *{animation:none !important}}
+@keyframes k1{0%{opacity:0}0%{opacity:0}0.0%{opacity:1}11.287%{opacity:1}11.297%{opacity:0}100%{opacity:0}}@keyframes k2{0%{opacity:0}11.287%{opacity:0}11.297%{opacity:1}26.349999999999998%{opacity:1}26.36%{opacity:0}100%{opacity:0}}@keyframes k3{0%{opacity:0}26.349999999999998%{opacity:0}26.36%{opacity:1}41.413000000000004%{opacity:1}41.423%{opacity:0}100%{opacity:0}}@keyframes k4{0%{opacity:0}52.71%{opacity:0}52.72%{opacity:1}64.00699999999999%{opacity:1}64.017%{opacity:0}100%{opacity:0}}@keyframes k5{0%{opacity:0}0%{opacity:0}0.0%{opacity:1}15.053%{opacity:1}15.063%{opacity:0}100%{opacity:0}}@keyframes k6{0%{opacity:0}15.053%{opacity:0}15.063%{opacity:1}26.349999999999998%{opacity:1}26.36%{opacity:0}100%{opacity:0}}@keyframes k7{0%{opacity:0}26.349999999999998%{opacity:0}26.36%{opacity:1}37.647%{opacity:1}37.657%{opacity:0}100%{opacity:0}}@keyframes k8{0%{opacity:0}37.647%{opacity:0}37.657%{opacity:1}48.944%{opacity:1}48.954%{opacity:0}100%{opacity:0}}@keyframes k9{0%{opacity:0}64.00699999999999%{opacity:0}64.017%{opacity:1}79.06899999999999%{opacity:1}79.079%{opacity:0}100%{opacity:0}}@keyframes k10{0%{transform:translate(270.0px,142.0px)}33.891%{transform:translate(270.0px,142.0px)}41.423%{transform:translate(270.0px,296.0px)}100%{transform:translate(270.0px,296.0px)}}@keyframes k11{0%{opacity:0}0%{opacity:0}0.0%{opacity:1}11.287%{opacity:1}11.297%{opacity:0}100%{opacity:0}}@keyframes k12{0%{opacity:0}11.287%{opacity:0}11.297%{opacity:1}18.817999999999998%{opacity:1}18.828%{opacity:0}100%{opacity:0}}@keyframes k13{0%{opacity:0}41.413000000000004%{opacity:0}41.423%{opacity:1}52.71%{opacity:1}52.72%{opacity:0}100%{opacity:0}}@keyframes k14{0%{transform:scaleX(0)}0.0%{transform:scaleX(0)}11.297%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k15{0%{opacity:0}11.297%{opacity:0}11.797%{opacity:1}100%{opacity:1}}@keyframes k16{0%{transform:scaleX(0)}11.297%{transform:scaleX(0)}26.36%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k17{0%{opacity:0}26.36%{opacity:0}26.86%{opacity:1}100%{opacity:1}}@keyframes k18{0%{transform:scaleX(0)}26.36%{transform:scaleX(0)}41.423%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k19{0%{opacity:0}41.423%{opacity:0}41.923%{opacity:1}100%{opacity:1}}@keyframes k20{0%{transform:scaleX(0)}52.72%{transform:scaleX(0)}64.017%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k21{0%{opacity:0}64.017%{opacity:0}64.517%{opacity:1}100%{opacity:1}}@keyframes k22{0%{transform:scaleX(0)}0.0%{transform:scaleX(0)}15.063%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k23{0%{opacity:0}15.063%{opacity:0}15.563%{opacity:1}100%{opacity:1}}@keyframes k24{0%{transform:scaleX(0)}15.063%{transform:scaleX(0)}26.36%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k25{0%{opacity:0}26.36%{opacity:0}26.86%{opacity:1}100%{opacity:1}}@keyframes k26{0%{transform:scaleX(0)}26.36%{transform:scaleX(0)}37.657%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k27{0%{opacity:0}37.657%{opacity:0}38.157%{opacity:1}100%{opacity:1}}@keyframes k28{0%{transform:scaleX(0)}37.657%{transform:scaleX(0)}48.954%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k29{0%{opacity:0}48.954%{opacity:0}49.454%{opacity:1}100%{opacity:1}}@keyframes k30{0%{transform:scaleX(0)}64.017%{transform:scaleX(0)}79.079%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k31{0%{opacity:0}79.079%{opacity:0}79.579%{opacity:1}100%{opacity:1}}@keyframes k32{0%{transform:scaleX(0)}0.0%{transform:scaleX(0)}11.297%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k33{0%{opacity:0}11.297%{opacity:0}11.797%{opacity:1}100%{opacity:1}}@keyframes k34{0%{transform:scaleX(0)}11.297%{transform:scaleX(0)}18.828%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k35{0%{opacity:0}18.828%{opacity:0}19.328%{opacity:1}100%{opacity:1}}@keyframes k36{0%{transform:scaleX(0)}41.423%{transform:scaleX(0)}52.72%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k37{0%{opacity:0}52.72%{opacity:0}53.22%{opacity:1}100%{opacity:1}}@keyframes k38{0%{transform:scaleX(0)}0.0%{transform:scaleX(0)}15.063%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k39{0%{opacity:0}15.063%{opacity:0}15.563%{opacity:1}100%{opacity:1}}@keyframes k40{0%{transform:scaleX(0)}0.0%{transform:scaleX(0)}11.297%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k41{0%{opacity:0}11.297%{opacity:0}11.797%{opacity:1}100%{opacity:1}}@keyframes k42{0%{transform:scaleX(0)}26.36%{transform:scaleX(0)}37.657%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k43{0%{opacity:0}37.657%{opacity:0}38.157%{opacity:1}100%{opacity:1}}@keyframes k44{0%{transform:scaleX(0)}64.017%{transform:scaleX(0)}79.079%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k45{0%{opacity:0}79.079%{opacity:0}79.579%{opacity:1}100%{opacity:1}}@keyframes k46{0%{transform:scaleX(0)}11.297%{transform:scaleX(0)}26.36%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k47{0%{opacity:0}26.36%{opacity:0}26.86%{opacity:1}100%{opacity:1}}@keyframes k48{0%{transform:scaleX(0)}26.36%{transform:scaleX(0)}41.423%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k49{0%{opacity:0}41.423%{opacity:0}41.923%{opacity:1}100%{opacity:1}}@keyframes k50{0%{transform:scaleX(0)}41.423%{transform:scaleX(0)}52.72%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes k51{0%{opacity:0}52.72%{opacity:0}53.22%{opacity:1}100%{opacity:1}}@keyframes k52{0%{transform:translateX(0px)}79.079%{transform:translateX(420.0px)}100%{transform:translateX(420.0px)}}</style><rect width="900" height="434" rx="8" fill="var(--surface)"/><text class="title" x="20" y="30">The planning task: 3 robots, 12 tasks, shared tools and a cramped gear cavity</text><rect x="20" y="60" width="270" height="128" rx="10" fill="var(--zone)" stroke="var(--axis)"/><text class="zl" x="32" y="80">Bench</text><text x="32" y="96">up to 3 tasks at once</text><rect x="20" y="214" width="270" height="128" rx="10" fill="var(--zone)" stroke="var(--axis)"/><text class="zl" x="32" y="234">Fixture</text><text x="32" y="250">up to 2 tasks at once</text><g transform="translate(60.0,296.0)"><circle r="14" fill="var(--r1)"/><text class="bar-t" text-anchor="middle" y="4">R1</text><text class="ink" x="0" y="-22" text-anchor="middle" opacity="0" style="animation:k1 11.95s linear infinite">T1</text><text class="ink" x="0" y="-22" text-anchor="middle" opacity="0" style="animation:k2 11.95s linear infinite">T5</text><text class="ink" x="0" y="-22" text-anchor="middle" opacity="0" style="animation:k3 11.95s linear infinite">T4</text><text class="ink" x="0" y="-22" text-anchor="middle" opacity="0" style="animation:k4 11.95s linear infinite">T10</text></g><g transform="translate(165.0,201.0)"><circle r="14" fill="var(--r2)"/><text class="bar-t" text-anchor="middle" y="4">R2</text><text class="ink" x="22" y="4" text-anchor="start" opacity="0" style="animation:k5 11.95s linear infinite">T2 · Press</text><text class="ink" x="22" y="4" text-anchor="start" opacity="0" style="animation:k6 11.95s linear infinite">T3</text><text class="ink" x="22" y="4" text-anchor="start" opacity="0" style="animation:k7 11.95s linear infinite">T7 · Screwdriver</text><text class="ink" x="22" y="4" text-anchor="start" opacity="0" style="animation:k8 11.95s linear infinite">T12</text><text class="ink" x="22" y="4" text-anchor="start" opacity="0" style="animation:k9 11.95s linear infinite">T11 · Screwdriver</text></g><g style="animation:k10 11.95s linear infinite" transform="translate(270.0,296.0)"><circle r="14" fill="var(--r3)"/><text class="bar-t" text-anchor="middle" y="4">R3</text><text class="ink" x="0" y="-22" text-anchor="middle" opacity="0" style="animation:k11 11.95s linear infinite">T6 · Screwdriver</text><text class="ink" x="0" y="-22" text-anchor="middle" opacity="0" style="animation:k12 11.95s linear infinite">T8</text><text class="ink" x="0" y="-22" text-anchor="middle" opacity="0" style="animation:k13 11.95s linear infinite">T9</text></g><text x="450" y="91" text-anchor="end" class="ink">R1</text><line x1="460" x2="880" y1="102" y2="102" stroke="var(--grid)"/><rect class="grow" x="461.0" y="76" width="58.0" height="22" rx="4" fill="var(--r1)" style="animation:k14 11.95s linear infinite"><title>T1 Place base housing on fixture · R1 · t=0–3</title></rect><text class="bar-t" x="490.0" y="90" text-anchor="middle" opacity="1" style="animation:k15 11.95s linear infinite">T1</text><rect class="grow" x="521.0" y="76" width="78.0" height="22" rx="4" fill="var(--r1)" style="animation:k16 11.95s linear infinite"><title>T5 Mount idler gear G2 on base · R1 · t=3–7</title></rect><text class="bar-t" x="560.0" y="90" text-anchor="middle" opacity="1" style="animation:k17 11.95s linear infinite">T5</text><rect class="grow" x="601.0" y="76" width="78.0" height="22" rx="4" fill="var(--r1)" style="animation:k18 11.95s linear infinite"><title>T4 Insert shaft assembly into base · R1 · t=7–11</title></rect><text class="bar-t" x="640.0" y="90" text-anchor="middle" opacity="1" style="animation:k19 11.95s linear infinite">T4</text><rect class="grow" x="741.0" y="76" width="58.0" height="22" rx="4" fill="var(--r1)" style="animation:k20 11.95s linear infinite"><title>T10 Place cover on housing · R1 · t=14–17</title></rect><text class="bar-t" x="770.0" y="90" text-anchor="middle" opacity="1" style="animation:k21 11.95s linear infinite">T10</text><text x="450" y="125" text-anchor="end" class="ink">R2</text><line x1="460" x2="880" y1="136" y2="136" stroke="var(--grid)"/><rect class="grow" x="461.0" y="110" width="78.0" height="22" rx="4" fill="var(--r2)" style="animation:k22 11.95s linear infinite"><title>T2 Press bearing onto shaft · R2 · t=0–4</title></rect><text class="bar-t" x="500.0" y="124" text-anchor="middle" opacity="1" style="animation:k23 11.95s linear infinite">T2</text><rect class="grow" x="541.0" y="110" width="58.0" height="22" rx="4" fill="var(--r2)" style="animation:k24 11.95s linear infinite"><title>T3 Mount gear G1 on shaft · R2 · t=4–7</title></rect><text class="bar-t" x="570.0" y="124" text-anchor="middle" opacity="1" style="animation:k25 11.95s linear infinite">T3</text><rect class="grow" x="601.0" y="110" width="58.0" height="22" rx="4" fill="var(--r2)" style="animation:k26 11.95s linear infinite"><title>T7 Install sensor bracket on base · R2 · t=7–10</title></rect><text class="bar-t" x="630.0" y="124" text-anchor="middle" opacity="1" style="animation:k27 11.95s linear infinite">T7</text><rect class="grow" x="661.0" y="110" width="58.0" height="22" rx="4" fill="var(--r2)" style="animation:k28 11.95s linear infinite"><title>T12 Calibrate sensor · R2 · t=10–13</title></rect><text class="bar-t" x="690.0" y="124" text-anchor="middle" opacity="1" style="animation:k29 11.95s linear infinite">T12</text><rect class="grow" x="801.0" y="110" width="78.0" height="22" rx="4" fill="var(--r2)" style="animation:k30 11.95s linear infinite"><title>T11 Fasten cover screws · R2 · t=17–21</title></rect><text class="bar-t" x="840.0" y="124" text-anchor="middle" opacity="1" style="animation:k31 11.95s linear infinite">T11</text><text x="450" y="159" text-anchor="end" class="ink">R3</text><line x1="460" x2="880" y1="170" y2="170" stroke="var(--grid)"/><rect class="grow" x="461.0" y="144" width="58.0" height="22" rx="4" fill="var(--r3)" style="animation:k32 11.95s linear infinite"><title>T6 Screw sensor onto bracket · R3 · t=0–3</title></rect><text class="bar-t" x="490.0" y="158" text-anchor="middle" opacity="1" style="animation:k33 11.95s linear infinite">T6</text><rect class="grow" x="521.0" y="144" width="38.0" height="22" rx="4" fill="var(--r3)" style="animation:k34 11.95s linear infinite"><title>T8 Prepare cover gasket · R3 · t=3–5</title></rect><text class="bar-t" x="540.0" y="158" text-anchor="middle" opacity="1" style="animation:k35 11.95s linear infinite">T8</text><rect class="grow" x="681.0" y="144" width="58.0" height="22" rx="4" fill="var(--r3)" style="animation:k36 11.95s linear infinite"><title>T9 Lubricate gear train · R3 · t=11–14</title></rect><text class="bar-t" x="710.0" y="158" text-anchor="middle" opacity="1" style="animation:k37 11.95s linear infinite">T9</text><text x="450" y="215" text-anchor="end" class="">Press (one)</text><line x1="460" x2="880" y1="226" y2="226" stroke="var(--grid)"/><text x="460" y="190">shared resources: never two tasks at once</text><rect class="grow" x="461.0" y="200" width="78.0" height="22" rx="4" fill="var(--r2)" style="animation:k38 11.95s linear infinite"><title>T2 Press bearing onto shaft · R2 · t=0–4</title></rect><text class="bar-t" x="500.0" y="214" text-anchor="middle" opacity="1" style="animation:k39 11.95s linear infinite">T2</text><text x="450" y="249" text-anchor="end" class="">Screwdriver (one)</text><line x1="460" x2="880" y1="260" y2="260" stroke="var(--grid)"/><rect class="grow" x="461.0" y="234" width="58.0" height="22" rx="4" fill="var(--r3)" style="animation:k40 11.95s linear infinite"><title>T6 Screw sensor onto bracket · R3 · t=0–3</title></rect><text class="bar-t" x="490.0" y="248" text-anchor="middle" opacity="1" style="animation:k41 11.95s linear infinite">T6</text><rect class="grow" x="601.0" y="234" width="58.0" height="22" rx="4" fill="var(--r2)" style="animation:k42 11.95s linear infinite"><title>T7 Install sensor bracket on base · R2 · t=7–10</title></rect><text class="bar-t" x="630.0" y="248" text-anchor="middle" opacity="1" style="animation:k43 11.95s linear infinite">T7</text><rect class="grow" x="801.0" y="234" width="78.0" height="22" rx="4" fill="var(--r2)" style="animation:k44 11.95s linear infinite"><title>T11 Fasten cover screws · R2 · t=17–21</title></rect><text class="bar-t" x="840.0" y="248" text-anchor="middle" opacity="1" style="animation:k45 11.95s linear infinite">T11</text><text x="450" y="283" text-anchor="end" class="">GearCavity (one task)</text><line x1="460" x2="880" y1="294" y2="294" stroke="var(--grid)"/><rect class="grow" x="521.0" y="268" width="78.0" height="22" rx="4" fill="var(--r1)" style="animation:k46 11.95s linear infinite"><title>T5 Mount idler gear G2 on base · R1 · t=3–7</title></rect><text class="bar-t" x="560.0" y="282" text-anchor="middle" opacity="1" style="animation:k47 11.95s linear infinite">T5</text><rect class="grow" x="601.0" y="268" width="78.0" height="22" rx="4" fill="var(--r1)" style="animation:k48 11.95s linear infinite"><title>T4 Insert shaft assembly into base · R1 · t=7–11</title></rect><text class="bar-t" x="640.0" y="282" text-anchor="middle" opacity="1" style="animation:k49 11.95s linear infinite">T4</text><rect class="grow" x="681.0" y="268" width="58.0" height="22" rx="4" fill="var(--r3)" style="animation:k50 11.95s linear infinite"><title>T9 Lubricate gear train · R3 · t=11–14</title></rect><text class="bar-t" x="710.0" y="282" text-anchor="middle" opacity="1" style="animation:k51 11.95s linear infinite">T9</text><text x="460.0" y="312" text-anchor="middle">0</text><text x="560.0" y="312" text-anchor="middle">5</text><text x="660.0" y="312" text-anchor="middle">10</text><text x="760.0" y="312" text-anchor="middle">15</text><text x="860.0" y="312" text-anchor="middle">20</text><line x1="460" x2="880" y1="296" y2="296" stroke="var(--axis)"/><g style="animation:k52 11.95s linear infinite" transform="translate(420.0,0)"><line x1="460" x2="460" y1="62" y2="296" stroke="var(--cursor)" stroke-width="1.5"/></g><text x="880" y="56" text-anchor="end">time → finishes at 21 (optimal plan)</text><text x="20" y="376">R3 is mobile: 2 units to change zone</text><text x="20" y="392">R2 reaches both zones without moving</text><text x="20" y="412">Each task needs a robot allowed to do it, its prerequisites finished and any tool it uses free;</text><text x="20" y="428">zones and cramped spaces have limits, and mobile robots lose time travelling. The agent must plan all of this.</text></svg>
+</div>
+<aside>(~20 s) Here is what the simulator checks, on the bundled 12-task gearbox job. Left: the work zones and what each robot is doing. Right: the schedule filling in. The shared tools and the cramped gear cavity never serve two tasks at once, and the mobile robot R3 loses time travelling between zones. This plan finishes at 21, the proven optimum. Haiku’s failures break exactly these rules once jobs get longer.</aside>
+</section>
+
+<section id="surface">
+<h2 class="title">To surface the failure, I scaled up the jobs instead of tuning prompts</h2>
+<div class="flow">
+<div class="step"><h3>The switch</h3><p class="body">I moved from language tasks (state tracking, word limits, pushback) to multi-robot assembly planning.</p></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="step"><h3>The pilot</h3><p class="body">The model solved a hand-built 12-task job every time, so failures had to come from longer jobs.</p></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="step accent"><h3>The simulator</h3><p class="body">A seeded generator and a CP-SAT solver build 12- to 60-task jobs with proven answers, so no judge is needed.</p></div>
+</div>
+<p class="note">In the 135-run sweep, failures began at 20 tasks and grew sharply at 45 and 60.</p>
+<aside>(~30 s) I started with language tasks: state tracking, exact word limits, giving in under pushback. I moved to multi-robot planning because its failures are structural and a program can check them.
+
+The pilots on a hand-built 12-task cell were all solved. Rather than tune prompts to force a failure, I built a seeded generator and a CP-SAT solver to reach longer horizons, with proven answers, so no judge is needed. Failures began at 20 tasks and grew sharply at 45 and 60.</aside>
+</section>
+
+<section id="decisions" class="with-foot">
+<h2 class="title">Five design decisions make the measurement trustworthy</h2>
+<table class="decisions">
+<tr><th style="width:44%">Decision</th><th>Why</th></tr>
+<tr><td class="k">One trace format for both modes</td><td>Plan-ahead runs and agent loops share one grader</td></tr>
+<tr><td class="k">Ground truth kept separate</td><td>An agent’s mistake is told apart from bad input</td></tr>
+<tr><td class="k">One category and attribution per run</td><td>Each failure counts once, at its root cause</td></tr>
+<tr><td class="k">pass^k, with episode-level intervals</td><td>Deployment needs reliability, not one lucky try</td></tr>
+<tr><td class="k">Every number recomputed separately</td><td>A report no one can check is not evidence</td></tr>
+</table>
+<p class="foot">Tries of one episode tend to pass or fail together (ICC 0.39), so 135 runs carry about as much information as 76 independent ones.</p>
+<aside>(~90 s, the core) Five decisions carry the design.
+
+One trace format for both modes: a plan-ahead run is a one-step trace, an agent loop has a step per decision, and the same replay and grading code handles both.
+
+Ground truth is recorded apart from what the agent was shown, so an agent’s mistake can be told apart from a wrong or missing observation. That is what makes ignored versus forgotten attribution possible in the loop.
+
+The grader takes the first failure point and gives exactly one category and one attribution, so the counts are root causes, not the failures they set off.
+
+pass^k next to pass@k, because a deployment needs the plan to work every time. Tries of one episode pass or fail together (ICC 0.39), so intervals resample whole episodes: 135 runs are worth about 76.
+
+A separate checker recomputes every number in the report from the grades and fails on any mismatch.</aside>
+</section>
+
+<section id="grader" class="with-foot">
+<h2 class="title">Testing my own grader exposed three errors that inflated Haiku’s score</h2>
+<div class="split">
+<div class="checks">
+<p class="check"><b>Oracle agent:</b> passes every episode</p>
+<p class="check"><b>Doing nothing:</b> fails every task</p>
+<p class="check"><b>About 60 deliberately broken plans:</b> every one fails, even with “I checked every rule” attached</p>
+<p class="check"><b>Gaming:</b> shortcuts fail, and “always INFEASIBLE” shows up as 100% false alarms: every achievable deadline called impossible</p>
+</div>
+<div class="aicard">
+<h3>AI wrote the grader; my tests caught its mistakes</h3>
+<ul>
+<li>It counted a mere mention of INFEASIBLE as an answer</li>
+<li>It passed a copied prompt</li>
+<li>I also caught a runner bug that discarded paid replies, and an overclaim about INFEASIBLE</li>
+</ul>
+</div>
+</div>
+<p class="foot">76 tests run in about 3 seconds. All 387 traces replay exactly, and a tampered report number gets caught.</p>
+<aside>(~45 s) Then I tried to break my own grader. The oracle passes everything, doing nothing fails everything, about 60 deliberately broken plans all fail even with “I checked every rule” attached, and gaming fails or is exposed. Shortcuts like copying the prompt or hedging between both answers fail outright. Always answering INFEASIBLE is the one trick that scores: it catches every impossible deadline, 100% detection. But it also calls every achievable deadline impossible, and that is what a false alarm is, so it shows up as 100% false alarms. Measuring both rates exposes it; Haiku had 2 false alarms in 38.
+
+Those tests found three grading errors that had inflated Haiku’s score, for example counting a mention of INFEASIBLE as an answer, and passing a copied prompt.
+
+This is also my answer on AI use: Claude Code wrote most of the code, and the tests are how I caught where it was wrong, along with a runner bug that discarded paid replies and an overclaim about INFEASIBLE.</aside>
+</section>
+
+<section id="agentloop" class="with-foot">
+<h2 class="title">The agent loop is graded step by step, and separates ignored from forgotten facts</h2>
+<div class="split">
+<div class="checks">
+<p class="check"><b>Each step:</b> the agent sees new facts and acts; the environment accepts or rejects each action</p>
+<p class="check"><b>Retries:</b> a run can recover and pass, but only one with no rejected action is a clean pass</p>
+<p class="check"><b>Attribution:</b> was the blocking fact in view (ignored), shown earlier (forgotten), or never shown?</p>
+<p class="check"><b>Feasibility:</b> the agent can declare INFEASIBLE at any step</p>
+</div>
+<div class="loopcard">
+<p class="loopcap">Mistakes injected by design: one agent can only ignore facts, the other only forget them (72 runs each)</p>
+<table class="looptbl">
+<tr><th style="width:32%"></th><th style="width:34%">Every fact kept</th><th>Last 6 facts</th></tr>
+<tr><td class="k">Pass rate</td><td>91.7%</td><td>91.7%</td></tr>
+<tr><td class="k">Clean pass</td><td>54.2%</td><td>87.5%</td></tr>
+<tr><td class="k">Recoveries</td><td>34</td><td>4</td></tr>
+<tr><td class="k">First mistake</td><td>ignored: 34</td><td>forgotten: 4</td></tr>
+</table>
+</div>
+</div>
+<p class="foot">Scripted stand-in agents, not a model: they check that loop grading tells the two mistakes apart. Source: runs/offline-agents/report.md</p>
+<aside>(~40 s) The Haiku results are plans made ahead, but the system also grades an agent acting step by step.
+
+At each step the agent sees new facts and acts; the environment accepts or rejects each action and names the facts that blocked it. A run can recover and still pass, but only a run with no rejected action counts as a clean pass. Because the trace records what was in context at each step, the first mistake gets an attribution: the blocking fact was in view, so it was ignored; it had left the window, so it was forgotten; or it was never shown. The agent can also declare INFEASIBLE at any step.
+
+I checked this with two scripted agents that share one dispatcher: one keeps every fact, the other only the last six. Both pass 91.7% of 72 runs, but clean passes are 54.2% against 87.5%, and their first mistakes come out as ignored, 34 runs, against forgotten, 4 runs, which is the difference built into them. So the same pass rate can hide very different behaviour.
+
+If asked why the 6-fact agent has more clean passes: it is not luck. Both agents roll for a deliberate mistake at the same seeded rate. But the script only lets the 6-fact agent make a mistake whose blocking fact has already left its window, and those facts (tool in use, robot busy) are usually recent, so most of its mistakes are skipped: 3 rejected actions against 47. Both pass at the same rate because every mistake is recovered, and their only failures come from the same crude INFEASIBLE check. The stand-ins test the labelling, not which context size is better; that needs a real model in the loop.
+
+No Claude model has run in the loop yet; that is next step three.</aside>
+</section>
+
+<section id="findings" class="with-foot">
+<h2 class="title">Haiku 5.5 is capable but unreliable: pass^3 falls to 33% at 60 tasks</h2>
+<div class="findings-row">
+<div class="chart">
+<div class="legend">
+<p class="clabel">Pass rate by scenario size</p>
+<div class="key"><div class="sw gray"></div><p>pass@1 (one try)</p><div class="sw blue"></div><p>pass^3 (all 3 tries)</p></div>
+</div>
+<div class="bars">
+<div class="grp">
+<div class="barcol"><p class="val">100%</p><div class="bar gray" style="height:400px"></div></div>
+<div class="barcol"><p class="val blue">100%</p><div class="bar blue" style="height:400px"></div></div>
+</div>
+<div class="grp">
+<div class="barcol"><p class="val">92.6%</p><div class="bar gray" style="height:370px"></div></div>
+<div class="barcol"><p class="val blue">88.9%</p><div class="bar blue" style="height:356px"></div></div>
+</div>
+<div class="grp">
+<div class="barcol"><p class="val">92.6%</p><div class="bar gray" style="height:370px"></div></div>
+<div class="barcol"><p class="val blue">77.8%</p><div class="bar blue" style="height:311px"></div></div>
+</div>
+<div class="grp">
+<div class="barcol"><p class="val">81.5%</p><div class="bar gray" style="height:326px"></div></div>
+<div class="barcol"><p class="val blue">55.6%</p><div class="bar blue" style="height:222px"></div></div>
+</div>
+<div class="grp">
+<div class="barcol"><p class="val">55.6%</p><div class="bar gray" style="height:222px"></div></div>
+<div class="barcol"><p class="val blue">33.3%</p><div class="bar blue" style="height:133px"></div></div>
+</div>
+</div>
+<div class="cats"><p>12 tasks</p><p>20 tasks</p><p>30 tasks</p><p>45 tasks</p><p>60 tasks</p></div>
+</div>
+<div class="side">
+<div><h3>Failures repeat</h3><p class="body">It double-books tools across zones (4 of 4), ignores travel from the start, and runs out of tokens at 60 tasks.</p></div>
+<div><h3>Confidently wrong</h3><p class="body">All 6 rule-breaking plans claimed to be checked. Its feasibility calls still hold: 40 of 40 caught, 2 false alarms in 38.</p></div>
+</div>
+</div>
+<p class="foot">Claude Haiku 5.5, low effort, plans made ahead; 27 runs per size. Source: runs/haiku-5-5-low/report.md</p>
+<aside>(~60 s) Three takeaways on Haiku 5.5 at low effort.
+
+Capable is not reliable: it solves 95.6% of episodes at least once in three tries, but only 71.1% every time, and at 60 tasks pass^3 is 33%.
+
+The failures repeat: every tool clash crossed zones, 4 of 4, so it seems to treat a tool as belonging to a zone; it ignored travel from a robot’s start position; and at 60 tasks it ran out of tokens.
+
+It is confidently wrong: all 6 rule-breaking plans said they had been checked. Its feasibility judgment holds, though: 40 of 40 impossible deadlines caught, 2 false alarms in 38.</aside>
+</section>
+
+<section id="loop" class="with-foot tight">
+<h2 class="title">Limits, next steps, and the red vs blue loop</h2>
+<div class="teams"><p class="red">Red team: make the tasks harder</p><p class="blue">Blue team: make the agent better</p></div>
+<div class="loopdiag compact">
+<svg class="conn" width="1664" height="360" viewBox="0 0 1664 360" aria-hidden="true"><defs><marker id="ah62473212" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D9572B"/></marker></defs><polyline points="240,124 240,236" fill="none" stroke="#D9572B" stroke-width="3" marker-end="url(#ah62473212)"/></svg>
+<svg class="conn" width="1664" height="360" viewBox="0 0 1664 360" aria-hidden="true"><defs><marker id="ah94127352" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D9572B"/></marker></defs><polyline points="480,298 740,298 740,242" fill="none" stroke="#D9572B" stroke-width="3" marker-end="url(#ah94127352)"/></svg>
+<svg class="conn" width="1664" height="360" viewBox="0 0 1664 360" aria-hidden="true"><defs><marker id="ah67081354" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D9572B"/></marker></defs><polyline points="740,118 740,62 480,62" fill="none" stroke="#D9572B" stroke-width="3" marker-end="url(#ah67081354)"/></svg>
+<svg class="conn" width="1664" height="360" viewBox="0 0 1664 360" aria-hidden="true"><defs><marker id="ah47579034" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2A77D4"/></marker></defs><polyline points="924,118 924,62 1184,62" fill="none" stroke="#2A77D4" stroke-width="3" marker-end="url(#ah47579034)"/></svg>
+<svg class="conn" width="1664" height="360" viewBox="0 0 1664 360" aria-hidden="true"><defs><marker id="ah82514771" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2A77D4"/></marker></defs><polyline points="1424,124 1424,236" fill="none" stroke="#2A77D4" stroke-width="3" marker-end="url(#ah82514771)"/></svg>
+<svg class="conn" width="1664" height="360" viewBox="0 0 1664 360" aria-hidden="true"><defs><marker id="ah58363395" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2A77D4"/></marker></defs><polyline points="1184,298 924,298 924,242" fill="none" stroke="#2A77D4" stroke-width="3" marker-end="url(#ah58363395)"/></svg>
+<div class="node redn" style="left:0; top:0; width:480px; height:124px;"><h3>Generate harder jobs</h3><p class="sub">More tasks, tighter deadlines</p></div>
+<div class="node redn" style="left:0; top:236px; width:480px; height:124px;"><h3>Solver proves answers</h3><p class="sub">No proof, no entry</p></div>
+<div class="node hub" style="left:632px; top:118px; width:400px; height:124px;"><h3>Eval system</h3><p class="sub">Simulate, grade, verify</p></div>
+<div class="node bluen" style="left:1184px; top:0; width:480px; height:124px;"><h3>Cluster the failures</h3><p class="sub">By category and attribution</p></div>
+<div class="node bluen" style="left:1184px; top:236px; width:480px; height:124px;"><h3>Improve the agent</h3><p class="sub">Prompts, tools, training data</p></div>
+<p class="edge red" style="left:492px; top:20px;">passes reliably: next level</p>
+<p class="edge blue" style="left:930px; top:306px;">re-test the agent</p>
+</div>
+<div class="strip">
+<div class="mini">
+<h3>Limits of this evidence</h3>
+<ul>
+<li>One model, one setting: Haiku 5.5 at low effort</li>
+<li>Small samples: 15 scenarios, 9 runs per cell</li>
+<li>The 64,000-token cap caused 10 of 21 failures</li>
+<li>Only offline agents have run the agent loop</li>
+</ul>
+</div>
+<div class="mini accent">
+<h3>Next steps, in order</h3>
+<ol>
+<li>Run Sonnet 5.5 and Opus 5.5 at two effort levels</li>
+<li>About 120 scenarios, for ±5-point intervals</li>
+<li>Run Claude in the agent loop</li>
+<li>Brute-force the solver; audit attributions</li>
+<li>Stateless environment API for parallel rollouts</li>
+</ol>
+</div>
+</div>
+<p class="foot">Guardrails: every job is solver-proven before use, and a fixed anchor set runs every round, so a rising score means real progress.</p>
+<aside>(~60 s) Limits I’d raise myself: one model at one setting, so this shows where Haiku breaks, not yet frontier models in general. Small samples. The 64,000-token cap caused 10 of 21 failures, although 44,000 tokens for a 60-task plan is a cost finding in itself. And the agent loop has run only with offline stand-ins.
+
+Next, in order: Sonnet and Opus at two effort levels to see where their curves bend; about 120 scenarios for plus-or-minus 5 points; a Claude runner for the loop; a brute-force check of the solver plus a human audit of attributions; and then scale.
+
+Scaling: today the environment is an in-process Python object. To serve thousands of rollouts from several models at once, I would put it behind a stateless API: each step call carries the run’s state and returns the new state and its hash, so any server can answer any call, and replay still works. Simulated time pauses while the model thinks, so the environment itself is cheap; model calls set the pace. So the real work is per-model queues with rate limits, and step ids so a retried call is never applied twice. Each run pins the environment and suite versions, and solver answers are cached per scenario.
+
+Longer term, the diagram: an automatic loop with the eval system as referee. Left, the red team turns the generator’s settings up to make harder jobs, keeps only the ones the solver can prove, and runs them through the eval system; once the agent passes a level reliably, judged by pass^k, it moves up to the next level. Right, the blue team clusters the failures by category and attribution, improves the agent with prompts, tools or training data, and re-tests on the same suite. The generator already has the settings for a difficulty ladder: task count, robots, benches, shared tools and mobile robots. In the agent loop I would add mid-run breakdowns and smaller context windows.
+
+Two guardrails keep it honest: nothing enters the suite without a proof, and a fixed anchor set runs every round, so a rising score is real progress, not an easier suite.
+
+That’s where I’d take it next. Happy to take questions.</aside>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="bar"><span id="count"></span> · ←/→ to move · N for notes · F for full screen</div>
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const notes = document.getElementById('notes');
+  const count = document.getElementById('count');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${k}) translate(-50%, -50%)`;
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, j) => s.classList.toggle('active', j === i));
+    const aside = slides[i].querySelector('aside');
+    notes.textContent = aside ? aside.textContent.trim() : '';
+    count.textContent = `${i + 1} / ${slides.length}`;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('resize', fit);
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { show(i + 1); e.preventDefault(); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { show(i - 1); e.preventDefault(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('show-notes');
+    else if (e.key === 'f' || e.key === 'F') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+  });
+  addEventListener('click', e => { if (!e.target.closest('#notes')) show(i + (e.clientX < innerWidth / 3 ? -1 : 1)); });
+  fit(); show(i);
+})();
+</script>
+</body>
+</html>
