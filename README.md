@@ -74,14 +74,19 @@ A trace is a fully replayable record of one run. It embeds the scenario (with it
 
 ```mermaid
 flowchart TB
-    subgraph PA["plan_ahead trace: 1 step, no observations"]
+    subgraph PA["plan_ahead trace: one step, no observations"]
         direction LR
-        P0["step 0, t=0<br/>observation: none<br/>model call → whole schedule<br/>(start times in the future)"] --> PX["environment executes the plan open-loop<br/>results + ground-truth events + checkpoints"]
+        P0["1 · one model call at t = 0<br/>returns the whole schedule"] --> PX["2 · environment runs it<br/>open-loop, logs every event"]
     end
-    subgraph AL["agent_loop trace: many steps"]
+    subgraph AL["agent_loop trace: one step per decision"]
         direction LR
-        S0["step i, time t<br/>observation: new facts, rendered as text<br/>context: facts still in the window"] --> S1["model call → actions now,<br/>or declare INFEASIBLE (ends the run)"] --> S2["environment applies them<br/>(illegal ones are rejected and reported)<br/>and advances to the next event"] --> S0
+        S0["1 · observe<br/>new facts; old ones may<br/>leave the context window"] --> S1["2 · act<br/>actions now, or<br/>declare INFEASIBLE"] --> S2["3 · environment applies<br/>rejects illegal actions<br/>and says why"] --> S3(["next event:<br/>repeat until the job ends"])
     end
+    PA ~~~ AL
+    classDef step fill:#F3F4F6,stroke:#9AA1AD,color:#14171F
+    classDef rep fill:#E3EDFA,stroke:#2A77D4,color:#14171F
+    class P0,PX,S0,S1,S2 step
+    class S3 rep
 ```
 
 Two kinds of replay:
