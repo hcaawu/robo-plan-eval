@@ -40,30 +40,28 @@ Three stages. The agent's run is the only nondeterministic step; everything afte
 
 ```mermaid
 flowchart TB
-    subgraph S["1 · Scenarios (bench/scenarios)"]
+    subgraph S["Scenarios (bench/scenarios)"]
         direction LR
-        G["generate<br/>random assembly job"] --> SV["solve with CP-SAT<br/>optimum + infeasibility proof"] --> SU["suite<br/>scenarios, prompts, manifest"]
+        G["1 · generate<br/>a random assembly job"] --> SV["2 · solve with CP-SAT<br/>optimum + infeasibility proof"] --> SU["3 · suite<br/>scenarios, prompts, manifest"]
     end
-    subgraph A["2 · Agents (bench/agents)"]
+    subgraph A["Agents (bench/agents): any one of"]
         direction LR
-        C["run-claude<br/>plan ahead, via the API"]
-        O["run-offline<br/>oracle, faulty, loop-w6, loop-full"]
-        L["import-legacy<br/>pilot replies"]
-        C ~~~ O ~~~ L
+        C["run-claude<br/>plans ahead via the API"] ~~~ O["run-offline<br/>oracle, faulty, loop agents"] ~~~ L["import-legacy<br/>pilot replies"]
     end
-    subgraph E["3 · Eval system: deterministic from here on"]
+    subgraph E["Eval system: deterministic from the trace on"]
         direction LR
-        T[("traces<br/>runs/NAME/traces")] --> R["replay<br/>rebuild + hash check"] --> GR["grade<br/>outcome, category,<br/>attribution, metrics"] --> AG["aggregate<br/>pass@k, pass^k, CIs"] --> RP["report<br/>report.md + .html"] --> CK["check<br/>recompute every number"]
-        RP -.-> J["judge (optional)<br/>LLM rates style only"]
+        T(["traces<br/>runs/NAME/traces"]) --> R["1 · replay<br/>rebuild, check hashes"] --> GR["2 · grade<br/>outcome, category,<br/>attribution, metrics"] --> AG["3 · aggregate<br/>pass@k, pass^k, CIs"] --> RP["4 · report<br/>md + html, optional<br/>style judge"] --> CK["5 · check<br/>recompute every number"]
     end
-    ENV[["env.py · ground-truth simulator: every event is a fact with an id"]]
+    subgraph V["Ground truth: env.py"]
+        direction LR
+        EN1["every event is a fact<br/>with an id"] ~~~ EN2["a rejected action names<br/>the facts that blocked it"] ~~~ EN3["used by the offline agents,<br/>replay and grading"]
+    end
     S --> A --> E
-    ENV -.-> A
-    ENV -.-> E
-    classDef core fill:#E3EDFA,stroke:#2A77D4,color:#14171F
-    classDef env fill:#16181D,stroke:#16181D,color:#F7F7F4
-    class T core
-    class ENV env
+    E ~~~ V
+    classDef step fill:#F3F4F6,stroke:#9AA1AD,color:#14171F
+    classDef hub fill:#E3EDFA,stroke:#2A77D4,color:#14171F
+    class G,SV,SU,C,O,L,R,GR,AG,RP,CK,EN1,EN2,EN3 step
+    class T hub
 ```
 
 The **environment** (`bench/env.py`) owns the true state. Everything that happens is a *fact* with an id: a task starting or finishing, a tool being released, a robot breaking down, an action being rejected. Every rejected action names the facts that made it illegal, and the grader's attribution is built on that.
