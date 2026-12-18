@@ -34,6 +34,8 @@ The dry run uses four deterministic offline agents, so every part of the system 
 | `offline-loop-full` | agent loop | A greedy dispatcher that keeps every fact in context. Its mistakes are facts it *ignored*. It declares INFEASIBLE once a simple lower bound on its finish time passes the deadline. |
 | `offline-loop-w6` | agent loop | The same dispatcher, but only the 6 most recent facts stay in context. Its mistakes are facts it *forgot*. |
 
+The loop agents also get a fourth variant, `optimize_disrupted`: the `optimize` job with one robot down for 6 time units, starting about a third of the way into the optimal schedule. Only an agent that observes can react to a breakdown, so plan-ahead agents never get it. That is why each loop agent has 72 runs (6 scenarios × 4 variants × 3) and each plan-ahead agent 54.
+
 ## How it fits together
 
 Three stages. The agent's run is the only nondeterministic step; everything after the trace is replayed and checked against the same ground-truth environment the agent acted in.
@@ -98,6 +100,7 @@ Simulated time `t` is an integer in the scenario's time unit, and it pauses whil
 A run **passes** if every task finishes without breaking a rule, plus the variant's own criterion:
 - `deadline_feasible`: the deadline is met
 - `deadline_infeasible`: the correct answer is INFEASIBLE
+- `optimize_disrupted` (agent loop only): every task still finishes, without using the robot while it is down
 
 The grader finds the **first failure point**, meaning the earliest rejected action. Rejections caused by that one are counted as its *cascade* and never change the category. Each failed run gets exactly one **failure category** (what went wrong) and one **attribution** (why). The checks run in order, and the first one that fails sets the category:
 
