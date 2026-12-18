@@ -150,7 +150,7 @@ table.decisions td.k { font-weight: 700; }
 .bar { width: 86px; }
 .cats { display: flex; }
 .cats p { flex: 1; text-align: center; font-size: 26px; color: #4A5160; margin: 0; }
-.side { flex: 1; display: flex; flex-direction: column; gap: 44px; padding-top: 56px; }
+.side { flex: 1; display: flex; flex-direction: column; gap: 32px; padding-top: 40px; }
 .side h3 {
   font-family: 'Space Grotesk', Arial, sans-serif;
   font-size: 32px;
@@ -158,7 +158,8 @@ table.decisions td.k { font-weight: 700; }
   color: #1F63B8;
   margin: 0 0 10px;
 }
-.side .body { font-size: 28px; line-height: 1.4; color: #3F4655; margin: 0; }
+.side .body { font-size: 26px; line-height: 1.4; color: #3F4655; margin: 0; }
+.side h3.neutral { color: #14171F; }
 
 /* Limits and next steps */
 .cols { display: flex; gap: 48px; align-items: stretch; }
@@ -255,6 +256,7 @@ table.looptbl td.k { font-weight: 700; }
 .mini ul, .mini ol { font-size: 24px; line-height: 1.3; color: #14171F; margin: 0; padding-left: 32px; }
 
 section.tight { gap: 36px; }
+.chart .qnote { font-size: 24px; color: #4A5160; margin: 0; }
 
 </style>
 </head>
@@ -389,7 +391,7 @@ No Claude model has run in the loop yet; that is next step three.</aside>
 </section>
 
 <section id="findings" class="with-foot">
-<h2 class="title">Haiku 5.5 is capable but unreliable: pass^3 falls to 33% at 60 tasks</h2>
+<h2 class="title">What the eval found on Haiku 5.5: capable, but reliability falls to 33% at 60 tasks</h2>
 <div class="findings-row">
 <div class="chart">
 <div class="legend">
@@ -419,20 +421,28 @@ No Claude model has run in the loop yet; that is next step three.</aside>
 </div>
 </div>
 <div class="cats"><p>12 tasks</p><p>20 tasks</p><p>30 tasks</p><p>45 tasks</p><p>60 tasks</p></div>
+<p class="qnote"><b>Passing plans average 1.09× the proven optimum:</b> quality is not the problem</p>
 </div>
 <div class="side">
-<div><h3>Failures repeat</h3><p class="body">It double-books tools across zones (4 of 4), ignores travel from the start, and runs out of tokens at 60 tasks.</p></div>
-<div><h3>Confidently wrong</h3><p class="body">All 6 rule-breaking plans claimed to be checked. Its feasibility calls still hold: 40 of 40 caught, 2 false alarms in 38.</p></div>
+<div><h3>Failures repeat</h3><p class="body">Tools double-booked across zones (4 of 4), start travel ignored, out of tokens at 60 tasks.</p></div>
+<div><h3>Claims it checked</h3><p class="body">All 6 rule-breaking plans said they had been checked.</p></div>
+<div><h3 class="neutral">Feasibility calls hold</h3><p class="body">40 of 40 impossible deadlines caught. 2 false alarms in 38: achievable deadlines it called impossible.</p></div>
 </div>
 </div>
-<p class="foot">Claude Haiku 5.5, low effort, plans made ahead; 27 runs per size. Source: runs/haiku-5-5-low/report.md</p>
+<p class="foot">Claude Haiku 5.5, low effort, plans made ahead; 27 runs per size. Figures from the auto-generated report (runs/haiku-5-5-low/report.md); the checker recomputes every one.</p>
 <aside>(~60 s) Three takeaways on Haiku 5.5 at low effort.
 
 Capable is not reliable: it solves 95.6% of episodes at least once in three tries, but only 71.1% every time, and at 60 tasks pass^3 is 33%.
 
 The failures repeat: every tool clash crossed zones, 4 of 4, so it seems to treat a tool as belonging to a zone; it ignored travel from a robot’s start position; and at 60 tasks it ran out of tokens.
 
-It is confidently wrong: all 6 rule-breaking plans said they had been checked. Its feasibility judgment holds, though: 40 of 40 impossible deadlines caught, 2 false alarms in 38.</aside>
+It claims to have checked plans that are wrong: all 6 plans that broke a rule said they had been checked against the rules, so its own confidence is no safety signal; the simulator has to be the check.
+
+Separately, its feasibility judgment holds: asked whether a deadline can be met at all, it caught 40 of 40 impossible deadlines and raised only 2 false alarms in 38 achievable ones. A false alarm here means the deadline was actually achievable, but it answered INFEASIBLE. So the weakness is in the schedule details, not in judging whether a deadline is possible.
+
+And plan quality is not the problem either: plans that pass finish at 1.09 times the proven optimum on average. The eval separates whether it can make a good plan from whether it can be trusted to make a valid one.
+
+Every figure here comes from the report the system generates, and the checker recomputes each one.</aside>
 </section>
 
 <section id="loop" class="with-foot tight">
@@ -461,6 +471,7 @@ It is confidently wrong: all 6 rule-breaking plans said they had been checked. I
 <li>Small samples: 15 scenarios, 9 runs per cell</li>
 <li>The 64,000-token cap caused 10 of 21 failures</li>
 <li>Only offline agents have run the agent loop</li>
+<li>The clock pauses while the agent thinks</li>
 </ul>
 </div>
 <div class="mini accent">
@@ -476,6 +487,8 @@ It is confidently wrong: all 6 rule-breaking plans said they had been checked. I
 </div>
 <p class="foot">Guardrails: every job is solver-proven before use, and a fixed anchor set runs every round, so a rising score means real progress.</p>
 <aside>(~60 s) Limits I’d raise myself: one model at one setting, so this shows where Haiku breaks, not yet frontier models in general. Small samples. The 64,000-token cap caused 10 of 21 failures, although 44,000 tokens for a 60-task plan is a cost finding in itself. And the agent loop has run only with offline stand-ins.
+
+One more: simulated time pauses while the agent thinks. That isolates decision quality from model speed and keeps runs reproducible, and thinking time is still logged per call. But it never charges for slow thinking, which a live agent would pay for: robots sit idle and the world moves on. A real-time mode that advances the clock by thinking time would measure that.
 
 Next, in order: Sonnet and Opus at two effort levels to see where their curves bend; about 120 scenarios for plus-or-minus 5 points; a Claude runner for the loop; a brute-force check of the solver plus a human audit of attributions; and then scale.
 
